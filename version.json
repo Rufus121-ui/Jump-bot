@@ -1,0 +1,28 @@
+{
+  "version": "1.18.0",
+  "versionCode": 1180,
+  "released": "2026-12-16",
+  "new": "The app looks for new versions on jump-bot.pages.dev and offers them on Home (switch it off in Settings, \"This app\"); a home screen widget with Jump Bolt, whether the bot is on, and today's result; a welcome guide for someone new; results by coin in History, and \"Save all trades as a file\" (a CSV, saved where you choose); and an app lock: a PIN before anything that uses real money.",
+  "notes": [
+    "New versions. Settings, \"This app\", shows your version and looks on jump-bot.pages.dev a few times a day for a newer one (one small file is read; nothing about you or your trades is sent; you can switch it off). When there is one, a card on Home says what is new; Download opens the download page. Close Jump Bot, unzip the new file and open its JumpBot.exe: your money, trades and settings stay.",
+    "A welcome guide for someone new: three short steps on Home (practice first, pick your coins, start the bot). It shows only the first time; \"Show the welcome guide\" in Settings brings it back.",
+    "Results by coin (History): each coin's trades, how many won, and what it made or lost after fees, best first. \"Save all trades as a file\" saves a CSV of every closed trade, practice and real, to your downloads (Excel and Google Sheets open it).",
+    "App lock (Settings): a PIN of 4 to 8 digits before anything that uses real money: switching it on, starting the bot with it, buying with it, the test swap, and changing the rules while it is on. Stopping the bot and selling never need it. A right PIN is good for 5 minutes, or until the window goes to the background. After 5 wrong PINs it makes you wait (30 seconds, then longer). Forgot it? Real money is switched off and your trading key forgotten first, then the lock is gone. Only a salted hash of the PIN is kept, not the PIN."
+  ],
+  "files": [
+    {
+      "name": "JumpBot-1.18.0.apk",
+      "platform": "Android",
+      "size": 1323992,
+      "sha256": "8235c31f2a4e47088245e0175656d29612d745d3e0bd8702524627305b82c7c2",
+      "url": "https://jump-bot.pages.dev/download/JumpBot-1.18.0.apk"
+    },
+    {
+      "name": "JumpBot-Windows-1.18.0.zip",
+      "platform": "Windows",
+      "size": 6738147,
+      "sha256": "600a8bc1ea9d6bea9f6d7f9efe9cd3e1aec7b6ff66814431ea321694dda68d4f",
+      "url": "https://jump-bot.pages.dev/download/JumpBot-Windows-1.18.0.zip"
+    }
+  ]
+}
