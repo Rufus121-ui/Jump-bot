@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Starts a virtual iPhone, runs the tests in Tests/ with a film of each, then drive.py. Everything worth keeping lands in ../out; the long logs
+# stay on GitHub's Mac.
+set -uo pipefail
+cd "$(dirname "$0")"
+OUT="$(cd .. && pwd)/out"
+LOGS="$(mktemp -d)"
+mkdir -p "$OUT"
+note() { echo "$(date +%H:%M:%S) $*" | tee -a "$OUT/run.txt"; }
+note "$(sw_vers -productVersion) $(xcodebuild -version | tr '\n' ' ')"
+xcrun simctl list runtimes | grep iOS >> "$OUT/run.txt"
+read -r UDID IOS NAME < <(python3 pick.py)
+note "phone: $NAME, iOS $IOS"
+xcrun simctl boot "$UDID"
+xcrun simctl bootstatus "$UDID" -b > /dev/null
+note "started"
+xcrun simctl ui "$UDID" appearance dark
+xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+
+HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install --quiet xcodegen > "$LOGS/brew.log" 2>&1 || note "brew failed: $(tail -3 "$LOGS/brew.log")"
+echo "let OUT = \"$OUT\"" > Tests/Out.swift
+xcodegen generate --quiet > "$LOGS/xcodegen.log" 2>&1 || note "xcodegen failed: $(tail -3 "$LOGS/xcodegen.log")"
+if ! xcodebuild build-for-testing -project Phone.xcodeproj -scheme Phone -destination "id=$UDID" -derivedDataPath dd > "$LOGS/build.log" 2>&1; then
+  note "the test did not build"
+  grep -E "error:" "$LOGS/build.log" | sort -u | head -40 >> "$OUT/run.txt"
+  exit 1
+fi
+note "built"
+
+one() {
+  xcrun simctl io "$UDID" recordVideo --codec h264 --force "$OUT/$1.mov" > /dev/null 2>&1 &
+  local film=$!
+  sleep 2
+  xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination "id=$UDID" -derivedDataPath dd \
+    -only-testing "PhoneTests/PhoneTests/$1" > "$LOGS/$1.log" 2>&1
+  note "$1: exit $?"
+  kill -INT "$film"
+  wait "$film" 2> /dev/null
+  grep -E "error:|Assertion|crashed" "$LOGS/$1.log" | sort -u | cut -c1-300 | head -10 >> "$OUT/run.txt"
+  tail -c 40000 "$LOGS/$1.log" > "$OUT/$1.end.log"
+}
+for test in ${TESTS:-$(grep -oE "func test[A-Za-z0-9]+" Tests/PhoneTests.swift | cut -c6-)}; do one "$test"; done
+
+sudo safaridriver --enable >> "$OUT/run.txt" 2>&1
+python3 drive.py "$OUT" "$UDID" "$IOS" > "$OUT/drive.txt" 2>&1
+note "drive.py: exit $?"
+ls -la "$OUT" >> "$OUT/run.txt"
+exit 0

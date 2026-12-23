@@ -1,0 +1,33 @@
+name: Phone
+options:
+  bundleIdPrefix: com.jumpbot.phonetest
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGNING_REQUIRED: NO
+    SWIFT_VERSION: "5.0"
+targets:
+  Host:
+    type: application
+    platform: iOS
+    sources: [Host]
+  PhoneTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: Host
+    settings:
+      base:
+        TEST_TARGET_NAME: Host
+schemes:
+  Phone:
+    build:
+      targets:
+        Host: all
+        PhoneTests: [test]
+    test:
+      targets: [PhoneTests]

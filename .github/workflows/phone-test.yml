@@ -1,0 +1,52 @@
+name: iPhone test
+on:
+  push:
+    branches: [phone-test]
+permissions:
+  contents: read
+concurrency:
+  group: phone-test
+  cancel-in-progress: true
+jobs:
+  iphone:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { mac: macos-26, name: ios26 }
+          - { mac: xcode-27, name: ios27 }
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash iphone/run.sh
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.name }}
+          path: out
+          retention-days: 3
+  # The test itself may only read the project. This second part, which runs none of the test's tools, stores the pictures.
+  results:
+    needs: iphone
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: results
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --quiet --orphan phone-test-results
+          git rm -rfq --cached .
+          find results -type f -size +95M -delete
+          git add -f results
+          git commit --quiet -m "iPhone test, run ${{ github.run_id }}"
+          git push --quiet --force origin phone-test-results
