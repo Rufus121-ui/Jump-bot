@@ -1,0 +1,15 @@
+   0.0 == -[PhoneTests test3Install]
+  34.5 picture get-1-steps
+  42.6 pressed  Close  at 196,673  (353 x 46)
+  47.8 Share at (166.66666666666666, 774.0, 60.0, 44.0)
+  55.3 picture get-3-share
+  77.0 pressed  More
+  81.6 picture get-4-list-1
+  92.9 picture get-4-list-2
+ 104.0 picture get-4-list-3
+ 113.7 picture get-4-list-4
+ 124.2 picture get-4-list-5
+ 125.5 NO Add to Home Screen
+   0.0 == -[PhoneTests test4App]
+  25.5 NO ICON on the Home Screen
+  27.8 picture app-0-no-icon

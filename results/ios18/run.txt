@@ -1,0 +1,36 @@
+08:53:30 15.8.3 Xcode 16.4 Build version 16F6 
+iOS 18.5 (18.5 - 22F77) - com.apple.CoreSimulator.SimRuntime.iOS-18-5
+iOS 18.6 (18.6 - 22G86) - com.apple.CoreSimulator.SimRuntime.iOS-18-6
+iOS 26.0 (26.0.1 - 23A8464) - com.apple.CoreSimulator.SimRuntime.iOS-26-0
+iOS 26.1 (26.1 - 23B86) - com.apple.CoreSimulator.SimRuntime.iOS-26-1
+iOS 26.2 (26.2 - 23C54) - com.apple.CoreSimulator.SimRuntime.iOS-26-2
+08:53:37 phone: iPhone 16, iOS 18.6
+08:56:34 started
+09:16:15 built
+09:19:45 test3Install: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+09:21:08 test4App: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+Included with Safari 27.2 (20625.2.8.18.4)
+09:26:32 drive.py: exit 0
+total 18432
+drwxr-xr-x  20 runner  staff      640 Dec 23 09:26 .
+drwxr-xr-x   8 runner  staff      256 Dec 23 08:53 ..
+-rw-r--r--   1 runner  staff   211437 Dec 23 09:21 app-0-no-icon.jpg
+-rw-r--r--   1 runner  staff  1429724 Dec 23 09:26 drive-home.png
+-rw-r--r--   1 runner  staff     4151 Dec 23 09:26 drive.txt
+-rw-r--r--@  1 runner  staff      479 Dec 23 09:21 facts.txt
+-rw-r--r--   1 runner  staff   347960 Dec 23 09:18 get-1-steps.jpg
+-rw-r--r--   1 runner  staff   392079 Dec 23 09:18 get-3-share.jpg
+-rw-r--r--@  1 runner  staff    22841 Dec 23 09:18 get-3-share.tree.txt
+-rw-r--r--   1 runner  staff   138353 Dec 23 09:18 get-4-list-1.jpg
+-rw-r--r--   1 runner  staff   138369 Dec 23 09:19 get-4-list-2.jpg
+-rw-r--r--   1 runner  staff   138353 Dec 23 09:19 get-4-list-3.jpg
+-rw-r--r--   1 runner  staff   138348 Dec 23 09:19 get-4-list-4.jpg
+-rw-r--r--   1 runner  staff   138370 Dec 23 09:19 get-4-list-5.jpg
+-rw-r--r--@  1 runner  staff    26681 Dec 23 09:19 get-4-none.tree.txt
+-rw-r--r--   1 runner  staff     1002 Dec 23 09:26 run.txt
+-rw-r--r--   1 runner  staff     6000 Dec 23 09:19 test3Install.end.log
+-rw-r--r--@  1 runner  staff  4949690 Dec 23 09:19 test3Install.mov
+-rw-r--r--   1 runner  staff     3661 Dec 23 09:21 test4App.end.log
+-rw-r--r--@  1 runner  staff   969356 Dec 23 09:21 test4App.mov

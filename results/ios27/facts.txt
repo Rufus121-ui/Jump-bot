@@ -1,0 +1,10 @@
+   0.0 == -[PhoneTests test3Install]
+  27.8 picture get-1-steps
+  31.2 pressed  Close  at 290,816  (18 x 20)
+  35.6 NOTHING TO PRESS  More
+  39.3 NOTHING TO PRESS  Page Menu
+  43.5 NO SHARE
+  45.9 picture get-3-no-share
+   0.0 == -[PhoneTests test4App]
+   9.5 NO ICON on the Home Screen
+  10.0 picture app-0-no-icon

@@ -1,0 +1,57 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination id=05C22DCA-6EC8-42A1-8643-809849D2E8EC -derivedDataPath dd -only-testing PhoneTests/PhoneTests/test4App
+
+2026-12-23 08:56:36.450 xcodebuild[9279:34993] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 08:56:43.761456+0000 PhoneTests-Runner[10165:37228] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 08:56:54.108.
+Test Suite 'PhoneTests.xctest' started at 2026-12-23 08:56:54.110.
+Test Suite 'PhoneTests' started at 2026-12-23 08:56:54.111.
+Test Case '-[PhoneTests.PhoneTests test4App]' started.
+    t =     0.05s Start Test at 2026-12-23 08:56:54.160
+    t =     0.12s Set Up
+    t =     0.14s Pressing Home button
+    t =     2.66s Checking existence of `"Jump Bot" Icon`
+    t =     3.03s Swipe left Application 'com.apple.springboard'
+    t =     3.03s     Wait for com.apple.springboard to idle
+    t =     3.04s     Find the Application 'com.apple.springboard'
+    t =     3.10s     Check for interrupting elements affecting " " Application
+objc[10165]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.rdl9FC/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109908310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.rdl9FC/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10993c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     3.20s     Synthesize event
+    t =     3.74s     Wait for com.apple.springboard to idle
+    t =     5.24s Checking existence of `"Jump Bot" Icon`
+    t =     5.59s Swipe left Application 'com.apple.springboard'
+    t =     5.59s     Wait for com.apple.springboard to idle
+    t =     5.66s     Find the Application 'com.apple.springboard'
+    t =     5.73s     Check for interrupting elements affecting " " Application
+    t =     5.84s     Synthesize event
+    t =     6.31s     Wait for com.apple.springboard to idle
+    t =     7.51s Checking existence of `"Jump Bot" Icon`
+    t =     7.75s Swipe left Application 'com.apple.springboard'
+    t =     7.75s     Wait for com.apple.springboard to idle
+    t =     7.76s     Find the Application 'com.apple.springboard'
+    t =     7.81s     Check for interrupting elements affecting " " Application
+    t =     7.87s     Synthesize event
+    t =     8.30s     Wait for com.apple.springboard to idle
+    t =     9.51s Checking existence of `"Jump Bot" Icon`
+    t =    10.17s Tear Down
+Test Case '-[PhoneTests.PhoneTests test4App]' passed (10.212 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 08:57:04.372.
+	 Executed 1 test, with 0 failures (0 unexpected) in 10.212 (10.261) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 08:57:04.374.
+	 Executed 1 test, with 0 failures (0 unexpected) in 10.212 (10.263) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 08:57:04.375.
+	 Executed 1 test, with 0 failures (0 unexpected) in 10.212 (10.267) seconds
+2026-12-23 08:57:04.510 xcodebuild[9279:34993] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 08:57:04.511 xcodebuild[9279:34993] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 08:57:04.512 xcodebuild[9279:34993] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 08:57:04.917 xcodebuild[9279:34993] [MT] IDETestOperationsObserverDebug: 29.633 elapsed -- Testing started completed.
+2026-12-23 08:57:04.917 xcodebuild[9279:34993] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 08:57:04.917 xcodebuild[9279:34993] [MT] IDETestOperationsObserverDebug: 29.633 sec, +29.633 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_08-56-35-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

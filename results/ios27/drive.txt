@@ -1,0 +1,4 @@
+driver refused: {"safari:deviceUDID": "05C22DCA-6EC8-42A1-8643-809849D2E8EC"} session: {"value":{"error":"session not created","message":"Could not create a session: Could not find any session hosts that match the requested capabilities.","stacktrace":""}}
+driver refused: {"safari:deviceType": "iPhone", "safari:platformVersion": "27.2"} session: {"value":{"error":"session not created","message":"Could not create a session: Could not find any session hosts that match the requested capabilities.","stacktrace":""}}
+driver refused: {"safari:deviceType": "iPhone"} session: {"value":{"error":"session not created","message":"Could not create a session: The session timed out while connecting to a Safari instance. The following asynchronous operation timed out: Finding or launching a 
+STOPPED: timed out

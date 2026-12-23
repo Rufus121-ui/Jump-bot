@@ -1,0 +1,85 @@
+    Find the Application 'com.apple.mobilesafari'
+    t =    91.55s     Wait for com.apple.mobilesafari to idle
+    t =    93.43s Checking existence of `Button (First Match)`
+    t =    94.02s Checking existence of `Cell (First Match)`
+    t =    94.63s Checking existence of `StaticText (First Match)`
+    t =    95.01s Checking existence of `Button (First Match)`
+    t =    95.79s Checking existence of `Cell (First Match)`
+    t =    96.56s Checking existence of `StaticText (First Match)`
+    t =    97.17s Checking existence of `Button (First Match)`
+    t =    97.96s Checking existence of `Cell (First Match)`
+    t =    98.50s Checking existence of `StaticText (First Match)`
+    t =    98.92s Press Application 'com.apple.mobilesafari'[0.50, 0.72] for 0.1 seconds, then drag to Application 'com.apple.mobilesafari'[0.50, 0.32] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    98.92s     Wait for com.apple.mobilesafari to idle
+    t =    98.93s     Find the Application 'com.apple.mobilesafari'
+    t =    99.13s     Check for interrupting elements affecting "Safari" Application
+    t =    99.45s     Synthesize event
+    t =    99.50s         Find the Application 'com.apple.mobilesafari'
+    t =    99.79s         Find the Application 'com.apple.mobilesafari'
+    t =   100.14s         Find the Application 'com.apple.mobilesafari'
+    t =   100.39s         Find the Application 'com.apple.mobilesafari'
+    t =   100.66s         Find the Application 'com.apple.mobilesafari'
+    t =   101.92s     Wait for com.apple.mobilesafari to idle
+    t =   104.55s Checking existence of `Button (First Match)`
+    t =   105.34s Checking existence of `Cell (First Match)`
+    t =   105.80s Checking existence of `StaticText (First Match)`
+    t =   106.19s Checking existence of `Button (First Match)`
+    t =   106.68s Checking existence of `Cell (First Match)`
+    t =   107.20s Checking existence of `StaticText (First Match)`
+    t =   107.87s Checking existence of `Button (First Match)`
+    t =   108.38s Checking existence of `Cell (First Match)`
+    t =   109.03s Checking existence of `StaticText (First Match)`
+    t =   109.73s Press Application 'com.apple.mobilesafari'[0.50, 0.72] for 0.1 seconds, then drag to Application 'com.apple.mobilesafari'[0.50, 0.32] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   109.73s     Wait for com.apple.mobilesafari to idle
+    t =   109.73s     Find the Application 'com.apple.mobilesafari'
+    t =   110.04s     Check for interrupting elements affecting "Safari" Application
+    t =   110.28s     Synthesize event
+    t =   110.34s         Find the Application 'com.apple.mobilesafari'
+    t =   110.54s         Find the Application 'com.apple.mobilesafari'
+    t =   110.73s         Find the Application 'com.apple.mobilesafari'
+    t =   110.88s         Find the Application 'com.apple.mobilesafari'
+    t =   111.07s         Find the Application 'com.apple.mobilesafari'
+    t =   112.38s     Wait for com.apple.mobilesafari to idle
+    t =   114.29s Checking existence of `Button (First Match)`
+    t =   114.99s Checking existence of `Cell (First Match)`
+    t =   115.57s Checking existence of `StaticText (First Match)`
+    t =   116.00s Checking existence of `Button (First Match)`
+    t =   116.63s Checking existence of `Cell (First Match)`
+    t =   117.23s Checking existence of `StaticText (First Match)`
+    t =   117.83s Checking existence of `Button (First Match)`
+    t =   118.37s Checking existence of `Cell (First Match)`
+    t =   118.81s Checking existence of `StaticText (First Match)`
+    t =   119.27s Press Application 'com.apple.mobilesafari'[0.50, 0.72] for 0.1 seconds, then drag to Application 'com.apple.mobilesafari'[0.50, 0.32] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   119.27s     Wait for com.apple.mobilesafari to idle
+    t =   119.28s     Find the Application 'com.apple.mobilesafari'
+    t =   119.71s     Check for interrupting elements affecting "Safari" Application
+    t =   120.01s     Synthesize event
+    t =   120.07s         Find the Application 'com.apple.mobilesafari'
+    t =   120.35s         Find the Application 'com.apple.mobilesafari'
+    t =   120.54s         Find the Application 'com.apple.mobilesafari'
+    t =   120.71s         Find the Application 'com.apple.mobilesafari'
+    t =   120.92s         Find the Application 'com.apple.mobilesafari'
+    t =   122.21s     Wait for com.apple.mobilesafari to idle
+    t =   124.81s Checking existence of `Button (First Match)`
+    t =   125.33s Checking existence of `Cell (First Match)`
+    t =   125.66s Checking existence of `StaticText (First Match)`
+    t =   126.04s Requesting snapshot of accessibility hierarchy for app with pid 53253
+    t =   134.99s Requesting snapshot of accessibility hierarchy for app with pid 53253
+    t =   135.77s Tear Down
+Test Case '-[PhoneTests.PhoneTests test3Install]' passed (136.129 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 09:19:42.945.
+	 Executed 1 test, with 0 failures (0 unexpected) in 136.129 (136.131) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 09:19:42.947.
+	 Executed 1 test, with 0 failures (0 unexpected) in 136.129 (136.133) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 09:19:42.948.
+	 Executed 1 test, with 0 failures (0 unexpected) in 136.129 (136.136) seconds
+2026-12-23 09:19:43.822 xcodebuild[50501:123963] [MT] IDETestOperationsObserverDebug: 200.875 elapsed -- Testing started completed.
+2026-12-23 09:19:43.822 xcodebuild[50501:123963] [MT] IDETestOperationsObserverDebug: 0.001 sec, +0.001 sec -- start
+2026-12-23 09:19:43.822 xcodebuild[50501:123963] [MT] IDETestOperationsObserverDebug: 200.875 sec, +200.874 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_09-16-22-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

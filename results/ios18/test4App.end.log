@@ -1,0 +1,54 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination id=0E35278A-84FB-4E53-9621-13E45896124F -derivedDataPath dd -only-testing PhoneTests/PhoneTests/test4App
+
+2026-12-23 09:20:25.258888+0000 PhoneTests-Runner[56390:139612] [Default] Running tests...
+2026-12-23 09:20:26.516652+0000 PhoneTests-Runner[56390:139907] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-23 09:20:26.560997+0000 PhoneTests-Runner[56390:139907] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 09:20:36.929.
+Test Suite 'PhoneTests.xctest' started at 2026-12-23 09:20:36.930.
+Test Suite 'PhoneTests' started at 2026-12-23 09:20:36.931.
+Test Case '-[PhoneTests.PhoneTests test4App]' started.
+    t =     0.00s Start Test at 2026-12-23 09:20:36.934
+    t =     0.04s Set Up
+    t =     0.05s Pressing Home button
+    t =     2.60s Checking existence of `"Jump Bot" Icon`
+    t =    14.22s Swipe left Application 'com.apple.springboard'
+    t =    14.22s     Wait for com.apple.springboard to idle
+    t =    14.23s     Find the Application 'com.apple.springboard'
+    t =    14.43s     Check for interrupting elements affecting " " Application
+    t =    14.78s     Synthesize event
+    t =    15.29s     Wait for com.apple.springboard to idle
+    t =    16.83s Checking existence of `"Jump Bot" Icon`
+    t =    18.73s Swipe left Application 'com.apple.springboard'
+    t =    18.73s     Wait for com.apple.springboard to idle
+    t =    18.74s     Find the Application 'com.apple.springboard'
+    t =    18.89s     Check for interrupting elements affecting " " Application
+    t =    19.05s     Synthesize event
+    t =    19.72s     Wait for com.apple.springboard to idle
+    t =    20.74s Checking existence of `"Jump Bot" Icon`
+    t =    22.05s Swipe left Application 'com.apple.springboard'
+    t =    22.05s     Wait for com.apple.springboard to idle
+    t =    22.06s     Find the Application 'com.apple.springboard'
+    t =    22.27s     Check for interrupting elements affecting " " Application
+    t =    22.48s     Synthesize event
+    t =    22.93s     Wait for com.apple.springboard to idle
+    t =    24.52s Checking existence of `"Jump Bot" Icon`
+    t =    27.81s Tear Down
+Test Case '-[PhoneTests.PhoneTests test4App]' passed (30.669 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 09:21:07.602.
+	 Executed 1 test, with 0 failures (0 unexpected) in 30.669 (30.671) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 09:21:07.603.
+	 Executed 1 test, with 0 failures (0 unexpected) in 30.669 (30.673) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 09:21:07.604.
+	 Executed 1 test, with 0 failures (0 unexpected) in 30.669 (30.675) seconds
+2026-12-23 09:21:08.136 xcodebuild[54995:136172] [MT] IDETestOperationsObserverDebug: 64.337 elapsed -- Testing started completed.
+2026-12-23 09:21:08.136 xcodebuild[54995:136172] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 09:21:08.136 xcodebuild[54995:136172] [MT] IDETestOperationsObserverDebug: 64.337 sec, +64.336 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_09-20-03-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

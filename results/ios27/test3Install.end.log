@@ -1,0 +1,80 @@
+pplication for URL https://jump-bot.pages.dev/try/#get
+    t =    13.62s     Wait for com.apple.mobilesafari to idle
+    t =    18.83s Wait for com.apple.mobilesafari to become Running Foreground
+    t =    27.90s Waiting 3.0s for Button (First Match) to exist
+    t =    28.92s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    28.92s         Checking existence of `Button (First Match)`
+    t =    29.17s Find the Button (First Match)
+    t =    29.26s Tap Application 'com.apple.mobilesafari'[0.00, 0.00] -> (290.2, 816.2)
+    t =    29.26s     Wait for com.apple.mobilesafari to idle
+    t =    29.27s     Find the Application 'com.apple.mobilesafari'
+    t =    29.52s     Check for interrupting elements affecting "Safari" Application
+    t =    29.61s     Synthesize event
+    t =    29.62s         Find the Application 'com.apple.mobilesafari'
+    t =    29.76s         Find the Application 'com.apple.mobilesafari'
+    t =    29.98s         Find the Application 'com.apple.mobilesafari'
+    t =    30.58s     Wait for com.apple.mobilesafari to idle
+    t =    32.30s Checking existence of `Button (First Match)`
+    t =    32.42s Waiting 3.0s for Button (First Match) to exist
+    t =    33.50s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    33.50s         Checking existence of `Button (First Match)`
+    t =    33.60s         Capturing element debug description
+    t =    34.45s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    34.45s         Checking existence of `Button (First Match)`
+    t =    34.54s         Capturing element debug description
+    t =    35.43s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    35.43s         Checking existence of `Button (First Match)`
+    t =    35.54s         Capturing element debug description
+    t =    35.54s     Checking existence of `Button (First Match)`
+    t =    35.61s Collecting debug information to assist test failure triage
+    t =    35.61s     Requesting snapshot of accessibility hierarchy for app with pid 8876
+    t =    35.74s Checking existence of `Button (First Match)`
+    t =    35.85s Waiting 3.0s for Button (First Match) to exist
+    t =    36.91s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    36.91s         Checking existence of `Button (First Match)`
+    t =    36.99s         Capturing element debug description
+    t =    37.86s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    37.86s         Checking existence of `Button (First Match)`
+    t =    38.03s         Capturing element debug description
+    t =    38.85s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    38.85s         Checking existence of `Button (First Match)`
+    t =    39.01s         Capturing element debug description
+    t =    39.01s     Checking existence of `Button (First Match)`
+    t =    39.17s Collecting debug information to assist test failure triage
+    t =    39.17s     Requesting snapshot of accessibility hierarchy for app with pid 8876
+    t =    39.39s Waiting 3.0s for Button (First Match) to exist
+    t =    40.42s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    40.42s         Checking existence of `Button (First Match)`
+    t =    40.55s         Capturing element debug description
+    t =    41.40s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    41.40s         Checking existence of `Button (First Match)`
+    t =    41.59s         Capturing element debug description
+    t =    42.40s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    42.40s         Checking existence of `Button (First Match)`
+    t =    42.68s         Capturing element debug description
+    t =    42.68s     Checking existence of `Button (First Match)`
+    t =    43.05s Collecting debug information to assist test failure triage
+    t =    43.05s     Requesting snapshot of accessibility hierarchy for app with pid 8876
+    t =    46.06s Requesting snapshot of accessibility hierarchy for app with pid 8876
+    t =    48.30s Requesting snapshot of accessibility hierarchy for app with pid 8876
+    t =    48.43s Tear Down
+Test Case '-[PhoneTests.PhoneTests test3Install]' passed (69.195 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 08:56:00.578.
+	 Executed 1 test, with 0 failures (0 unexpected) in 69.195 (69.203) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 08:56:00.579.
+	 Executed 1 test, with 0 failures (0 unexpected) in 69.195 (69.205) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 08:56:00.581.
+	 Executed 1 test, with 0 failures (0 unexpected) in 69.195 (69.214) seconds
+2026-12-23 08:56:03.230 xcodebuild[7748:29414] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 08:56:03.583 xcodebuild[7748:29414] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 08:56:04.135 xcodebuild[7748:29414] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 08:56:04.589 xcodebuild[7748:29414] [MT] IDETestOperationsObserverDebug: 127.703 elapsed -- Testing started completed.
+2026-12-23 08:56:04.589 xcodebuild[7748:29414] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 08:56:04.589 xcodebuild[7748:29414] [MT] IDETestOperationsObserverDebug: 127.703 sec, +127.703 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_08-53-56-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
