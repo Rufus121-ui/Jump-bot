@@ -1,0 +1,37 @@
+{
+  "id": "/try/",
+  "name": "Jump Bot",
+  "short_name": "Jump Bot",
+  "description": "A crypto bot that checks every dip and asks before it buys. Practice money and live prices. On your iPhone it installs from here, without the App Store.",
+  "lang": "en",
+  "start_url": "./?app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0819",
+  "theme_color": "#0b0819",
+  "categories": [
+    "finance",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

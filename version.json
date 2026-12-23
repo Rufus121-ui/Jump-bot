@@ -1,0 +1,48 @@
+{
+  "version": "1.30.0",
+  "versionCode": 1300,
+  "released": "2026-12-23",
+  "new": "A game that trains your eye. “Real dip or fake?” freezes a falling price and gives you 3 seconds to decide, against The Hi, Jump Bot’s cat. Every answer shows what gave it away. Five new charts a day, the same for everyone, and training without a clock. Made-up coins, no money.",
+  "notes": [
+    "A game that trains your eye: \"Real dip or fake?\", on Home. A price falls, then it freezes, and you have 3 seconds to decide. Then the chart goes on and shows the one thing that gave it away: a lonely price, a cliff, a gap that opens, or a coin that always jumps like that.",
+    "You play against The Hi, Jump Bot's cat. It uses the bot's own fake check, and it can be wrong too.",
+    "Five charts a day, the same five for everyone, and as much training as you like, without a clock. The kind you miss comes more often.",
+    "The score can be copied as a text or saved as a picture. The coins are made up and there is no money in it. Real markets are harder: a good score doesn't mean that a trade wins."
+  ],
+  "files": [
+    {
+      "name": "JumpBot-1.30.0.apk",
+      "platform": "Android",
+      "size": 1417641,
+      "sha256": "5859623ee95362a15acfeaa6c0ce42e1b48a212293aa93bf4c9d4e45ff1b84de",
+      "url": "https://jump-bot.pages.dev/download/JumpBot-1.30.0.apk"
+    },
+    {
+      "name": "JumpBot-Windows-1.30.0.zip",
+      "platform": "Windows",
+      "size": 6923733,
+      "sha256": "a15fccdfba3e8ac62c93fa2b7ca8fd4efc7685dd48a23e620f3a2359093acac2",
+      "url": "https://jump-bot.pages.dev/download/JumpBot-Windows-1.30.0.zip"
+    }
+  ],
+  "page": {
+    "platform": "Android",
+    "url": "https://jump-bot.pages.dev/update/JumpBot-page-1.30.0.json",
+    "size": 4306280,
+    "shell": 1260
+  },
+  "pages": [
+    {
+      "platform": "Android",
+      "url": "https://jump-bot.pages.dev/update/JumpBot-page-1.30.0.json",
+      "size": 4306280,
+      "shell": 1260
+    },
+    {
+      "platform": "Windows",
+      "url": "https://jump-bot.pages.dev/update/JumpBot-page-1.30.0-windows.json",
+      "size": 4305613,
+      "shell": 1280
+    }
+  ]
+}

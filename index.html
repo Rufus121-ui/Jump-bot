@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jump Bot: the crypto bot that spots fake dips</title>
+<meta name="description" content="Jump Bot watches crypto prices, checks every dip, asks you before it buys, and starts with pretend money. Version 1.30.0 for iPhone, Android, Windows, Mac and Linux.">
+<meta name="theme-color" content="#0c0720">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<link rel="canonical" href="https://jump-bot.pages.dev/">
+<meta property="og:url" content="https://jump-bot.pages.dev/">
+<meta property="og:image" content="https://jump-bot.pages.dev/assets/og.jpg">
+<meta name="twitter:image" content="https://jump-bot.pages.dev/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jump Bot: the crypto bot that spots fake dips">
+<meta property="og:description" content="Jump Bot watches crypto prices, checks every dip, asks you before it buys, and starts with pretend money. Version 1.30.0 for iPhone, Android, Windows, Mac and Linux.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+/* Which device is this? The page then shows that device's button and steps. (The same functions as in the app: src/web.js.) */
+var deviceOf = function deviceOf({ userAgent = '', maxTouchPoints = 0, platform = '' } = {}) {
+  if (/iPhone|iPod/.test(userAgent)) return 'iphone';
+  if (/iPad/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1)) return 'ipad';
+  if (/Android/.test(userAgent)) return 'android';
+  if (/Windows NT/.test(userAgent)) return 'windows';
+  if (/Macintosh/.test(userAgent)) return 'mac';
+  if (/Linux/.test(userAgent)) return maxTouchPoints > 1 && /arm|aarch/i.test(platform) ? 'android' : 'linux';
+  return 'computer';
+  };
+var browserOf = function browserOf(userAgent = '') {
+  if (/CriOS\//.test(userAgent)) return 'chrome-ios';
+  if (/Chrom(e|ium)\/|Edg\//.test(userAgent)) return 'chromium';
+  return /Version\/\d+[^)]*Safari\//.test(userAgent) ? 'safari' : 'other';
+  };
+var safariOf = (userAgent = '') => Number((/Version\/(\d+)/.exec(userAgent) || [])[1]) || 0;
+var insideApp = function insideApp(userAgent = '') {
+  const found = [['TikTok', /musical_ly|TikTok|Bytedance/i], ['Instagram', /Instagram/i], ['Facebook', /FBAN|FBAV/], ['Snapchat', /Snapchat/i], ['LINE', /\bLine\//i]]
+    .find(([, sign]) => sign.test(userAgent));
+  return found ? found[0] : '';
+  };
+var DEVICE = deviceOf(navigator);
+document.documentElement.setAttribute('data-device', DEVICE);
+/* In the app's Christmas season (src/season.js) the cat wears its hat. */
+var LAST_DAY = 6;
+var inSeason = function inSeason(date) {
+  return date.getMonth() === 11 || (date.getMonth() === 0 && date.getDate() <= LAST_DAY);
+};
+if (inSeason(new Date())) document.documentElement.setAttribute('data-xmas', '');
+</script>
+<style>
+@font-face { font-family: 'Archivo Black'; font-display: swap; src: url(assets/fonts/archivo-black-400.woff2) format('woff2'); }
+@font-face { font-family: 'Fira Sans'; font-weight: 400; font-display: swap; src: url(assets/fonts/fira-sans-400.woff2) format('woff2'); }
+@font-face { font-family: 'Fira Sans'; font-weight: 600; font-display: swap; src: url(assets/fonts/fira-sans-600.woff2) format('woff2'); }
+@font-face { font-family: 'Fira Sans'; font-weight: 800; font-display: swap; src: url(assets/fonts/fira-sans-800.woff2) format('woff2'); }
+:root {
+  color-scheme: dark;
+  --night: #0c0720; --night-2: #120b2b; --ink: #f4f0ff; --muted: #b3aad3; --faint: #8a81ad;
+  --glass: rgba(255, 255, 255, 0.055); --rim: rgba(255, 255, 255, 0.12);
+  --signal: #ffc43d; --signal-ink: #1a1300; --pink: #ff4fd8; --cyan: #1fd5ff; --mint: #35f2a0;
+  --brand: linear-gradient(90deg, #1fd5ff, #8b5cf6 55%, #ff3fcf);
+  --display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
+  --text: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 400 17px/1.55 var(--text); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
+  radial-gradient(60vmax 50vmax at 92% 0%, rgba(255, 63, 207, 0.20), transparent 70%),
+  radial-gradient(60vmax 50vmax at 0% 100%, rgba(31, 213, 255, 0.12), transparent 70%),
+  radial-gradient(80vmax 60vmax at 50% 40%, rgba(109, 61, 242, 0.22), transparent 75%); }
+a { color: var(--ink); text-decoration-color: rgba(255, 196, 61, 0.7); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--signal); }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+/* the top: the app's own mark and name */
+.top { display: flex; align-items: center; gap: 12px; padding-block: 18px; }
+.mark { flex: none; width: 44px; height: 44px; border-radius: 13px; border: 1px solid rgba(255, 196, 61, 0.5); background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  box-shadow: 0 0 22px rgba(255, 196, 61, 0.35); display: grid; place-items: center; }
+.mark svg { width: 28px; height: 28px; overflow: visible; }
+.name { font: 400 24px/1 var(--display); letter-spacing: -0.01em; margin: 0; }
+.name span, .brand { background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.chip { margin-left: auto; font-weight: 600; font-size: 14px; color: var(--muted); border: 1px solid var(--rim); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+
+/* inside TikTok or another app: said before anything else */
+.first { margin: 6px 0 4px; padding: 18px 18px 16px; border-radius: 22px; border: 2px solid var(--signal); background: rgba(255, 196, 61, 0.08); max-width: 560px; }
+.first h2 { margin: 0 0 4px; font: 400 25px/1.15 var(--display); letter-spacing: -0.01em; }
+.first p { margin: 0; color: #e6e0fb; }
+.first-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.first-pics figure { margin: 0; }
+.first-pics figcaption { margin-top: 7px; font-size: 16px; }
+.first-pics svg, .pics svg { display: block; width: 100%; height: auto; font-family: var(--text); --p-bg: #1d1440; --p-line: rgba(255, 255, 255, 0.2); --p-bar: #43346f; --p-ink: #f3efff; --p-hi: #ffc43d; --p-hi-ink: #1a1300; }
+.first-copy { font-size: 15px; }
+.first-copy button { display: block; width: 100%; min-height: 50px; margin: 0 0 9px; border: 0; border-radius: 16px; background: var(--signal); color: var(--signal-ink); font: 800 18px/1.2 var(--text); cursor: pointer; }
+.card ol.pics { padding-left: 0; counter-reset: step; }
+.card .before { margin: 0 0 16px; }
+.pics li { counter-increment: step; list-style: none; display: grid; grid-template-columns: minmax(92px, 41%) minmax(0, 1fr); gap: 14px; align-items: center; margin: 0 0 14px; line-height: 1.4; }
+.pics li > span::before { content: counter(step) ". "; color: var(--signal); font-weight: 800; }
+.pics small { display: block; margin-top: 3px; font-size: 14px; color: var(--muted); }
+
+/* a tap shows on the thing itself, not as a coloured box of the phone's own */
+html { -webkit-tap-highlight-color: transparent; }
+a:active, button:active, summary:active { opacity: 0.75; }
+
+/* the first screen: the promise, the two downloads, the video playing on a phone */
+.hero { display: grid; gap: 40px; padding-block: 28px 56px; align-items: center; }
+h1 { font: 400 clamp(42px, 10.5vw, 86px)/0.98 var(--display); letter-spacing: -0.02em; margin: 0 0 20px; text-wrap: balance; }
+h1 .hi { color: var(--signal); text-shadow: 0 0 34px rgba(255, 196, 61, 0.45); }
+.lead { font-size: clamp(18px, 2.4vw, 21px); color: #e6e0fb; max-width: 34em; margin: 0 0 28px; }
+.get { display: grid; gap: 12px; max-width: 470px; }
+.dl { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 12px 20px; border-radius: 20px; text-decoration: none; color: var(--ink);
+  background: var(--glass); border: 1.5px solid rgba(255, 196, 61, 0.45); transition: transform 0.12s ease, box-shadow 0.12s ease; }
+.dl:hover { box-shadow: 0 0 0 1px rgba(255, 196, 61, 0.6), 0 10px 30px rgba(0, 0, 0, 0.35); }
+.dl:active { transform: scale(0.985); }
+.dl[hidden], .first[hidden], .card ol.pics[hidden] { display: none; }
+/* one yellow button, for the device it is opened on; without the script all of them, with "Try it now" in yellow */
+[data-device] .own { display: none; }
+[data-device="iphone"] .own[data-own~="iphone"], [data-device="ipad"] .own[data-own~="ipad"], [data-device="android"] .own[data-own~="android"], [data-device="windows"] .own[data-own~="windows"],
+[data-device="mac"] .own[data-own~="mac"], [data-device="linux"] .own[data-own~="linux"], [data-device="computer"] .own[data-own~="computer"] { display: flex; }
+:root:not([data-device]) #tryNow { order: -1; }
+[data-device] .own, :root:not([data-device]) #tryNow { background: var(--signal); color: var(--signal-ink); border-color: var(--signal); box-shadow: 0 0 36px rgba(255, 196, 61, 0.35); }
+.dl svg { flex: none; width: 30px; height: 30px; }
+.dl b { display: block; font-weight: 800; font-size: 19px; line-height: 1.2; }
+.dl small { display: block; font-size: 14.5px; opacity: 0.8; margin-top: 2px; }
+/* the game: a small night scene with Jump Bot's cat behind its edge */
+.play { display: flex; align-items: flex-end; gap: 6px 10px; min-height: 100px; max-width: 470px; margin-top: 12px; padding: 0 16px 0 8px; overflow: hidden; border: 1px solid var(--rim); border-radius: 18px; color: var(--ink); text-decoration: none;
+  background: radial-gradient(70% 130% at 100% 0%, rgba(214, 44, 196, 0.42), transparent 70%), radial-gradient(60% 120% at 0% 100%, rgba(6, 150, 196, 0.42), transparent 70%), #150c2e; }
+.play-cat { flex: none; margin-bottom: -8px; line-height: 0; }
+.play .hi { position: relative; display: block; height: 88px; }
+.play .hi svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.play .hi .hi-back { position: relative; display: block; width: auto; }
+.play .hi-hat { display: none; }
+[data-xmas] .play .hi-hat { display: inline; }
+.play-words { flex: 1; min-width: 0; align-self: center; padding: 14px 0; }
+@media (min-width: 420px) { .play { gap: 6px 16px; } .play .hi { height: 98px; } }
+.play-words b { display: block; font-weight: 800; font-size: 17px; line-height: 1.3; }
+.play-words small { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; line-height: 1.38; }
+.play-go { flex: none; align-self: center; padding: 9px 15px; border-radius: 13px; background: var(--signal); color: #1a1300; font-weight: 800; }
+.play .hi-head { transform-origin: 50% 90%; animation: nod 0.62s ease-in-out infinite alternate; }
+@keyframes nod { from { transform: translateY(-0.6%) rotate(-1.4deg); } to { transform: translateY(1.5%) rotate(1.4deg); } }
+.others { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 470px; margin: 16px 0 0; font-size: 15.5px; color: var(--muted); }
+.others a { padding: 7px 14px; border: 1px solid var(--rim); border-radius: 999px; background: var(--glass); text-decoration: none; font-weight: 600; }
+.others a:hover, .tabs button:hover { border-color: rgba(255, 196, 61, 0.6); }
+[data-device="iphone"] .others [data-tab="iphone"], [data-device="ipad"] .others [data-tab="iphone"], [data-device="android"] .others [data-tab="android"],
+[data-device="windows"] .others [data-tab="windows"], [data-device="mac"] .others [data-tab="mac"], [data-device="linux"] .others [data-tab="linux"] { display: none; }
+.note { max-width: 470px; margin: 14px 0 0; padding: 12px 16px; border-radius: 14px; background: rgba(255, 196, 61, 0.1); border: 1px solid rgba(255, 196, 61, 0.35); font-size: 15.5px; }
+.fine { color: var(--faint); font-size: 14.5px; margin: 16px 0 0; }
+.phone { justify-self: center; width: min(320px, 78vw); aspect-ratio: 9 / 16; border-radius: 40px; padding: 10px; background: linear-gradient(150deg, #2a2148, #0b0716 45%, #1b1433);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 40px 90px rgba(0, 0, 0, 0.55), 0 0 80px rgba(139, 92, 246, 0.4); }
+.phone video { width: 100%; height: 100%; border-radius: 31px; display: block; object-fit: cover; background: #0c0720; }
+
+/* the buy line: the app's dashed yellow line divides the page */
+.line { height: 4px; border: 0; margin: 0; background: linear-gradient(90deg, var(--signal) 55%, transparent 55%) 0 0 / 30px 4px repeat-x; opacity: 0.75;
+  filter: drop-shadow(0 0 6px rgba(255, 196, 61, 0.6)); }
+section { padding-block: 56px; }
+h2 { font: 400 clamp(30px, 5.5vw, 44px)/1.05 var(--display); letter-spacing: -0.015em; margin: 0 0 28px; text-wrap: balance; }
+h3 { font-weight: 800; font-size: 21px; line-height: 1.25; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+.muted { color: var(--muted); }
+
+/* what it does: three real screens, then three more points */
+.shots { display: grid; gap: 22px; }
+.shot { background: var(--glass); border: 1px solid var(--rim); border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 560; object-fit: cover; object-position: top; border-bottom: 1px solid var(--rim); }
+.shot div { padding: 20px 22px 22px; }
+.shot p { color: var(--muted); margin: 0; }
+.new-tag { display: inline-block; vertical-align: 3px; margin-left: 8px; font-size: 12.5px; font-weight: 800; color: var(--signal-ink); background: var(--signal); border-radius: 999px; padding: 2px 9px; }
+.points { display: grid; gap: 22px; margin-top: 30px; }
+.points > div { padding-left: 18px; border-left: 3px solid rgba(139, 92, 246, 0.7); }
+.points p { color: var(--muted); margin: 0; }
+
+/* what is new, how to install, before you start */
+.news { max-width: 760px; }
+.news p { font-size: 18px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.tabs button { min-height: 44px; padding: 8px 18px; border: 1.5px solid var(--rim); border-radius: 999px; background: var(--glass); color: var(--ink); font: 600 16.5px/1.2 var(--text); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--signal); border-color: var(--signal); color: var(--signal-ink); font-weight: 800; }
+:root:not([data-device]) .tabs, [data-device] .cards h3 { display: none; }
+.cards { display: grid; gap: 22px; scroll-margin-top: 16px; }
+.card[hidden] { display: none; }
+.card { background: var(--glass); border: 1px solid var(--rim); border-radius: 24px; padding: 24px; }
+.card ol { margin: 0; padding-left: 22px; }
+.card li { margin-bottom: 8px; }
+.card li::marker { color: var(--signal); font-weight: 800; }
+.card .muted { font-size: 15.5px; margin: 14px 0 0; }
+.safe { display: grid; gap: 14px; max-width: 820px; padding: 0; margin: 0; list-style: none; }
+.safe li { position: relative; padding-left: 30px; }
+.safe li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 16px; height: 4px; border-radius: 2px; background: var(--signal); box-shadow: 0 0 8px rgba(255, 196, 61, 0.7); }
+
+/* check the files */
+.sums { display: grid; gap: 14px; }
+.sum { background: var(--glass); border: 1px solid var(--rim); border-radius: 18px; padding: 16px 18px; min-width: 0; }
+.sum b { font-weight: 800; }
+.sum code { display: block; margin-top: 6px; font: 500 14px/1.5 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; color: #d9d3f2; overflow-wrap: anywhere; }
+.how { color: var(--muted); font-size: 15.5px; margin-top: 16px; max-width: 760px; }
+.how code { overflow-wrap: anywhere; font: 500 14.5px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; color: var(--ink); background: rgba(255, 255, 255, 0.07); padding: 1px 6px; border-radius: 6px; }
+
+footer { padding-block: 36px calc(36px + env(safe-area-inset-bottom, 0px)); color: var(--faint); font-size: 14.5px; }
+footer p { margin: 0 0 6px; }
+
+@media (min-width: 860px) {
+  .hero { grid-template-columns: 1.15fr 0.85fr; padding-block: 48px 80px; }
+  .shots, .points { grid-template-columns: repeat(3, 1fr); }
+  .sums { grid-template-columns: 1fr 1fr; }
+  .card { padding: 30px 32px; }
+  .card ol.pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+  .pics li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; margin: 0; }
+  section { padding-block: 72px; }
+}
+@media (prefers-reduced-motion: reduce) { .dl { transition: none; } .dl:active { transform: none; } .play .hi-head { animation: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="pic-dots-top" viewBox="0 0 156 108"><rect x="8" y="6" width="140" height="132" rx="20" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><path d="M21 24.500 30 33.500M30 24.500 21 33.500" fill="none" stroke="var(--p-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="25" width="46" height="7" rx="3.5" fill="var(--p-line)"/><circle cx="126" cy="29" r="11.500" fill="var(--p-hi)"/><g transform="translate(126 29)"><circle cx="-4.6" cy="0" r="1.6" fill="var(--p-hi-ink)"/><circle cx="0" cy="0" r="1.6" fill="var(--p-hi-ink)"/><circle cx="4.6" cy="0" r="1.6" fill="var(--p-hi-ink)"/></g><circle cx="126" cy="29" r="16" fill="none" stroke="var(--p-hi)" stroke-width="2.6"/><rect x="22" y="60" width="84" height="5" rx="2.5" fill="var(--p-line)"/><rect x="22" y="74" width="60" height="5" rx="2.5" fill="var(--p-line)"/><rect x="22" y="88" width="72" height="5" rx="2.5" fill="var(--p-line)"/></symbol>
+<symbol id="pic-row-browser" viewBox="0 0 156 108"><rect x="8" y="6" width="140" height="132" rx="16" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><rect x="66" y="12" width="24" height="3" rx="1.5" fill="var(--p-line)"/><circle cx="30" cy="33" r="9" fill="var(--p-bar)"/><circle cx="62" cy="33" r="9" fill="var(--p-bar)"/><circle cx="94" cy="33" r="9" fill="var(--p-bar)"/><circle cx="126" cy="33" r="9" fill="var(--p-bar)"/><rect x="20" y="53" width="74" height="5" rx="2.5" fill="var(--p-line)"/><rect x="14" y="65" width="128" height="25" rx="8" fill="var(--p-hi)"/><text x="22" y="81.2" font-size="11" font-weight="700" fill="var(--p-hi-ink)">Open in browser</text><g transform="translate(130 77.5)"><circle r="6" fill="none" stroke="var(--p-hi-ink)" stroke-width="1.7"/><path d="M-6 0H6M0-6c-3.600 3.600-3.600 8.400 0 12M0-6c3.600 3.600 3.600 8.400 0 12" fill="none" stroke="var(--p-hi-ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="20" y="98" width="58" height="5" rx="2.5" fill="var(--p-line)"/></symbol>
+<symbol id="pic-share-lines" viewBox="0 0 156 108"><rect x="8" y="-30" width="140" height="132" rx="20" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><rect x="114" y="8" width="24" height="5" rx="2.5" fill="var(--p-line)"/><rect x="114" y="20" width="18" height="5" rx="2.5" fill="var(--p-line)"/><circle cx="24" cy="84" r="9.500" fill="var(--p-bar)"/><path d="M25.800 79.800 21.600 84l4.200 4.200" fill="none" stroke="var(--p-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="38" y="73" width="80" height="22" rx="11" fill="var(--p-bar)"/><text x="90" y="86.9" font-size="8" font-weight="700" fill="var(--p-ink)" text-anchor="middle">jump-bot</text><circle cx="132" cy="84" r="9.500" fill="var(--p-bar)"/><g transform="translate(132 84)"><path d="M-5-2H2V5H-5ZM-2-5H5V2" fill="none" stroke="var(--p-ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="22" y="6" width="84" height="53" rx="11" fill="var(--p-bar)"/><rect x="26" y="10" width="76" height="22" rx="8" fill="var(--p-hi)"/><g transform="translate(39 21.3)"><path d="M0 2.500V-6.500M-3.200-3.700 0-7l3.200 3.300M-3.400-1.200H-5.200V7H5.200V-1.200H3.400" fill="none" stroke="var(--p-hi-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="51" y="25" font-size="11.5" font-weight="700" fill="var(--p-hi-ink)">Share</text><rect x="32" y="39" width="48" height="5" rx="2.5" fill="var(--p-line)"/><rect x="32" y="49" width="34" height="5" rx="2.5" fill="var(--p-line)"/><circle cx="53" cy="84" r="10.500" fill="var(--p-hi)"/><g transform="translate(53 84)"><path d="M-4.500-3.600H4.500M-4.500 0H4.500M-4.500 3.600H1.200" fill="none" stroke="var(--p-hi-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="53" cy="84" r="15" fill="none" stroke="var(--p-hi)" stroke-width="2.6"/><path d="M53 67V62" fill="none" stroke="var(--p-hi)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="pic-row-home-more" viewBox="0 0 156 108"><rect x="8" y="6" width="140" height="132" rx="16" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><rect x="66" y="12" width="24" height="3" rx="1.5" fill="var(--p-line)"/><circle cx="30" cy="33" r="9" fill="var(--p-bar)"/><circle cx="62" cy="33" r="9" fill="var(--p-bar)"/><circle cx="94" cy="33" r="9" fill="var(--p-bar)"/><rect x="20" y="53" width="74" height="5" rx="2.5" fill="var(--p-line)"/><circle cx="125" cy="33" r="10" fill="var(--p-hi)"/><g transform="translate(125 33.6)"><path d="M-4-2 0 2l4-4" fill="none" stroke="var(--p-hi-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="125" cy="33" r="14.5" fill="none" stroke="var(--p-hi)" stroke-width="2.6"/><path d="M125 49.500V61" fill="none" stroke="var(--p-hi)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="65" width="128" height="25" rx="8" fill="var(--p-hi)"/><text x="22" y="81.2" font-size="10" font-weight="700" fill="var(--p-hi-ink)">Add to Home Screen</text><g transform="translate(130 77.5)"><path d="M-3.100-6.200h6.200a3.100 3.100 0 0 1 3.100 3.100v6.200a3.100 3.100 0 0 1-3.100 3.100h-6.200a3.100 3.100 0 0 1-3.100-3.100v-6.200a3.100 3.100 0 0 1 3.100-3.100ZM0-3v6M-3 0h6" fill="none" stroke="var(--p-hi-ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="20" y="98" width="58" height="5" rx="2.5" fill="var(--p-line)"/></symbol>
+<symbol id="pic-yes-app" viewBox="0 0 156 108"><rect x="8" y="6" width="140" height="132" rx="16" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><rect x="20" y="20" width="26" height="6" rx="3" fill="var(--p-line)"/><rect x="56" y="20" width="34" height="6" rx="3" fill="var(--p-line)"/><rect x="104" y="13" width="34" height="20" rx="10" fill="var(--p-hi)"/><text x="121" y="26.7" font-size="10.5" font-weight="700" fill="var(--p-hi-ink)" text-anchor="middle">Add</text><rect x="99.5" y="8.5" width="43" height="29" rx="14.5" fill="none" stroke="var(--p-hi)" stroke-width="2.600"/><g transform="translate(38 61)"><g transform="scale(0.96875)"><rect x="-16" y="-16" width="32" height="32" rx="7.600" fill="#14233f" stroke="#c79a3c" stroke-width="1"/><g transform="translate(-10.400 -10.400) scale(0.65)"><path d="M2 12H30" stroke="#ffc43d" stroke-width="3.200" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/><path d="M3 27 10 22 15 25 21 16 28 4" fill="none" stroke="#eef3fb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><text x="62" y="60" font-size="11.5" font-weight="700" fill="var(--p-ink)">Jump Bot</text><rect x="62" y="67" width="60" height="5" rx="2.5" fill="var(--p-line)"/><text x="22" y="95" font-size="8.6" font-weight="700" fill="var(--p-ink)">Open as Web App</text><rect x="112" y="85" width="25" height="14" rx="7" fill="#2fb866"/><circle cx="130" cy="92" r="5.400" fill="#fff"/></symbol>
+<symbol id="pic-share-dots" viewBox="0 0 156 108"><rect x="8" y="-30" width="140" height="132" rx="20" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><rect x="22" y="8" width="32" height="5" rx="2.5" fill="var(--p-line)"/><rect x="22" y="20" width="24" height="5" rx="2.5" fill="var(--p-line)"/><circle cx="26" cy="84" r="11" fill="var(--p-bar)"/><path d="M28 79.500 23.500 84l4.500 4.500" fill="none" stroke="var(--p-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="42" y="73" width="62" height="22" rx="11" fill="var(--p-bar)"/><text x="73" y="86.9" font-size="8" font-weight="700" fill="var(--p-ink)" text-anchor="middle">jump-bot</text><rect x="64" y="6" width="78" height="53" rx="11" fill="var(--p-bar)"/><rect x="68" y="10" width="70" height="22" rx="8" fill="var(--p-hi)"/><g transform="translate(80 21.3)"><path d="M0 2.500V-6.500M-3.200-3.700 0-7l3.200 3.300M-3.400-1.200H-5.200V7H5.200V-1.200H3.400" fill="none" stroke="var(--p-hi-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="92" y="25" font-size="11.5" font-weight="700" fill="var(--p-hi-ink)">Share</text><rect x="74" y="39" width="44" height="5" rx="2.5" fill="var(--p-line)"/><rect x="74" y="49" width="32" height="5" rx="2.5" fill="var(--p-line)"/><circle cx="124" cy="84" r="11" fill="var(--p-hi)"/><g transform="translate(124 84)"><circle cx="-4.6" cy="0" r="1.6" fill="var(--p-hi-ink)"/><circle cx="0" cy="0" r="1.6" fill="var(--p-hi-ink)"/><circle cx="4.6" cy="0" r="1.6" fill="var(--p-hi-ink)"/></g><circle cx="124" cy="84" r="15.5" fill="none" stroke="var(--p-hi)" stroke-width="2.6"/><path d="M124 66.500V62" fill="none" stroke="var(--p-hi)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="pic-row-home" viewBox="0 0 156 108"><rect x="8" y="6" width="140" height="132" rx="16" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><rect x="66" y="12" width="24" height="3" rx="1.5" fill="var(--p-line)"/><circle cx="30" cy="33" r="9" fill="var(--p-bar)"/><circle cx="62" cy="33" r="9" fill="var(--p-bar)"/><circle cx="94" cy="33" r="9" fill="var(--p-bar)"/><circle cx="126" cy="33" r="9" fill="var(--p-bar)"/><rect x="20" y="53" width="74" height="5" rx="2.5" fill="var(--p-line)"/><rect x="14" y="65" width="128" height="25" rx="8" fill="var(--p-hi)"/><text x="22" y="81.2" font-size="10" font-weight="700" fill="var(--p-hi-ink)">Add to Home Screen</text><g transform="translate(130 77.5)"><path d="M-3.100-6.200h6.200a3.100 3.100 0 0 1 3.100 3.100v6.200a3.100 3.100 0 0 1-3.100 3.100h-6.200a3.100 3.100 0 0 1-3.100-3.100v-6.200a3.100 3.100 0 0 1 3.100-3.100ZM0-3v6M-3 0h6" fill="none" stroke="var(--p-hi-ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="20" y="98" width="58" height="5" rx="2.5" fill="var(--p-line)"/></symbol>
+<symbol id="pic-share-bar" viewBox="0 0 156 108"><rect x="8" y="-30" width="140" height="132" rx="20" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><rect x="22" y="8" width="70" height="5" rx="2.5" fill="var(--p-line)"/><rect x="22" y="20" width="48" height="5" rx="2.5" fill="var(--p-line)"/><rect x="20" y="37" width="116" height="20" rx="10" fill="var(--p-bar)"/><text x="78" y="49.9" font-size="8" font-weight="700" fill="var(--p-ink)" text-anchor="middle">jump-bot.pages.dev</text><path d="M27 79.500 22.500 84l4.500 4.500M46 79.500l4.500 4.500-4.500 4.500" fill="none" stroke="var(--p-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(109 84)"><path d="M-6-5.500c2.500-1.200 4.500-1.200 6 .5 1.500-1.700 3.500-1.700 6-.5V5c-2.500-1-4.500-1-6 .600C-1.500 4-3.500 4-6 5ZM0-5V5.500" fill="none" stroke="var(--p-ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(132 84)"><path d="M-5.500-2.500H2.500V5.500H-5.500ZM-2.500-5.500H5.500V2.500" fill="none" stroke="var(--p-ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="78" cy="83" r="12.500" fill="var(--p-hi)"/><g transform="translate(78 83)"><path d="M0 2.500V-6.500M-3.200-3.700 0-7l3.200 3.300M-3.400-1.200H-5.200V7H5.200V-1.200H3.400" fill="none" stroke="var(--p-hi-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="78" cy="83" r="17.2" fill="none" stroke="var(--p-hi)" stroke-width="2.6"/></symbol>
+<symbol id="pic-yes-add" viewBox="0 0 156 108"><rect x="8" y="6" width="140" height="132" rx="16" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><rect x="20" y="20" width="26" height="6" rx="3" fill="var(--p-line)"/><rect x="56" y="20" width="34" height="6" rx="3" fill="var(--p-line)"/><rect x="104" y="13" width="34" height="20" rx="10" fill="var(--p-hi)"/><text x="121" y="26.7" font-size="10.5" font-weight="700" fill="var(--p-hi-ink)" text-anchor="middle">Add</text><rect x="99.5" y="8.5" width="43" height="29" rx="14.5" fill="none" stroke="var(--p-hi)" stroke-width="2.600"/><g transform="translate(38 61)"><g transform="scale(0.96875)"><rect x="-16" y="-16" width="32" height="32" rx="7.600" fill="#14233f" stroke="#c79a3c" stroke-width="1"/><g transform="translate(-10.400 -10.400) scale(0.65)"><path d="M2 12H30" stroke="#ffc43d" stroke-width="3.200" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/><path d="M3 27 10 22 15 25 21 16 28 4" fill="none" stroke="#eef3fb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><text x="62" y="60" font-size="11.5" font-weight="700" fill="var(--p-ink)">Jump Bot</text><rect x="62" y="67" width="60" height="5" rx="2.5" fill="var(--p-line)"/><rect x="22" y="90" width="70" height="5" rx="2.5" fill="var(--p-line)"/></symbol>
+<symbol id="pic-share-top" viewBox="0 0 156 108"><rect x="8" y="6" width="140" height="132" rx="20" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><rect x="20" y="18" width="84" height="22" rx="11" fill="var(--p-bar)"/><text x="62" y="31.9" font-size="8" font-weight="700" fill="var(--p-ink)" text-anchor="middle">jump-bot.pages.dev</text><circle cx="126" cy="29" r="11.500" fill="var(--p-hi)"/><g transform="translate(126 29)"><path d="M0 2.500V-6.500M-3.200-3.700 0-7l3.200 3.300M-3.400-1.200H-5.200V7H5.200V-1.200H3.400" fill="none" stroke="var(--p-hi-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="126" cy="29" r="16" fill="none" stroke="var(--p-hi)" stroke-width="2.6"/><rect x="22" y="60" width="84" height="5" rx="2.5" fill="var(--p-line)"/><rect x="22" y="74" width="60" height="5" rx="2.5" fill="var(--p-line)"/><rect x="22" y="88" width="72" height="5" rx="2.5" fill="var(--p-line)"/></symbol>
+<symbol id="pic-file-open" viewBox="0 0 156 108"><rect x="8" y="-30" width="140" height="132" rx="20" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><rect x="22" y="8" width="84" height="5" rx="2.5" fill="var(--p-line)"/><rect x="22" y="20" width="60" height="5" rx="2.5" fill="var(--p-line)"/><rect x="22" y="32" width="72" height="5" rx="2.5" fill="var(--p-line)"/><rect x="15" y="55" width="126" height="38" rx="11" fill="var(--p-bar)"/><g transform="translate(28 74)"><path d="M0-6.200v8M-3.300-1.500 0 1.900l3.300-3.400M-6 6H6" fill="none" stroke="var(--p-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="38" y="76.9" font-size="7.9" font-weight="700" fill="var(--p-ink)">JumpBot.apk</text><rect x="97" y="63" width="38" height="22" rx="11" fill="var(--p-hi)"/><text x="116" y="77.8" font-size="10.5" font-weight="700" fill="var(--p-hi-ink)" text-anchor="middle">Open</text><rect x="92.5" y="58.5" width="47" height="31" rx="15.5" fill="none" stroke="var(--p-hi)" stroke-width="2.600"/></symbol>
+<symbol id="pic-allow-source" viewBox="0 0 156 108"><rect x="8" y="6" width="140" height="132" rx="16" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><g transform="translate(28 26)"><path d="M3.500-6-2.500 0l6 6" fill="none" stroke="var(--p-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="42" y="23" width="60" height="6" rx="3" fill="var(--p-line)"/><rect x="14" y="45" width="128" height="34" rx="10" fill="var(--p-bar)"/><text x="21" y="64.9" font-size="8.2" font-weight="700" fill="var(--p-ink)">Allow from this source</text><rect x="113" y="55" width="25" height="14" rx="7" fill="#2fb866"/><circle cx="131" cy="62" r="5.400" fill="#fff"/><rect x="108.5" y="50.5" width="34" height="23" rx="11.5" fill="none" stroke="var(--p-hi)" stroke-width="2.600"/><rect x="22" y="91" width="84" height="5" rx="2.5" fill="var(--p-line)"/></symbol>
+<symbol id="pic-ask-install" viewBox="0 0 156 108"><rect x="8" y="6" width="140" height="96" rx="18" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><g transform="translate(36 34)"><g transform="scale(0.875)"><rect x="-16" y="-16" width="32" height="32" rx="7.600" fill="#14233f" stroke="#c79a3c" stroke-width="1"/><g transform="translate(-10.400 -10.400) scale(0.65)"><path d="M2 12H30" stroke="#ffc43d" stroke-width="3.200" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/><path d="M3 27 10 22 15 25 21 16 28 4" fill="none" stroke="#eef3fb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><text x="57" y="38" font-size="11.5" font-weight="700" fill="var(--p-ink)">Jump Bot</text><rect x="22" y="57" width="88" height="5" rx="2.5" fill="var(--p-line)"/><rect x="34" y="77" width="34" height="6" rx="3" fill="var(--p-line)"/><rect x="88" y="69" width="46" height="22" rx="11" fill="var(--p-hi)"/><text x="111" y="83.7" font-size="10.5" font-weight="700" fill="var(--p-hi-ink)" text-anchor="middle">Install</text><rect x="83.5" y="64.5" width="55" height="31" rx="15.5" fill="none" stroke="var(--p-hi)" stroke-width="2.600"/></symbol>
+<symbol id="pic-zip-extract" viewBox="0 0 156 108"><rect x="8" y="6" width="140" height="132" rx="16" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><rect x="20" y="20" width="40" height="5" rx="2.5" fill="var(--p-line)"/><rect x="68" y="20" width="26" height="5" rx="2.5" fill="var(--p-line)"/><rect x="14" y="34" width="128" height="25" rx="8" fill="var(--p-bar)"/><g transform="translate(28 46.5)"><rect x="-6" y="-7" width="12" height="14" rx="2.5" fill="none" stroke="var(--p-ink)" stroke-width="1.700"/><path d="M0-6V-1" fill="none" stroke="var(--p-ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="40" y="49.7" font-size="8.6" font-weight="700" fill="var(--p-ink)">JumpBot-Windows</text><rect x="46" y="69" width="90" height="24" rx="9" fill="var(--p-hi)"/><text x="91" y="84.7" font-size="10.5" font-weight="700" fill="var(--p-hi-ink)" text-anchor="middle">Extract all</text><rect x="41.5" y="64.5" width="99" height="33" rx="13.5" fill="none" stroke="var(--p-hi)" stroke-width="2.600"/></symbol>
+<symbol id="pic-exe-open" viewBox="0 0 156 108"><rect x="8" y="6" width="140" height="132" rx="16" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><rect x="20" y="20" width="40" height="5" rx="2.5" fill="var(--p-line)"/><rect x="68" y="20" width="26" height="5" rx="2.5" fill="var(--p-line)"/><rect x="14" y="35" width="128" height="25" rx="8" fill="var(--p-hi)"/><g transform="translate(28 47.5)"><g transform="scale(0.53125)"><rect x="-16" y="-16" width="32" height="32" rx="7.600" fill="#14233f" stroke="#c79a3c" stroke-width="1"/><g transform="translate(-10.400 -10.400) scale(0.65)"><path d="M2 12H30" stroke="#ffc43d" stroke-width="3.200" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/><path d="M3 27 10 22 15 25 21 16 28 4" fill="none" stroke="#eef3fb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><text x="42" y="51.2" font-size="11" font-weight="700" fill="var(--p-hi-ink)">JumpBot.exe</text><rect x="24" y="72" width="74" height="5" rx="2.5" fill="var(--p-line)"/><rect x="24" y="86" width="52" height="5" rx="2.5" fill="var(--p-line)"/><path d="M118 53v17.500l4.100-3.900 2.900 6.600 3.300-1.400-2.900-6.500h5.600Z" fill="#fff" stroke="var(--p-hi-ink)" stroke-width="1.400" stroke-linejoin="round"/></symbol>
+<symbol id="pic-run-anyway" viewBox="0 0 156 108"><rect x="8" y="6" width="140" height="96" rx="12" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><text x="20" y="27" font-size="8.8" font-weight="700" fill="var(--p-ink)">Windows protected your PC</text><rect x="20" y="38" width="96" height="5" rx="2.5" fill="var(--p-line)"/><rect x="18" y="49.5" width="46" height="15" rx="7.5" fill="var(--p-hi)"/><text x="41" y="60.2" font-size="8.2" font-weight="700" fill="var(--p-hi-ink)" text-anchor="middle">More info</text><rect x="66" y="73" width="64" height="20" rx="6" fill="var(--p-hi)"/><text x="98" y="86.6" font-size="9.6" font-weight="700" fill="var(--p-hi-ink)" text-anchor="middle">Run anyway</text><rect x="61.5" y="68.5" width="73" height="29" rx="10.5" fill="none" stroke="var(--p-hi)" stroke-width="2.600"/></symbol>
+<symbol id="pic-row-dock" viewBox="0 0 156 108"><rect x="8" y="6" width="140" height="132" rx="16" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><rect x="66" y="12" width="24" height="3" rx="1.5" fill="var(--p-line)"/><circle cx="30" cy="33" r="9" fill="var(--p-bar)"/><circle cx="62" cy="33" r="9" fill="var(--p-bar)"/><circle cx="94" cy="33" r="9" fill="var(--p-bar)"/><circle cx="126" cy="33" r="9" fill="var(--p-bar)"/><rect x="20" y="53" width="74" height="5" rx="2.5" fill="var(--p-line)"/><rect x="14" y="65" width="128" height="25" rx="8" fill="var(--p-hi)"/><text x="22" y="81.2" font-size="11" font-weight="700" fill="var(--p-hi-ink)">Add to Dock</text><g transform="translate(130 77.5)"><path d="M-3.100-6.200h6.200a3.100 3.100 0 0 1 3.100 3.100v6.200a3.100 3.100 0 0 1-3.100 3.100h-6.200a3.100 3.100 0 0 1-3.100-3.100v-6.200a3.100 3.100 0 0 1 3.100-3.100ZM0-3v6M-3 0h6" fill="none" stroke="var(--p-hi-ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="20" y="98" width="58" height="5" rx="2.5" fill="var(--p-line)"/></symbol>
+<symbol id="pic-install-bar" viewBox="0 0 156 108"><rect x="8" y="6" width="140" height="132" rx="20" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><rect x="20" y="18" width="116" height="22" rx="11" fill="var(--p-bar)"/><text x="30" y="31.9" font-size="8" font-weight="700" fill="var(--p-ink)">jump-bot.pages.dev</text><circle cx="125" cy="29" r="9.500" fill="var(--p-hi)"/><g transform="translate(125 29) scale(0.85)"><path d="M0-6.200v8M-3.300-1.500 0 1.900l3.300-3.400M-6 6H6" fill="none" stroke="var(--p-hi-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="125" cy="29" r="13.5" fill="none" stroke="var(--p-hi)" stroke-width="2.6"/><rect x="22" y="60" width="84" height="5" rx="2.5" fill="var(--p-line)"/><rect x="22" y="74" width="60" height="5" rx="2.5" fill="var(--p-line)"/><rect x="22" y="88" width="72" height="5" rx="2.5" fill="var(--p-line)"/></symbol>
+<symbol id="pic-yes-install" viewBox="0 0 156 108"><rect x="8" y="6" width="140" height="132" rx="16" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><rect x="20" y="20" width="26" height="6" rx="3" fill="var(--p-line)"/><rect x="56" y="20" width="24" height="6" rx="3" fill="var(--p-line)"/><rect x="94" y="13" width="44" height="20" rx="10" fill="var(--p-hi)"/><text x="116" y="26.7" font-size="10.5" font-weight="700" fill="var(--p-hi-ink)" text-anchor="middle">Install</text><rect x="89.5" y="8.5" width="53" height="29" rx="14.5" fill="none" stroke="var(--p-hi)" stroke-width="2.600"/><g transform="translate(38 61)"><g transform="scale(0.96875)"><rect x="-16" y="-16" width="32" height="32" rx="7.600" fill="#14233f" stroke="#c79a3c" stroke-width="1"/><g transform="translate(-10.400 -10.400) scale(0.65)"><path d="M2 12H30" stroke="#ffc43d" stroke-width="3.200" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/><path d="M3 27 10 22 15 25 21 16 28 4" fill="none" stroke="#eef3fb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><text x="62" y="60" font-size="11.5" font-weight="700" fill="var(--p-ink)">Jump Bot</text><rect x="62" y="67" width="60" height="5" rx="2.5" fill="var(--p-line)"/><rect x="22" y="90" width="70" height="5" rx="2.5" fill="var(--p-line)"/></symbol>
+<symbol id="pic-our-icon" viewBox="0 0 156 108"><rect x="8" y="6" width="140" height="96" rx="18" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2"/><rect x="23" y="19" width="26" height="26" rx="8" fill="var(--p-bar)"/><rect x="65" y="19" width="26" height="26" rx="8" fill="var(--p-bar)"/><rect x="107" y="19" width="26" height="26" rx="8" fill="var(--p-bar)"/><rect x="23" y="61" width="26" height="26" rx="8" fill="var(--p-bar)"/><rect x="107" y="61" width="26" height="26" rx="8" fill="var(--p-bar)"/><g transform="translate(78 74)"><g transform="scale(0.875)"><rect x="-16" y="-16" width="32" height="32" rx="7.600" fill="#14233f" stroke="#c79a3c" stroke-width="1"/><g transform="translate(-10.400 -10.400) scale(0.65)"><path d="M2 12H30" stroke="#ffc43d" stroke-width="3.200" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/><path d="M3 27 10 22 15 25 21 16 28 4" fill="none" stroke="#eef3fb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><rect x="60.5" y="56.5" width="35" height="35" rx="12" fill="none" stroke="var(--p-hi)" stroke-width="2.600"/></symbol>
+</defs></svg>
+<div class="wrap">
+  <header class="top">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><line x1="2" y1="12" x2="30" y2="12" stroke="#ffc43d" stroke-width="2.6" stroke-dasharray="4 4"/><polyline points="3,27 10,22 15,25 21,16 28,4" fill="none" stroke="#eef3fb" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <p class="name">Jump <span>Bot</span></p>
+    <span class="chip">Version 1.30.0</span>
+  </header>
+
+  <main>
+    <section class="first" id="inApp" aria-labelledby="inAppHead" hidden>
+      <h2 id="inAppHead">Open this page in <span class="where">Safari</span> first</h2>
+      <p>You are inside <span id="inAppName">TikTok</span>. <span id="inAppWhy">It can't put apps on your iPhone, Safari can.</span></p>
+      <div class="first-pics">
+        <figure><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-dots-top"/></svg><figcaption>1. Tap <b>&#8943;</b></figcaption></figure>
+        <figure><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-row-browser"/></svg><figcaption>2. Tap <b>Open in browser</b></figcaption></figure>
+      </div>
+      <p class="first-copy"><button type="button" id="inAppCopy">Copy the address</button> <span id="inAppSay">No such line? Copy the address and paste it in <span class="where">Safari</span>.</span></p>
+    </section>
+    <div class="hero">
+      <div>
+        <h1>The bot that spots <span class="hi">fake dips.</span></h1>
+        <p class="lead">Jump Bot watches crypto prices, checks every dip, and asks you before it buys. It starts with pretend money, and trades from your own wallet only when you say so.</p>
+        <div class="get" id="get">
+          <a class="dl own" id="getIphone" data-own="iphone" href="try/#get">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2.500" width="13" height="19" rx="3.200"/><path d="M12 6.800v7M9 11.200l3 3 3-3M10.200 18.100h3.600"/></g></svg>
+            <span><b>Put it on your iPhone</b><small>Free, in 3 steps. No App Store needed.</small></span>
+          </a>
+          <a class="dl own" id="getIpad" data-own="ipad" href="try/#get">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2.500" width="13" height="19" rx="3.200"/><path d="M12 6.800v7M9 11.200l3 3 3-3M10.200 18.100h3.600"/></g></svg>
+            <span><b>Put it on your iPad</b><small>Free, in 3 steps. No App Store needed.</small></span>
+          </a>
+          <a class="dl own" id="getAndroid" data-own="android" href="download/JumpBot-1.30.0.apk" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.2 8.5h9.6c.5 0 .9.4.9.9v7.1c0 .5-.4.9-.9.9h-.7v2.4a1.2 1.2 0 0 1-2.4 0v-2.4h-3.4v2.4a1.2 1.2 0 0 1-2.4 0v-2.4h-.7a.9.9 0 0 1-.9-.9V9.4c0-.5.4-.9.9-.9Zm-2.6.4a1.2 1.2 0 0 1 1.2 1.2v5a1.2 1.2 0 0 1-2.4 0v-5c0-.7.5-1.2 1.2-1.2Zm14.8 0a1.2 1.2 0 0 1 1.2 1.2v5a1.2 1.2 0 0 1-2.4 0v-5c0-.7.5-1.2 1.2-1.2ZM8.5 3.3l-.9-1.4a.3.3 0 1 1 .5-.3l.9 1.5a6.4 6.4 0 0 1 6 0l.9-1.5a.3.3 0 1 1 .5.3l-.9 1.4A5.4 5.4 0 0 1 17.6 7.6H6.4A5.4 5.4 0 0 1 8.5 3.3Zm1.3 2.4a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2Zm4.4 0a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2Z"/></svg>
+            <span><b>Put it on your Android</b><small>Free, in 3 steps. No Play Store needed.</small></span>
+          </a>
+          <a class="dl own" id="getWindows" data-own="windows" href="download/JumpBot-Windows-1.30.0.zip" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.4 10.3 4.4v7.1H3V5.4Zm8.2-1.1L21 3v8.5h-9.8V4.3ZM3 12.4h7.3v7.1L3 18.5v-6.1Zm8.2 0H21V21l-9.8-1.3v-7.3Z"/></svg>
+            <span><b>Put it on your Windows PC</b><small>Free, in 3 steps. Windows 10 or 11, 6.6 MB.</small></span>
+          </a>
+          <a class="dl own" id="getMac" data-own="mac" href="try/#get">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11.500" rx="2.200"/><path d="M1.800 19.200h20.400M12 6.700v5M9.700 9.700 12 12l2.300-2.300"/></g></svg>
+            <span><b>Put it on your Mac</b><small>Free, in 3 steps. No App Store needed.</small></span>
+          </a>
+          <a class="dl own" id="getLinux" data-own="linux" href="try/#get">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="4" width="19" height="16" rx="3"/><path d="M6.800 9.300 10 12l-3.200 2.700M12.300 15h4.700"/></g></svg>
+            <span><b>Put it on your Linux PC</b><small>Free, in 3 steps. For every kind of Linux.</small></span>
+          </a>
+          <a class="dl own" id="getComputer" data-own="computer" href="try/#get">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11.500" rx="2.200"/><path d="M1.800 19.200h20.400M12 6.700v5M9.700 9.700 12 12l2.300-2.300"/></g></svg>
+            <span><b>Put it on this computer</b><small>Free, in 3 steps, with your browser.</small></span>
+          </a>
+          <a class="dl" id="tryNow" href="try/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M7.6 5.4v13.2L18.4 12 7.6 5.4Z"/></svg>
+            <span><b>Try it now</b><small>In your browser, with practice money. Nothing to install.</small></span>
+          </a>
+        </div>
+        <a class="play" href="try/#play">
+          <span class="play-cat" aria-hidden="true"><span class="hi"><svg xmlns="http://www.w3.org/2000/svg" class="hi-back" viewBox="-430 -490 860 816" width="860" height="816" aria-hidden="true" focusable="false"><defs>
+      <radialGradient id="hiFur" cx="0.5" cy="0.36" r="0.72"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#f0e9ff"/><stop offset="1" stop-color="#b9a8e4"/></radialGradient>
+      <linearGradient id="hiBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9f8cd2"/><stop offset="0.35" stop-color="#dcd1f8"/><stop offset="1" stop-color="#b3a1e0"/></linearGradient>
+      <linearGradient id="hiEar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb9dc"/><stop offset="1" stop-color="#d978b4"/></linearGradient>
+      <linearGradient id="hiLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0.35" stop-color="#f4eeff"/><stop offset="1" stop-color="#cdbff0"/></linearGradient>
+      <radialGradient id="hiIris" cx="0.5" cy="0.58" r="0.6"><stop offset="0" stop-color="#fff0a8"/><stop offset="0.5" stop-color="#ffc43d"/><stop offset="1" stop-color="#e07a16"/></radialGradient>
+      <linearGradient id="hiHat" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#ff5474"/><stop offset="1" stop-color="#c31f45"/></linearGradient>
+      <clipPath id="hiEye"><ellipse rx="92" ry="84"/></clipPath>
+      <linearGradient id="hiRim" gradientUnits="userSpaceOnUse" x1="-330" y1="0" x2="330" y2="0"><stop offset="0" stop-color="#ff5fd2"/><stop offset="0.3" stop-color="#ff5fd2" stop-opacity="0"/><stop offset="0.7" stop-color="#3fd8ff" stop-opacity="0"/><stop offset="1" stop-color="#3fd8ff"/></linearGradient>
+      <clipPath id="hiHead"><path d="M0 -240 C78 -240 134 -232 178 -210 C256 -172 312 -92 318 0 C326 34 342 58 364 82 C346 84 330 80 316 74 C322 104 336 128 356 150 C334 152 314 146 298 136 C298 160 304 182 316 202 C292 200 272 194 254 184 C196 238 100 268 0 268 C-100 268 -196 238 -254 184 C-272 194 -292 200 -316 202 C-304 182 -298 160 -298 136 C-314 146 -334 152 -356 150 C-336 128 -322 104 -316 74 C-330 80 -346 84 -364 82 C-342 58 -326 34 -318 0 C-312 -92 -256 -172 -178 -210 C-134 -232 -78 -240 0 -240 Z"/></clipPath>
+      <filter id="hiSoft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+    </defs></svg><svg xmlns="http://www.w3.org/2000/svg" class="hi-head" viewBox="-430 -490 860 816" width="860" height="816" aria-hidden="true" focusable="false"><g class="hi-earl" transform="rotate(4 -190 -150)"><g transform="scale(-1 1)"><path d="M92 -205 C150 -300 226 -368 300 -392 C322 -398 334 -386 336 -366 C344 -266 334 -150 292 -62 Z" fill="#e9e0fd" stroke="#e9e0fd" stroke-width="10" stroke-linejoin="round"/><path d="M152 -206 C196 -278 244 -326 292 -346 C300 -270 296 -186 272 -118 Z" fill="url(#hiEar)"/><path d="M150 -204 C176 -252 204 -276 222 -286 L214 -238 L246 -262 L236 -206 L262 -222 L262 -140 Z" fill="#fff" opacity="0.92"/></g></g>
+    <g class="hi-earr" transform="rotate(-4 190 -150)"><path d="M92 -205 C150 -300 226 -368 300 -392 C322 -398 334 -386 336 -366 C344 -266 334 -150 292 -62 Z" fill="#e9e0fd" stroke="#e9e0fd" stroke-width="10" stroke-linejoin="round"/><path d="M152 -206 C196 -278 244 -326 292 -346 C300 -270 296 -186 272 -118 Z" fill="url(#hiEar)"/><path d="M150 -204 C176 -252 204 -276 222 -286 L214 -238 L246 -262 L236 -206 L262 -222 L262 -140 Z" fill="#fff" opacity="0.92"/></g>
+    <path d="M0 -240 C78 -240 134 -232 178 -210 C256 -172 312 -92 318 0 C326 34 342 58 364 82 C346 84 330 80 316 74 C322 104 336 128 356 150 C334 152 314 146 298 136 C298 160 304 182 316 202 C292 200 272 194 254 184 C196 238 100 268 0 268 C-100 268 -196 238 -254 184 C-272 194 -292 200 -316 202 C-304 182 -298 160 -298 136 C-314 146 -334 152 -356 150 C-336 128 -322 104 -316 74 C-330 80 -346 84 -364 82 C-342 58 -326 34 -318 0 C-312 -92 -256 -172 -178 -210 C-134 -232 -78 -240 0 -240 Z" fill="url(#hiFur)"/>
+    <g clip-path="url(#hiHead)">
+      <ellipse cx="0" cy="318" rx="330" ry="130" fill="#7b65bd" opacity="0.42" filter="url(#hiSoft)"/>
+      <path d="M0 -240 C78 -240 134 -232 178 -210 C256 -172 312 -92 318 0 C326 34 342 58 364 82 C346 84 330 80 316 74 C322 104 336 128 356 150 C334 152 314 146 298 136 C298 160 304 182 316 202 C292 200 272 194 254 184 C196 238 100 268 0 268 C-100 268 -196 238 -254 184 C-272 194 -292 200 -316 202 C-304 182 -298 160 -298 136 C-314 146 -334 152 -356 150 C-336 128 -322 104 -316 74 C-330 80 -346 84 -364 82 C-342 58 -326 34 -318 0 C-312 -92 -256 -172 -178 -210 C-134 -232 -78 -240 0 -240 Z" fill="none" stroke="url(#hiRim)" stroke-width="42" opacity="0.62" filter="url(#hiSoft)"/>
+      <ellipse cx="-138" cy="-10" rx="128" ry="118" fill="#cbbcf0" opacity="0.5" filter="url(#hiSoft)"/><ellipse cx="138" cy="-10" rx="128" ry="118" fill="#cbbcf0" opacity="0.5" filter="url(#hiSoft)"/>
+      <path d="M-14 -150 C-24 -90 -30 -20 -34 44 M14 -150 C24 -90 30 -20 34 44" stroke="#cfc2f0" stroke-width="9" fill="none" opacity="0.55" stroke-linecap="round"/>
+      <ellipse cx="-196" cy="112" rx="60" ry="34" fill="#ff9fd0" opacity="0.32" filter="url(#hiSoft)"/><ellipse cx="196" cy="112" rx="60" ry="34" fill="#ff9fd0" opacity="0.32" filter="url(#hiSoft)"/>
+    </g>
+    
+      <g transform="translate(-138 -14) rotate(-5)">
+        <ellipse rx="101" ry="93" fill="#cbbcf0"/><ellipse rx="101" ry="93" fill="#4b3a7d"/>
+        <g clip-path="url(#hiEye)">
+          <ellipse rx="92" ry="84" fill="url(#hiIris)"/>
+          <ellipse rx="92" ry="84" fill="none" stroke="#a4590c" stroke-width="10" opacity="0.55"/>
+          <g class="hi-pupil" transform="translate(16 -22)"><ellipse rx="47" ry="64" fill="#130b26"/><ellipse rx="47" ry="64" fill="none" stroke="#7d4108" stroke-width="4" opacity="0.6"/></g>
+          <circle cx="-27" cy="-16" r="15" fill="#fff"/><circle cx="25" cy="33" r="7.5" fill="#fff" opacity="0.75"/>
+          <ellipse cy="-62" rx="98" ry="34" fill="#2b1c55" opacity="0.4"/>
+          <g class="hi-low" transform="translate(0 98)"><path d="M-120 190 H120 V0 Q0 13 -120 0 Z" fill="#e2d8fa"/></g>
+          <g class="hi-lid" transform="translate(0 -62)"><path d="M-120 -190 H120 V0 Q0 13 -120 0 Z" fill="url(#hiLid)"/><path d="M-120 0 Q0 13 120 0" fill="none" stroke="#4b3a7d" stroke-width="10"/></g>
+        </g>
+        <path d="M-60 76 Q0 101 60 76" fill="none" stroke="#b7a6e0" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+      </g>
+      <g transform="translate(138 -14) rotate(5)">
+        <ellipse rx="101" ry="93" fill="#cbbcf0"/><ellipse rx="101" ry="93" fill="#4b3a7d"/>
+        <g clip-path="url(#hiEye)">
+          <ellipse rx="92" ry="84" fill="url(#hiIris)"/>
+          <ellipse rx="92" ry="84" fill="none" stroke="#a4590c" stroke-width="10" opacity="0.55"/>
+          <g class="hi-pupil" transform="translate(16 -22)"><ellipse rx="47" ry="64" fill="#130b26"/><ellipse rx="47" ry="64" fill="none" stroke="#7d4108" stroke-width="4" opacity="0.6"/></g>
+          <circle cx="-27" cy="-16" r="15" fill="#fff"/><circle cx="25" cy="33" r="7.5" fill="#fff" opacity="0.75"/>
+          <ellipse cy="-62" rx="98" ry="34" fill="#2b1c55" opacity="0.4"/>
+          <g class="hi-low" transform="translate(0 98)"><path d="M-120 190 H120 V0 Q0 13 -120 0 Z" fill="#e2d8fa"/></g>
+          <g class="hi-lid" transform="translate(0 -62)"><path d="M-120 -190 H120 V0 Q0 13 -120 0 Z" fill="url(#hiLid)"/><path d="M-120 0 Q0 13 120 0" fill="none" stroke="#4b3a7d" stroke-width="10"/></g>
+        </g>
+        <path d="M-60 76 Q0 101 60 76" fill="none" stroke="#b7a6e0" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+      </g>
+    <ellipse cx="0" cy="186" rx="62" ry="38" fill="#e4daf9"/>
+    <ellipse cx="-56" cy="116" rx="84" ry="61" fill="#fff"/><ellipse cx="56" cy="116" rx="84" ry="61" fill="#fff"/>
+    <path d="M-34 62 Q0 48 34 62 Q28 92 0 104 Q-28 92 -34 62 Z" fill="#ff8fbb"/><path d="M-19 64 Q0 57 19 64" stroke="#ffd0e3" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path class="hi-mouth" d="M0 104 V128 M0 126 Q-32 134 -70 140 M0 126 Q32 134 70 140" fill="none" stroke="#4b3a7d" stroke-width="9" stroke-linecap="round"/>
+    <g fill="#b3a2de"><circle cx="-70" cy="92" r="4.6"/><circle cx="-98" cy="104" r="4.6"/><circle cx="-76" cy="122" r="4.6"/><circle cx="70" cy="92" r="4.6"/><circle cx="98" cy="104" r="4.6"/><circle cx="76" cy="122" r="4.6"/></g>
+    <g fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.92"><path d="M-122 84 Q-260 46 -404 44"/><path d="M-128 108 Q-270 100 -420 118"/><path d="M-120 130 Q-252 150 -392 190"/><path d="M122 84 Q260 46 404 44"/><path d="M128 108 Q270 100 420 118"/><path d="M120 130 Q252 150 392 190"/></g>
+    <g class="hi-hat" transform="rotate(-9 0 -220)">
+    <path d="M-150 -246 C-150 -380 -70 -470 60 -474 C170 -476 268 -420 300 -322 C306 -300 300 -286 284 -282 C236 -338 176 -350 146 -246 Z" fill="url(#hiHat)"/>
+    <path d="M40 -452 C120 -452 200 -410 248 -340" stroke="#ff93a8" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.6"/>
+    <path d="M146 -246 C168 -330 214 -352 260 -318" stroke="#8f1533" stroke-width="10" fill="none" opacity="0.5" stroke-linecap="round"/>
+    <circle cx="294" cy="-276" r="45" fill="#fff"/><circle cx="286" cy="-284" r="34" fill="#f3edff"/>
+    <rect x="-184" y="-276" width="362" height="78" rx="39" fill="#fff"/><rect x="-172" y="-240" width="338" height="36" rx="18" fill="#dcd1f6" opacity="0.75"/>
+  </g></svg><svg xmlns="http://www.w3.org/2000/svg" class="hi-paws" viewBox="-430 -490 860 816" width="860" height="816" aria-hidden="true" focusable="false"><g transform="translate(-236 268)"><ellipse rx="92" ry="54" fill="#c6b8ec"/><ellipse cy="-6" rx="86" ry="47" fill="#fdfbff"/><path d="M-28 -8 V26 M28 -8 V26" stroke="#b3a2de" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(236 268)"><ellipse rx="92" ry="54" fill="#c6b8ec"/><ellipse cy="-6" rx="86" ry="47" fill="#fdfbff"/><path d="M-28 -8 V26 M28 -8 V26" stroke="#b3a2de" stroke-width="7" stroke-linecap="round"/></g></svg></span></span>
+          <span class="play-words"><b>Real dip or fake?</b><small>Five charts, 3 seconds each. Can you beat the cat?</small></span>
+          <span class="play-go">Play</span>
+        </a>
+        <p class="others">Another device? <a href="#iphone" data-tab="iphone">iPhone</a> <a href="#android" data-tab="android">Android</a> <a href="#windows" data-tab="windows">Windows</a> <a href="#mac" data-tab="mac">Mac</a> <a href="#linux" data-tab="linux">Linux</a></p>
+        <p class="fine">Version 1.30.0, 23 December 2026. <a href="#install">How to install</a>. <a href="#check">Check the files</a>.</p>
+      </div>
+      <div class="phone"><video id="ad" src="assets/100-became-18.mp4" poster="assets/100-became-18.jpg" muted loop playsinline preload="metadata" aria-label="An honest video of 11 seconds: in a test on 2 years of past prices the bot turned $100 into $18, and doing nothing left $42. So: practice money first."></video></div>
+    </div>
+
+    <hr class="line">
+    <section aria-labelledby="does">
+      <h2 id="does">What it does</h2>
+      <div class="shots">
+        <article class="shot"><img src="assets/screens/checking.jpg" width="720" height="560" alt="Jump Bot's Home screen: twelve coins as stars on a ring, and one of them, down 4.46%, being checked in the middle." loading="lazy">
+          <div><h3>Checks every dip</h3><p>A low has to hold for 15 seconds and be a real move for that coin, not just its usual wiggle.</p></div></article>
+        <article class="shot"><img src="assets/screens/flagged.jpg" width="720" height="560" alt="Jump Bot's list of alerts with the tags Fake dip: it snapped back, and Fake jump: it fell back." loading="lazy">
+          <div><h3>Flags the fakes</h3><p>A drop that snaps back, or a jump that falls right back, is marked as fake. The bot leaves it alone.</p></div></article>
+        <article class="shot"><img src="assets/screens/asks.jpg" width="720" height="560" alt="Jump Bot's question: a real dip of 4.30%, the coin's price line, 5 minutes to answer, and the buttons Skip and Buy $33.33." loading="lazy">
+          <div><h3>Asks before it buys<span class="new-tag">New</span></h3><p>A real dip sends you a notification. Nothing is bought until you say yes. With your own wallet, you also approve every trade there.</p></div></article>
+      </div>
+      <div class="points">
+        <div><h3>Starts with pretend money</h3><p>Practice on live prices from Kraken or Bybit EU. Real money stays off until you type REAL.</p></div>
+        <div><h3>Each coin its own %</h3><p>Calm coins like BTC get a small %, wild ones a big one, worked out from how each coin usually moves.</p></div>
+        <div><h3>Your wallet, your OK</h3><p>Trade Solana coins from your own wallet through WalletConnect, Trust Wallet for one. Every buy and sale waits for your approval in the wallet.</p></div>
+      </div>
+    </section>
+
+    <hr class="line">
+    <section aria-labelledby="new">
+      <h2 id="new">New in 1.30.0</h2>
+      <div class="news"><p>A game that trains your eye. “Real dip or fake?” freezes a falling price and gives you 3 seconds to decide, against The Hi, Jump Bot’s cat. Every answer shows what gave it away. Five new charts a day, the same for everyone, and training without a clock. Made-up coins, no money.</p>
+        <p class="muted">Already have it? Press “Update now” in the app (Android from 1.26.0 on, Windows from 1.28.0 on; an older one needs this file once). iPhone, Mac and Linux update by themselves. Your data stays.</p>
+      </div>
+    </section>
+
+    <hr class="line">
+    <section aria-labelledby="installHead" id="install">
+      <h2 id="installHead">How to install</h2>
+      <div class="tabs" role="tablist" aria-label="Your device">
+        <button type="button" role="tab" id="tab-iphone" data-tab="iphone" aria-controls="iphone" aria-selected="true" tabindex="0">iPhone</button>
+        <button type="button" role="tab" id="tab-android" data-tab="android" aria-controls="android" aria-selected="false" tabindex="-1">Android</button>
+        <button type="button" role="tab" id="tab-windows" data-tab="windows" aria-controls="windows" aria-selected="false" tabindex="-1">Windows</button>
+        <button type="button" role="tab" id="tab-mac" data-tab="mac" aria-controls="mac" aria-selected="false" tabindex="-1">Mac</button>
+        <button type="button" role="tab" id="tab-linux" data-tab="linux" aria-controls="linux" aria-selected="false" tabindex="-1">Linux</button>
+      </div>
+      <div class="cards">
+      <div class="card" id="iphone" role="tabpanel" aria-labelledby="tab-iphone"><h3>iPhone</h3>
+        <p class="before">In Safari, tap <a href="try/#get">Put it on your iPhone</a>. Then:</p>
+        <ol class="pics" data-when="lines">
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-share-lines"/></svg><span>Tap <b>≡</b> next to the address, then <b>Share</b>.<small>No ≡? Look for ⋯, or for the square with the arrow: that is Share.</small></span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-row-home-more"/></svg><span>Tap <b>View More</b>, then <b>Add to Home Screen</b>.<small>No View More? Scroll down.</small></span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-yes-app"/></svg><span>Tap <b>Add</b>.<small>Leave Open as Web App on.</small></span></li>
+        </ol>
+        <ol class="pics" data-when="dots">
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-share-dots"/></svg><span>Tap <b>⋯</b> at the bottom right, then <b>Share</b>.<small>No ⋯? Look for the square with the arrow: that is Share.</small></span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-row-home"/></svg><span>Scroll down and tap <b>Add to Home Screen</b>.</span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-yes-app"/></svg><span>Tap <b>Add</b>.<small>Leave Open as Web App on.</small></span></li>
+        </ol>
+        <ol class="pics" data-when="bar">
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-share-bar"/></svg><span>Tap <b>Share</b> in the bar at the bottom.<small>It is the square with the arrow. No bar? Tap the address first.</small></span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-row-home"/></svg><span>Scroll down and tap <b>Add to Home Screen</b>.</span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-yes-add"/></svg><span>Tap <b>Add</b>.</span></li>
+        </ol>
+        <ol class="pics" data-when="top">
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-share-top"/></svg><span>Tap <b>Share</b> next to the address.<small>It is the square with the arrow.</small></span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-row-home"/></svg><span>Scroll down and tap <b>Add to Home Screen</b>.</span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-yes-add"/></svg><span>Tap <b>Add</b>.</span></li>
+        </ol>
+        <ol class="pics" data-when="ipad">
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-share-top"/></svg><span>Tap <b>Share</b> at the top right.<small>It is the square with the arrow.</small></span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-row-home"/></svg><span>Scroll down and tap <b>Add to Home Screen</b>.</span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-yes-app"/></svg><span>Tap <b>Add</b>.<small>Leave Open as Web App on.</small></span></li>
+        </ol>
+        <p class="muted">Then open Jump Bot from your Home Screen, the first time with internet. iOS 16.4 or newer, iPads too. It is a web app, not an App Store app: it opens full screen, also without internet, and updates itself. Practice money only, and the bot rests when you leave it.</p></div>
+      <div class="card" id="android" role="tabpanel" aria-labelledby="tab-android"><h3>Android</h3>
+        <p class="before">On your phone, tap <a href="download/JumpBot-1.30.0.apk" download>Put it on your Android</a>. The app downloads. Then:</p>
+        <ol class="pics">
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-file-open"/></svg><span>When the download is done, tap <b>Open</b>.<small>Chrome warns about every app file: tap Download anyway. Missed Open? Look in your Downloads.</small></span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-allow-source"/></svg><span>Turn on <b>Allow from this source</b>, then go back.<small>Android asks this once, because it isn’t from the Play Store.</small></span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-ask-install"/></svg><span>Tap <b>Install</b>.<small>If Play Protect wants to scan it, let it.</small></span></li>
+        </ol>
+        <p class="muted">Android 8 or newer, 1.4 MB. Jump Bot asks to keep running in the background, so the bot keeps going when you switch apps.</p></div>
+      <div class="card" id="windows" role="tabpanel" aria-labelledby="tab-windows"><h3>Windows</h3>
+        <p class="before">On your PC, click <a href="download/JumpBot-Windows-1.30.0.zip" download>Put it on your Windows PC</a>. A ZIP file downloads. Then:</p>
+        <ol class="pics">
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-zip-extract"/></svg><span>Open the ZIP and click <b>Extract all</b>.</span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-exe-open"/></svg><span>Double-click <b>JumpBot.exe</b>.<small>Nothing to install.</small></span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-run-anyway"/></svg><span>Click <b>More info</b>, then <b>Run anyway</b>.<small>Windows shows this box for programs without a paid signature.</small></span></li>
+        </ol>
+        <p class="muted">Windows 10 or 11 with Edge or Chrome. The Windows app can also trade real money on Bybit EU with a key you make there.</p></div>
+      <div class="card" id="mac" role="tabpanel" aria-labelledby="tab-mac"><h3>Mac</h3>
+        <p class="before">On your Mac, click <a href="try/#get">Put it on your Mac</a>. Then:</p>
+        <ol class="pics" data-when="safari">
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-share-top"/></svg><span>Click <b>Share</b> next to the address.<small>It is the square with the arrow.</small></span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-row-dock"/></svg><span>Choose <b>Add to Dock</b>.</span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-yes-add"/></svg><span>Click <b>Add</b>.</span></li>
+        </ol>
+        <ol class="pics" data-when="chromium">
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-install-bar"/></svg><span>Click the <b>install button</b> in the address bar.</span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-yes-install"/></svg><span>Click <b>Install</b>.</span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-our-icon"/></svg><span>Open <b>Jump Bot</b> from your apps.</span></li>
+        </ol>
+        <p class="muted">Then open Jump Bot from the Dock. In Safari with macOS 14 or newer, or in Chrome or Edge. It is a web app: it has its own window, opens without internet and updates itself. Practice money only.</p></div>
+      <div class="card" id="linux" role="tabpanel" aria-labelledby="tab-linux"><h3>Linux</h3>
+        <p class="before">In Chrome, Chromium, Edge or Brave, click <a href="try/#get">Put it on your Linux PC</a>. Then:</p>
+        <ol class="pics">
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-install-bar"/></svg><span>Click the <b>install button</b> in the address bar.</span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-yes-install"/></svg><span>Click <b>Install</b>.</span></li>
+          <li><svg viewBox="0 0 156 108" aria-hidden="true"><use href="#pic-our-icon"/></svg><span>Open <b>Jump Bot</b> from your apps.</span></li>
+        </ol>
+        <p class="muted">Every kind of Linux: Ubuntu, Mint, Fedora, Debian, Arch and the others. Your browser puts it there, so there is no package to choose. It has its own window, opens without internet and updates itself. Practice money only.</p></div>
+      </div>
+    </section>
+
+    <hr class="line">
+    <section aria-labelledby="safe">
+      <h2 id="safe">Before you start</h2>
+      <ul class="safe">
+        <li>It starts with pretend money. Real money stays off until you type REAL in Settings, and then every buy waits for your yes. In the browser there is no real money at all.</li>
+        <li>With your wallet, every trade waits for your OK in the wallet app. Jump Bot never asks for your recovery phrase. Never type it anywhere.</li>
+        <li>For Bybit EU, make a key that cannot withdraw. Jump Bot refuses a key that can, and never saves it.</li>
+        <li>Crypto can drop fast, and you can lose money. On past prices (2018, 2025 and 2026) this way of buying dips lost money after fees, with every coin tested. So practice first, and good practice results don't promise real ones.</li>
+        <li>No sign-up, no ads, no tracking of its own. Your data stays on your device. It talks only to what you use: Kraken or Bybit EU for prices, and Telegram, WalletConnect and Jupiter only if you set them up.</li>
+        <li>For adults (18+). Not financial advice.</li>
+      </ul>
+    </section>
+
+    <hr class="line">
+    <section aria-labelledby="checkh" id="check">
+      <h2 id="checkh">Check the files</h2>
+      <div class="sums">
+        <div class="sum"><b>JumpBot-1.30.0.apk</b> <span class="muted">1.4 MB</span><code>SHA-256 5859623ee95362a15acfeaa6c0ce42e1b48a212293aa93bf4c9d4e45ff1b84de</code></div>
+        <div class="sum"><b>JumpBot-Windows-1.30.0.zip</b> <span class="muted">6.6 MB</span><code>SHA-256 a15fccdfba3e8ac62c93fa2b7ca8fd4efc7685dd48a23e620f3a2359093acac2</code></div>
+      </div>
+      <p class="how">On Windows, open PowerShell where the file is and run <code>Get-FileHash JumpBot-Windows-1.30.0.zip</code>: the number must match. Android installs an update only over a Jump Bot signed with the same key (certificate SHA-256 <code>f39e5b7f187a35594cc72ed317b7d828cc8c27665e60c8c2eead8d3240bc2682</code>), so a changed copy cannot replace yours. “Update now” inside the app checks the same signature.</p>
+    </section>
+  </main>
+
+  <hr class="line">
+  <footer>
+    <p>Jump Bot 1.30.0. Prices come from Kraken and Bybit EU; Jump Bot is not made by them.</p>
+    <p>Fonts: Archivo Black and Fira Sans, under the <a href="assets/fonts/LICENSE.txt">SIL Open Font License</a>.</p>
+  </footer>
+</div>
+<script>
+(function () {
+  var ua = navigator.userAgent || '', browser = browserOf(ua), app = insideApp(ua);
+  var iphone = DEVICE === 'iphone' || DEVICE === 'ipad';
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var get = function (id) { return document.getElementById(id); };
+  var all = function (selector) { return Array.prototype.slice.call(document.querySelectorAll(selector)); };
+
+  // The steps for this very browser: where Share is on this iPhone, and how this Mac's browser does it.
+  var kinds = [DEVICE === 'ipad' ? 'ipad' : browser === 'chrome-ios' ? 'top' : !iphone || !safariOf(ua) || safariOf(ua) >= 27 ? 'lines' : safariOf(ua) >= 26 ? 'dots' : 'bar', browser === 'chromium' ? 'chromium' : 'safari'];
+  all('[data-when]').forEach(function (list) { list.hidden = kinds.indexOf(list.getAttribute('data-when')) < 0; });
+
+  if (DEVICE === 'ipad') [get('tab-iphone'), get('iphone').querySelector('.before a')].forEach(function (n) { n.textContent = n.textContent.replace('iPhone', 'iPad'); });
+
+  // How to install: one device at a time, this one first.
+  var tabs = all('.tabs button');
+  var pick = function (name, show) {
+    tabs.forEach(function (tab) {
+      var on = tab.getAttribute('data-tab') === name;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      get(tab.getAttribute('data-tab')).hidden = !on;
+    });
+    if (show) get('install').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+  };
+  tabs.forEach(function (tab, i) {
+    tab.onclick = function () { pick(tab.getAttribute('data-tab')); };
+    tab.onkeydown = function (event) {
+      var step = { ArrowRight: 1, ArrowLeft: tabs.length - 1 }[event.key];
+      if (!step) return;
+      var next = tabs[(i + step) % tabs.length];
+      pick(next.getAttribute('data-tab'));
+      next.focus();
+    };
+  });
+  var asked = function () { var name = location.hash.slice(1); return get('tab-' + name) ? name : ''; };
+  pick(asked() || (DEVICE === 'ipad' ? 'iphone' : DEVICE === 'computer' ? 'linux' : DEVICE), Boolean(asked()));
+  window.addEventListener('hashchange', function () { if (asked()) pick(asked(), true); });
+  all('.others a').forEach(function (link) { link.onclick = function (event) { event.preventDefault(); pick(link.getAttribute('data-tab'), true); }; });
+
+  // Android and Windows: the file comes down by itself, and meanwhile the steps come up.
+  ['android', 'windows'].forEach(function (name) {
+    get(name === 'android' ? 'getAndroid' : 'getWindows').addEventListener('click', function () { setTimeout(function () { pick(name, true); }, 500); });
+  });
+
+  if (iphone) {
+    // Someone may add this page to the Home Screen instead of the app: then its icon is the app's too, and opens the app.
+    if (navigator.standalone === true) location.replace('try/?app');
+    [['link', { rel: 'manifest', href: 'try/manifest.webmanifest' }], ['link', { rel: 'apple-touch-icon', href: 'try/icon-180.png' }],
+      ['meta', { name: 'apple-mobile-web-app-title', content: 'Jump Bot' }], ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }]].forEach(function (one) {
+      var tag = document.createElement(one[0]);
+      Object.keys(one[1]).forEach(function (k) { tag.setAttribute(k, one[1][k]); });
+      document.head.appendChild(tag);
+    });
+  }
+  if (app) {                                         // an app's own small browser: nothing can be installed from there, so this comes first
+    var place = iphone ? 'Safari' : 'your browser';
+    get('inAppName').textContent = app;
+    all('#inApp .where').forEach(function (n) { n.textContent = place; });
+    if (!iphone) get('inAppWhy').textContent = 'Downloads often don\u2019t start there.';
+    else if (DEVICE === 'ipad') get('inAppWhy').textContent = 'It can\u2019t put apps on your iPad, Safari can.';
+    get('inApp').hidden = false;
+    get('inAppCopy').onclick = function () {
+      var button = this, say = get('inAppSay'), address = location.origin + '/';
+      var done = function () { button.textContent = 'Copied'; say.textContent = 'Now open ' + place + ' and paste it.'; };
+      var failed = function () { say.textContent = 'Copying didn\u2019t work. Type ' + location.host + ' in ' + place + '.'; };
+      try { navigator.clipboard.writeText(address).then(done, failed); } catch (e) { failed(); }
+    };
+  }
+  var ad = document.getElementById('ad');
+  if (still) { ad.controls = true; } else { ad.autoplay = true; var p = ad.play(); if (p && p.catch) p.catch(function () { ad.controls = true; }); }
+})();
+</script>
+</body>
+</html>
