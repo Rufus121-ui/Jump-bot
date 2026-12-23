@@ -1,0 +1,47 @@
+   0.0 == -[PhoneTests testCSiteTap]
+  18.9 pressed  Put it on your iPhone  at 201,444  (362 x 73)
+  20.4 turn 1: ok, the first tap opens the steps
+  25.7 picture tap-1
+  35.8 pressed  Put it on your iPhone  at 201,444  (362 x 73)
+  37.4 turn 2: ok, the first tap opens the steps
+  38.6 picture tap-2
+  51.1 pressed  Put it on your iPhone  at 201,444  (362 x 73)
+  54.6 turn 3: ok, the first tap opens the steps
+  57.6 picture tap-3
+  68.0 pressed  Put it on your iPhone  at 201,444  (362 x 73)
+  70.2 turn 4: ok, the first tap opens the steps
+  72.3 picture tap-4
+  97.8 pressed  Put it on your iPhone  at 201,444  (362 x 73)
+ 100.3 turn 5: ok, the first tap opens the steps
+ 102.1 picture tap-5
+   0.0 == -[PhoneTests test8Start]
+   2.4 ok       Start bot
+  19.4 pressed  Start bot  at 201,683  (340 x 58)
+  20.6 ok       Stop buying
+  24.1 pressed  Stop buying  at 201,683  (340 x 58)
+  25.7 ok       Start bot
+  30.8 pressed  Start bot  at 201,683  (340 x 58)
+  32.2 ok       Stop buying
+  33.6 picture start-slow
+   0.0 == -[PhoneTests test3Install]
+   4.8 ok       Put it on your iPhone
+   8.1 picture get-0-site
+  11.5 picture get-1-steps
+  15.7 NOTHING TO PRESS  Close
+  20.7 pressed  More  at 344,816  (48 x 48)
+  24.0 picture get-2-more
+  27.6 Share at (118.0, 521.0, 250.0, 42.0)
+  35.0 picture get-3-share
+  42.6 pressed  View More at (292.3333333333333, 726.3333333333334, 82.0, 138.33333333333326)
+  46.1 picture get-4-list-1
+  54.7 Add to Home Screen at (16.0, 615.3333333333333, 370.0, 50.33333333333337)
+  61.7 picture get-5-add
+  80.0 pressed  Add  at 354,110  (56 x 36)
+  86.3 picture get-6-after
+   0.0 == -[PhoneTests testBOffline]
+ 248.4 MISSING  Settings
+ 261.0 picture off-1-opens
+ 276.2 NOTHING TO PRESS  Change where prices come from
+ 283.4 NOTHING TO PRESS  Demo
+ 466.6 MISSING  no question in 3 minutes
+ 467.0 picture off-2-demo

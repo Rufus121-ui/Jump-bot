@@ -1,0 +1,46 @@
+13:08:16 26.7.3 Xcode 26.6 Build version 17F113 
+iOS 26.2 (26.2 - 23C54) - com.apple.CoreSimulator.SimRuntime.iOS-26-2
+iOS 26.4 (26.4.1 - 23E254a) - com.apple.CoreSimulator.SimRuntime.iOS-26-4
+iOS 26.5 (26.5 - 23F77) - com.apple.CoreSimulator.SimRuntime.iOS-26-5
+13:08:23 phone: iPhone 17, iOS 26.5
+13:08:58 built
+13:11:30 started
+13:13:25 warm
+13:17:50 testCSiteTap: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilesafari com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+13:19:11 test8Start: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilesafari com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+13:22:31 test3Install: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+13:22:38 the site answers: 000
+13:31:00 testBOffline: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.apple.webapp com.jumpbot.phonetest.PhoneTests.xctrunner 
+total 174792
+drwxr-xr-x  28 runner  staff       896 Dec 23 13:31 .
+drwxr-xr-x   8 runner  staff       256 Dec 23 13:08 ..
+-rw-r--r--@  1 runner  staff      1857 Dec 23 13:30 facts.txt
+-rw-r--r--   1 runner  staff    467588 Dec 23 13:20 get-0-site.jpg
+-rw-r--r--   1 runner  staff    459901 Dec 23 13:20 get-1-steps.jpg
+-rw-r--r--   1 runner  staff    452470 Dec 23 13:21 get-2-more.jpg
+-rw-r--r--@  1 runner  staff     37931 Dec 23 13:21 get-2-more.tree.txt
+-rw-r--r--   1 runner  staff    449335 Dec 23 13:21 get-3-share.jpg
+-rw-r--r--@  1 runner  staff     46153 Dec 23 13:21 get-3-share.tree.txt
+-rw-r--r--   1 runner  staff    311005 Dec 23 13:21 get-4-list-1.jpg
+-rw-r--r--   1 runner  staff     94088 Dec 23 13:21 get-5-add.jpg
+-rw-r--r--@  1 runner  staff     66561 Dec 23 13:22 get-5-add.tree.txt
+-rw-r--r--   1 runner  staff    408602 Dec 23 13:22 get-6-after.jpg
+-rw-r--r--@  1 runner  staff     15442 Dec 23 13:22 get-6-after.tree.txt
+-rw-r--r--   1 runner  staff    104224 Dec 23 13:27 off-1-opens.jpg
+-rw-r--r--   1 runner  staff    104224 Dec 23 13:30 off-2-demo.jpg
+-rw-r--r--   1 runner  staff      1323 Dec 23 13:31 run.txt
+-rw-r--r--   1 runner  staff    375339 Dec 23 13:18 start-slow.jpg
+-rw-r--r--   1 runner  staff    370236 Dec 23 13:16 tap-1.jpg
+-rw-r--r--   1 runner  staff    468987 Dec 23 13:16 tap-2.jpg
+-rw-r--r--   1 runner  staff    398864 Dec 23 13:16 tap-3.jpg
+-rw-r--r--   1 runner  staff    370287 Dec 23 13:17 tap-4.jpg
+-rw-r--r--   1 runner  staff    410667 Dec 23 13:17 tap-5.jpg
+-rw-r--r--   1 runner  staff      6000 Dec 23 13:22 test3Install.end.log
+-rw-r--r--   1 runner  staff      6000 Dec 23 13:19 test8Start.end.log
+-rw-r--r--   1 runner  staff      6000 Dec 23 13:31 testBOffline.end.log
+-rw-r--r--   1 runner  staff      6000 Dec 23 13:17 testCSiteTap.end.log
+-rw-r--r--@  1 runner  staff  74944797 Dec 23 13:17 testCSiteTap.mov

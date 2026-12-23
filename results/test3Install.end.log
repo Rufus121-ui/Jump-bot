@@ -1,0 +1,96 @@
+ Find the Application 'com.apple.mobilesafari'
+    t =    19.65s     Wait for com.apple.mobilesafari to idle
+    t =    24.43s Requesting snapshot of accessibility hierarchy for app with pid 3941
+    t =    26.43s Requesting snapshot of accessibility hierarchy for app with pid 3941
+    t =    26.65s Checking existence of `Button (First Match)`
+    t =    26.67s Find the Button (First Match)
+    t =    26.73s Checking existence of `"ShareButton" Button`
+    t =    26.75s Find the "ShareButton" Button
+    t =    26.79s Checking existence of `"ShareButton" Button`
+    t =    26.81s Find the "ShareButton" Button
+    t =    26.85s Waiting 3.0s for "ShareButton" Button to exist
+    t =    27.93s     Checking `Expect predicate `existsNoRetry == 1` for object "ShareButton" Button`
+    t =    27.93s         Checking existence of `"ShareButton" Button`
+    t =    27.95s Find the "ShareButton" Button
+    t =    28.00s Tap "ShareButton" Button
+    t =    28.00s     Wait for com.apple.mobilesafari to idle
+    t =    28.00s     Find the "ShareButton" Button
+    t =    28.04s     Check for interrupting elements affecting "ShareButton" Button
+    t =    28.13s     Synthesize event
+    t =    28.46s     Wait for com.apple.mobilesafari to idle
+    t =    35.43s Requesting snapshot of accessibility hierarchy for app with pid 3941
+    t =    40.28s Requesting snapshot of accessibility hierarchy for app with pid 3941
+    t =    40.85s Checking existence of `Button (First Match)`
+    t =    41.14s Checking existence of `Cell (First Match)`
+    t =    41.42s Checking existence of `StaticText (First Match)`
+    t =    41.68s Find the StaticText (First Match)
+    t =    42.14s Checking existence of `Button (First Match)`
+    t =    42.35s Checking existence of `Cell (First Match)`
+    t =    42.60s Find the Cell (First Match)
+    t =    42.82s Find the "actionGroupCell" Cell
+    t =    42.99s Tap "actionGroupCell" Cell
+    t =    42.99s     Wait for com.apple.mobilesafari to idle
+    t =    43.00s     Find the "actionGroupCell" Cell
+    t =    43.20s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =    43.33s     Synthesize event
+    t =    43.67s     Wait for com.apple.mobilesafari to idle
+    t =    46.48s Checking existence of `Button (First Match)`
+    t =    46.72s Checking existence of `Cell (First Match)`
+    t =    46.99s Find the Cell (First Match)
+    t =    47.55s Checking existence of `Button (First Match)`
+    t =    48.09s Checking existence of `Cell (First Match)`
+    t =    48.51s Find the Cell (First Match)
+    t =    49.17s Checking existence of `Button (First Match)`
+    t =    49.75s Checking existence of `Cell (First Match)`
+    t =    50.10s Find the Cell (First Match)
+    t =    50.39s Checking existence of `Button (First Match)`
+    t =    50.89s Checking existence of `Cell (First Match)`
+    t =    51.48s Find the Cell (First Match)
+    t =    52.04s Checking existence of `Button (First Match)`
+    t =    52.53s Checking existence of `Cell (First Match)`
+    t =    53.05s Find the Cell (First Match)
+    t =    53.65s Checking existence of `Button (First Match)`
+    t =    53.99s Checking existence of `Cell (First Match)`
+    t =    54.34s Find the Cell (First Match)
+    t =    54.77s Find the "actionGroupCell" Cell
+    t =    55.16s Tap "actionGroupCell" Cell
+    t =    55.16s     Wait for com.apple.mobilesafari to idle
+    t =    55.16s     Find the "actionGroupCell" Cell
+    t =    55.52s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =    55.73s     Synthesize event
+    t =    56.81s     Wait for com.apple.mobilesafari to idle
+    t =    62.12s Requesting snapshot of accessibility hierarchy for app with pid 3941
+    t =    73.01s Requesting snapshot of accessibility hierarchy for app with pid 3941
+    t =    73.81s Waiting 8.0s for Button (First Match) to exist
+    t =    74.85s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    74.85s         Checking existence of `Button (First Match)`
+    t =    75.52s Find the Button (First Match)
+    t =    76.02s Tap Application 'com.apple.mobilesafari'[0.00, 0.00] -> (354.0, 110.0)
+    t =    76.02s     Wait for com.apple.mobilesafari to idle
+    t =    76.03s     Find the Application 'com.apple.mobilesafari'
+    t =    76.38s     Check for interrupting elements affecting "Safari" Application
+    t =    76.73s     Synthesize event
+    t =    76.76s         Find the Application 'com.apple.mobilesafari'
+    t =    77.01s         Find the Application 'com.apple.mobilesafari'
+    t =    77.40s         Find the Application 'com.apple.mobilesafari'
+    t =    78.17s     Wait for com.apple.mobilesafari to idle
+    t =    86.69s Requesting snapshot of accessibility hierarchy for app with pid 2434
+    t =   102.07s Requesting snapshot of accessibility hierarchy for app with pid 2434
+    t =   102.53s Tear Down
+Test Case '-[PhoneTests.PhoneTests test3Install]' passed (102.797 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 13:22:29.507.
+	 Executed 1 test, with 0 failures (0 unexpected) in 102.797 (102.802) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 13:22:29.510.
+	 Executed 1 test, with 0 failures (0 unexpected) in 102.797 (102.805) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 13:22:29.512.
+	 Executed 1 test, with 0 failures (0 unexpected) in 102.797 (102.810) seconds
+2026-12-23 13:22:30.806 xcodebuild[12687:43412] [MT] IDETestOperationsObserverDebug: 150.466 elapsed -- Testing started completed.
+2026-12-23 13:22:30.806 xcodebuild[12687:43412] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 13:22:30.806 xcodebuild[12687:43412] [MT] IDETestOperationsObserverDebug: 150.466 sec, +150.466 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_13-19-56-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

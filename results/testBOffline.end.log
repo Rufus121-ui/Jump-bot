@@ -1,0 +1,83 @@
+rst Match)`
+    t =   446.64s         Capturing element debug description
+    t =   447.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   447.57s         Checking existence of `Any (First Match)`
+    t =   447.61s         Capturing element debug description
+    t =   448.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   448.54s         Checking existence of `Any (First Match)`
+    t =   448.58s         Capturing element debug description
+    t =   449.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   449.51s         Checking existence of `Any (First Match)`
+    t =   449.56s         Capturing element debug description
+    t =   450.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   450.52s         Checking existence of `Any (First Match)`
+    t =   450.57s         Capturing element debug description
+    t =   451.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   451.52s         Checking existence of `Any (First Match)`
+    t =   451.57s         Capturing element debug description
+    t =   452.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   452.51s         Checking existence of `Any (First Match)`
+    t =   452.55s         Capturing element debug description
+    t =   453.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   453.56s         Checking existence of `Any (First Match)`
+    t =   453.61s         Capturing element debug description
+    t =   454.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   454.56s         Checking existence of `Any (First Match)`
+    t =   454.60s         Capturing element debug description
+    t =   455.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   455.51s         Checking existence of `Any (First Match)`
+    t =   455.54s         Capturing element debug description
+    t =   456.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   456.60s         Checking existence of `Any (First Match)`
+    t =   456.64s         Capturing element debug description
+    t =   457.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   457.51s         Checking existence of `Any (First Match)`
+    t =   457.59s         Capturing element debug description
+    t =   458.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   458.54s         Checking existence of `Any (First Match)`
+    t =   458.57s         Capturing element debug description
+    t =   459.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   459.52s         Checking existence of `Any (First Match)`
+    t =   459.56s         Capturing element debug description
+    t =   460.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   460.60s         Checking existence of `Any (First Match)`
+    t =   460.65s         Capturing element debug description
+    t =   461.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   461.60s         Checking existence of `Any (First Match)`
+    t =   461.64s         Capturing element debug description
+    t =   462.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   462.56s         Checking existence of `Any (First Match)`
+    t =   462.61s         Capturing element debug description
+    t =   463.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   463.54s         Checking existence of `Any (First Match)`
+    t =   463.58s         Capturing element debug description
+    t =   464.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   464.52s         Checking existence of `Any (First Match)`
+    t =   464.55s         Capturing element debug description
+    t =   465.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   465.51s         Checking existence of `Any (First Match)`
+    t =   465.56s         Capturing element debug description
+    t =   466.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   466.51s         Checking existence of `Any (First Match)`
+    t =   466.57s         Capturing element debug description
+    t =   466.57s     Checking existence of `Any (First Match)`
+    t =   466.62s Collecting debug information to assist test failure triage
+    t =   466.62s     Requesting snapshot of accessibility hierarchy for app with pid 19387
+    t =   467.08s Tear Down
+Test Case '-[PhoneTests.PhoneTests testBOffline]' passed (467.361 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 13:30:57.509.
+	 Executed 1 test, with 0 failures (0 unexpected) in 467.361 (467.364) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 13:30:57.510.
+	 Executed 1 test, with 0 failures (0 unexpected) in 467.361 (467.365) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 13:30:57.510.
+	 Executed 1 test, with 0 failures (0 unexpected) in 467.361 (467.366) seconds
+2026-12-23 13:30:59.257 xcodebuild[17459:56365] [MT] IDETestOperationsObserverDebug: 492.510 elapsed -- Testing started completed.
+2026-12-23 13:30:59.257 xcodebuild[17459:56365] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 13:30:59.257 xcodebuild[17459:56365] [MT] IDETestOperationsObserverDebug: 492.510 sec, +492.510 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_13-22-43-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
