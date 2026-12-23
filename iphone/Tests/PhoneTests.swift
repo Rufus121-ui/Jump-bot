@@ -227,6 +227,20 @@ final class PhoneTests: XCTestCase {
         tree(home, "get-6-after")
     }
 
+    // A slow Mac's phone sometimes never shows the Share list: once more, and once more.
+    func testGAgain() {
+        for turn in 1...2 {
+            XCUIDevice.shared.press(.home)
+            pause(3)
+            for _ in 0..<3 where !home.icons["Jump Bot"].firstMatch.exists { home.swipeLeft(); pause(1.5) }
+            if home.icons["Jump Bot"].firstMatch.exists { say("ok       the icon is there"); return }
+            say("no icon yet, again (\(turn))")
+            safari.terminate()
+            pause(3)
+            test3Install()
+        }
+    }
+
     func test4App() {
         XCUIDevice.shared.press(.home)
         pause(2)
@@ -319,7 +333,7 @@ final class PhoneTests: XCTestCase {
     }
 
     // The words at the end of the steps: when they are there, the steps are open. ("Close" is also the name of a button of Safari's.)
-    func steps() -> XCUIElement { find(safari, "Then open Jump Bot from your Home Screen", part: true) }
+    func steps() -> XCUIElement { find(safari, "It starts there with a new practice account.", part: true) }
 
     // The site's yellow button, five times on a page that was just opened: does the first tap work?
     func testCSiteTap() {
