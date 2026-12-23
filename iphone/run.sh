@@ -55,6 +55,7 @@ one() {
   grep -E "error:|Assertion|crashed" "$LOGS/$1.log" | sort -u | cut -c1-300 | head -10 >> "$OUT/run.txt"
   tail -c 6000 "$LOGS/$1.log" > "$OUT/$1.end.log"
   xcrun simctl ui "$UDID" appearance dark
+  case " ${OFFLINE:-} " in *" $1 "*) sudo sed -i '' '/^0\.0\.0\.0 /d' /etc/hosts; sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder; sleep 4;; esac
 }
 # A second phone colour: LIGHT="testName" runs that one with the phone in light colours.
 BEGAN=$SECONDS
