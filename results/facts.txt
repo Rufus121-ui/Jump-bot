@@ -1,0 +1,54 @@
+   0.0 == -[PhoneTests test3Install]
+   6.2 ok       Put it on your iPhone
+  11.8 picture get-0-site
+  22.0 pressed  Put it on your iPhone  at 196,468  (353 x 73)
+  25.1 ok       the steps open
+  34.0 picture get-1-steps
+  40.3 pressed  Close  at 196,686  (353 x 47)
+  48.5 Share at (166.66666666666666, 774.0, 60.0, 44.0)
+  57.2 picture get-3-share
+  82.9 picture get-4-list-1
+  97.1 Add to Home Screen at (16.0, 577.6666666666667, 361.0, 50.33333333333337)
+ 103.5 picture get-5-add
+ 136.3 pressed  Add  at 365,97  (40 x 44)
+ 145.8 picture get-6-after
+   0.0 == -[PhoneTests testGAgain]
+   9.3 ok       the icon is there
+   0.0 == -[PhoneTests test4App]
+  25.0 picture app-1-opening
+  28.6 picture app-2-opening
+  35.7 picture app-3-open
+  36.2 com.apple.webapp: state 4
+  36.5 com.apple.WebApp: state 1
+  36.9 com.apple.WebKit.WebApp: state 1
+  36.9 com.apple.mobilesafari: state 3
+  42.1 ok       Start bot
+  48.9 picture app-3-up
+  63.7 pressed  Start bot  at 196,564  (331 x 58)
+  65.4 ok       Stop buying
+  67.2 picture app-4-on
+  71.6 tab      Market  at 124,776  (74 x 53)
+  73.5 picture app-5-1-Market
+  77.9 tab      Coins  at 196,777  (73 x 52)
+  80.5 picture app-5-2-Coins
+  90.9 tab      History  at 269,777  (74 x 52)
+  93.0 picture app-5-3-History
+  95.2 tab      Settings  at 342,777  (74 x 52)
+  97.1 picture app-5-4-Settings
+  99.1 ok       You have the newest version
+ 106.2 tab      Home  at 52,777  (73 x 52)
+ 142.6 picture app-6-back
+ 149.5 picture app-6-back-later
+   0.0 == -[PhoneTests testBOffline]
+  30.9 ok       Settings
+  39.6 picture off-1-opens
+  46.5 pressed  Change where prices come from  at 326,89  (106 x 40)
+  51.6 pressed  Demo  at 196,687  (357 x 68)
+  65.0 pressed  Start bot  at 196,442  (331 x 58)
+  79.6 ok       the demo works, the bot asks
+  81.5 picture off-2-demo
+   0.0 == -[PhoneTests test9Light]
+  64.1 ok       Settings
+  71.3 picture light-app-home
+  74.8 tab      Settings  at 342,776  (74 x 53)
+  77.3 picture light-app-settings

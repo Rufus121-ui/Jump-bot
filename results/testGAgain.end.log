@@ -1,0 +1,34 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination id=0E35278A-84FB-4E53-9621-13E45896124F -derivedDataPath dd -only-testing PhoneTests/PhoneTests/testGAgain
+
+2026-12-23 16:08:40.412784+0000 PhoneTests-Runner[35262:93112] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 16:08:59.033.
+Test Suite 'PhoneTests.xctest' started at 2026-12-23 16:08:59.034.
+Test Suite 'PhoneTests' started at 2026-12-23 16:08:59.035.
+Test Case '-[PhoneTests.PhoneTests testGAgain]' started.
+    t =     0.00s Start Test at 2026-12-23 16:08:59.037
+    t =     0.13s Set Up
+    t =     0.15s Pressing Home button
+    t =     7.12s Checking existence of `"Jump Bot" Icon`
+    t =     7.68s Checking existence of `"Jump Bot" Icon`
+    t =     8.09s Checking existence of `"Jump Bot" Icon`
+    t =     8.58s Checking existence of `"Jump Bot" Icon`
+    t =     9.41s Tear Down
+Test Case '-[PhoneTests.PhoneTests testGAgain]' passed (11.796 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 16:09:10.832.
+	 Executed 1 test, with 0 failures (0 unexpected) in 11.796 (11.797) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 16:09:10.833.
+	 Executed 1 test, with 0 failures (0 unexpected) in 11.796 (11.799) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 16:09:10.834.
+	 Executed 1 test, with 0 failures (0 unexpected) in 11.796 (11.801) seconds
+2026-12-23 16:09:11.684 xcodebuild[33451:88642] [MT] IDETestOperationsObserverDebug: 66.677 elapsed -- Testing started completed.
+2026-12-23 16:09:11.684 xcodebuild[33451:88642] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 16:09:11.684 xcodebuild[33451:88642] [MT] IDETestOperationsObserverDebug: 66.677 sec, +66.677 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_16-08-04-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

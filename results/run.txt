@@ -1,0 +1,57 @@
+15:45:27 15.8.3 Xcode 16.4 Build version 16F6 
+iOS 18.5 (18.5 - 22F77) - com.apple.CoreSimulator.SimRuntime.iOS-18-5
+iOS 18.6 (18.6 - 22G86) - com.apple.CoreSimulator.SimRuntime.iOS-18-6
+iOS 26.0 (26.0.1 - 23A8464) - com.apple.CoreSimulator.SimRuntime.iOS-26-0
+iOS 26.1 (26.1 - 23B86) - com.apple.CoreSimulator.SimRuntime.iOS-26-1
+iOS 26.2 (26.2 - 23C54) - com.apple.CoreSimulator.SimRuntime.iOS-26-2
+15:45:40 phone: iPhone 16, iOS 18.6
+15:55:25 built
+16:00:01 started
+16:01:56 warm
+16:07:49 test3Install: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+16:09:12 testGAgain: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+16:12:21 test4App: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.apple.webapp com.jumpbot.phonetest.PhoneTests.xctrunner 
+16:13:08 the site answers: 000
+16:15:08 testBOffline: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.apple.webapp com.jumpbot.phonetest.PhoneTests.xctrunner 
+16:17:46 test9Light: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.apple.webapp com.jumpbot.phonetest.PhoneTests.xctrunner 
+total 12888
+drwxr-xr-x  35 runner  staff    1120 Dec 23 16:17 .
+drwxr-xr-x   8 runner  staff     256 Dec 23 15:45 ..
+-rw-r--r--   1 runner  staff   58395 Dec 23 16:10 app-1-opening.jpg
+-rw-r--r--   1 runner  staff   58395 Dec 23 16:10 app-2-opening.jpg
+-rw-r--r--   1 runner  staff   58422 Dec 23 16:10 app-3-open.jpg
+-rw-r--r--   1 runner  staff  437522 Dec 23 16:10 app-3-up.jpg
+-rw-r--r--   1 runner  staff  372248 Dec 23 16:10 app-4-on.jpg
+-rw-r--r--   1 runner  staff  383900 Dec 23 16:10 app-5-1-Market.jpg
+-rw-r--r--   1 runner  staff  466376 Dec 23 16:11 app-5-2-Coins.jpg
+-rw-r--r--   1 runner  staff  481297 Dec 23 16:11 app-5-3-History.jpg
+-rw-r--r--   1 runner  staff  427468 Dec 23 16:11 app-5-4-Settings.jpg
+-rw-r--r--   1 runner  staff   58395 Dec 23 16:12 app-6-back-later.jpg
+-rw-r--r--   1 runner  staff   58395 Dec 23 16:12 app-6-back.jpg
+-rw-r--r--@  1 runner  staff    1985 Dec 23 16:17 facts.txt
+-rw-r--r--   1 runner  staff  425635 Dec 23 16:05 get-0-site.jpg
+-rw-r--r--   1 runner  staff  359728 Dec 23 16:05 get-1-steps.jpg
+-rw-r--r--   1 runner  staff  391732 Dec 23 16:06 get-3-share.jpg
+-rw-r--r--@  1 runner  staff   22671 Dec 23 16:06 get-3-share.tree.txt
+-rw-r--r--   1 runner  staff  234586 Dec 23 16:06 get-4-list-1.jpg
+-rw-r--r--   1 runner  staff   83083 Dec 23 16:06 get-5-add.jpg
+-rw-r--r--@  1 runner  staff   40331 Dec 23 16:07 get-5-add.tree.txt
+-rw-r--r--   1 runner  staff  339929 Dec 23 16:07 get-6-after.jpg
+-rw-r--r--@  1 runner  staff   13612 Dec 23 16:07 get-6-after.tree.txt
+-rw-r--r--   1 runner  staff  429485 Dec 23 16:17 light-app-home.jpg
+-rw-r--r--   1 runner  staff  437821 Dec 23 16:17 light-app-settings.jpg
+-rw-r--r--   1 runner  staff  481600 Dec 23 16:14 off-1-opens.jpg
+-rw-r--r--   1 runner  staff  297442 Dec 23 16:14 off-2-demo.jpg
+-rw-r--r--   1 runner  staff    1867 Dec 23 16:17 run.txt
+-rw-r--r--   1 runner  staff    6000 Dec 23 16:07 test3Install.end.log
+-rw-r--r--   1 runner  staff    6000 Dec 23 16:12 test4App.end.log
+-rw-r--r--   1 runner  staff   53099 Dec 23 16:12 test4App.webkit.txt
+-rw-r--r--   1 runner  staff    6000 Dec 23 16:17 test9Light.end.log
+-rw-r--r--   1 runner  staff    6000 Dec 23 16:15 testBOffline.end.log
+-rw-r--r--   1 runner  staff   40939 Dec 23 16:15 testBOffline.webkit.txt
+-rw-r--r--   1 runner  staff    2109 Dec 23 16:09 testGAgain.end.log
