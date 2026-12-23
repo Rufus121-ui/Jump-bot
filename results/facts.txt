@@ -1,0 +1,26 @@
+   0.0 == -[PhoneTests testFStrip]
+  18.8 NOTHING TO PRESS  More
+  26.0 pressed  Page Menu  at 114,816  (48 x 48)
+  54.8 pressed  Add  at 354,100  (56 x 36)
+  78.0 NO ICON B
+  97.4 NOTHING TO PRESS  More
+ 103.9 pressed  Page Menu  at 114,816  (48 x 48)
+ 137.8 pressed  Add  at 354,100  (56 x 36)
+ 220.6 picture strip-A-1-opened-light
+ 227.9 picture strip-A-2-now-dark
+ 234.9 picture strip-A-3-light-again
+ 262.4 picture strip-A-4-back-light
+ 285.8 NOTHING TO PRESS  More
+ 293.3 pressed  Page Menu  at 114,816  (48 x 48)
+ 318.9 pressed  Add  at 354,100  (56 x 36)
+ 349.8 picture strip-C-1-opened-light
+ 357.1 picture strip-C-2-now-dark
+ 364.0 picture strip-C-3-light-again
+ 387.6 picture strip-C-4-back-light
+ 408.2 NOTHING TO PRESS  More
+ 414.8 pressed  Page Menu  at 114,816  (48 x 48)
+ 445.3 pressed  Add  at 354,100  (56 x 36)
+ 504.8 picture strip-D-1-opened-light
+ 515.1 picture strip-D-2-now-dark
+ 525.5 picture strip-D-3-light-again
+ 556.4 picture strip-D-4-back-light

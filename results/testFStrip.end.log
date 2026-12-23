@@ -1,0 +1,96 @@
+safari'[0.00, 0.00] -> (354.0, 100.0)
+    t =   445.76s     Wait for com.apple.mobilesafari to idle
+    t =   445.77s     Find the Application 'com.apple.mobilesafari'
+    t =   445.97s     Check for interrupting elements affecting "Safari" Application
+    t =   446.18s     Synthesize event
+    t =   446.20s         Find the Application 'com.apple.mobilesafari'
+    t =   446.38s         Find the Application 'com.apple.mobilesafari'
+    t =   446.56s         Find the Application 'com.apple.mobilesafari'
+    t =   447.13s     Wait for com.apple.mobilesafari to idle
+    t =   455.16s Pressing Home button
+    t =   458.66s Checking existence of `"Strip D" Icon`
+    t =   458.85s Find the "Strip D" Icon
+    t =   459.35s Swipe left Application 'com.apple.springboard'
+    t =   459.35s     Wait for com.apple.springboard to idle
+    t =   459.54s     Find the Application 'com.apple.springboard'
+    t =   461.49s     Check for interrupting elements affecting " " Application
+    t =   463.53s     Synthesize event
+    t =   465.75s     Wait for com.apple.springboard to idle
+    t =   467.64s Checking existence of `"Strip D" Icon`
+    t =   468.20s Find the "Strip D" Icon
+    t =   469.34s Checking existence of `"Strip D" Icon`
+    t =   469.42s Find the "Strip D" Icon
+    t =   471.07s Checking existence of `"Strip D" Icon`
+    t =   471.13s Find the "Strip D" Icon
+    t =   471.70s Checking existence of `"Strip D" Icon`
+    t =   472.17s Find the "Strip D" Icon
+    t =   474.98s Tap "Strip D" Icon
+    t =   474.98s     Wait for com.apple.springboard to idle
+    t =   475.08s     Find the "Strip D" Icon
+    t =   475.64s     Check for interrupting elements affecting "Strip D" Icon
+    t =   478.53s     Synthesize event
+    t =   481.79s     Wait for com.apple.springboard to idle
+    t =   482.71s Waiting 200.0s for "Strip D" StaticText to exist
+    t =   484.18s     Checking `Expect predicate `existsNoRetry == 1` for object "Strip D" StaticText`
+    t =   484.19s         Checking existence of `"Strip D" StaticText`
+    t =   488.06s         Capturing element debug description
+    t =   488.72s     Checking `Expect predicate `existsNoRetry == 1` for object "Strip D" StaticText`
+    t =   488.72s         Checking existence of `"Strip D" StaticText`
+    t =   491.37s         Capturing element debug description
+    t =   491.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Strip D" StaticText`
+    t =   491.94s         Checking existence of `"Strip D" StaticText`
+    t =   494.87s         Capturing element debug description
+    t =   495.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Strip D" StaticText`
+    t =   495.73s         Checking existence of `"Strip D" StaticText`
+    t =   497.55s         Capturing element debug description
+    t =   497.83s     Checking `Expect predicate `existsNoRetry == 1` for object "Strip D" StaticText`
+    t =   497.83s         Checking existence of `"Strip D" StaticText`
+    t =   506.63s Setting appearance mode to Dark
+    t =   508.89s     Wait for com.apple.webapp to idle
+    t =   516.94s Setting appearance mode to Light
+    t =   518.54s     Wait for com.apple.webapp to idle
+    t =   527.36s Setting appearance mode to Dark
+    t =   528.65s     Wait for com.apple.webapp to idle
+    t =   532.92s Pressing Home button
+    t =   536.98s Setting appearance mode to Light
+    t =   537.64s     Wait for com.apple.springboard to idle
+    t =   542.05s Checking existence of `"Strip D" Icon`
+    t =   542.43s Find the "Strip D" Icon
+    t =   543.02s Checking existence of `"Strip D" Icon`
+    t =   543.15s Find the "Strip D" Icon
+    t =   543.36s Checking existence of `"Strip D" Icon`
+    t =   543.72s Find the "Strip D" Icon
+    t =   543.95s Checking existence of `"Strip D" Icon`
+    t =   544.57s Find the "Strip D" Icon
+    t =   544.81s Checking existence of `"Strip D" Icon`
+    t =   545.19s Find the "Strip D" Icon
+    t =   545.92s Tap "Strip D" Icon
+    t =   545.92s     Wait for com.apple.springboard to idle
+    t =   545.93s     Find the "Strip D" Icon
+    t =   546.24s     Check for interrupting elements affecting "Strip D" Icon
+    t =   546.57s     Synthesize event
+    t =   548.51s     Wait for com.apple.springboard to idle
+    t =   558.19s Pressing Home button
+    t =   561.74s Setting appearance mode to Dark
+    t =   562.37s     Wait for com.apple.springboard to idle
+    t =   562.58s Tear Down
+Test Case '-[PhoneTests.PhoneTests testFStrip]' passed (565.138 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 15:59:21.720.
+	 Executed 1 test, with 0 failures (0 unexpected) in 565.138 (565.171) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 15:59:21.734.
+	 Executed 1 test, with 0 failures (0 unexpected) in 565.138 (565.186) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 15:59:21.735.
+	 Executed 1 test, with 0 failures (0 unexpected) in 565.138 (565.203) seconds
+2026-12-23 15:59:25.640 xcodebuild[6210:24561] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 15:59:25.684 xcodebuild[6210:24561] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 15:59:25.941 xcodebuild[6210:24561] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 15:59:26.838 xcodebuild[6210:24561] [MT] IDETestOperationsObserverDebug: 623.541 elapsed -- Testing started completed.
+2026-12-23 15:59:26.838 xcodebuild[6210:24561] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 15:59:26.838 xcodebuild[6210:24561] [MT] IDETestOperationsObserverDebug: 623.541 sec, +623.541 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_15-49-02-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
