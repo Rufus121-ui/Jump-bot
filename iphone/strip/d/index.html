@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Strip D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0819" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f5f2fc" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Strip D"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<style>:root { color-scheme: light dark } body { margin: 0; padding: 30px; font: 28px sans-serif; background: #f5f2fc; color: #111 } @media (prefers-color-scheme: dark) { body { background: #0b0819; color: #eee } }</style></head>
+<body><h1>Strip D</h1><p id="p"></p><script>
+const m = matchMedia('(prefers-color-scheme: dark)'), t = [...document.querySelectorAll('meta[name="theme-color"]')], own = t.map((x) => x.content);
+const say = () => { document.getElementById('p').textContent = (m.matches ? 'dark' : 'light') + ' ' + t.map((x) => x.content).join(' '); };
+const go = () => { for (const x of t) x.content = own[m.matches ? 0 : 1]; say(); };
+m.addEventListener('change', go); go();
+</script></body></html>
