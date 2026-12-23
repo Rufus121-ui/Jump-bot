@@ -1,0 +1,28 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination id=FC67E6B0-AA11-4A98-B330-1A05649FBB2D -derivedDataPath dd -only-testing PhoneTests/PhoneTests/test8Start
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:FC67E6B0-AA11-4A98-B330-1A05649FBB2D, OS:26.2, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:FC67E6B0-AA11-4A98-B330-1A05649FBB2D, OS:26.2, name:iPhone 17 }
+2026-12-23 12:30:30.218218+0000 PhoneTests-Runner[12579:40454] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-23 12:30:30.248587+0000 PhoneTests-Runner[12579:40454] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 12:30:34.155.
+Test Suite 'PhoneTests.xctest' started at 2026-12-23 12:30:34.162.
+Test Suite 'PhoneTests' started at 2026-12-23 12:30:34.162.
+Test Suite 'PhoneTests' passed at 2026-12-23 12:30:34.163.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 12:30:34.163.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 12:30:34.165.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.010) seconds
+2026-12-23 12:30:36.552 xcodebuild[11467:37670] [MT] IDETestOperationsObserverDebug: 22.868 elapsed -- Testing started completed.
+2026-12-23 12:30:36.555 xcodebuild[11467:37670] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 12:30:36.555 xcodebuild[11467:37670] [MT] IDETestOperationsObserverDebug: 22.868 sec, +22.868 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_12-30-13-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

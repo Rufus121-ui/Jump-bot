@@ -1,0 +1,217 @@
+Attributes: Application, 0x105a458a0, pid: 5847, label: 'Safari'
+Element subtree:
+ →Application, 0x105a458a0, pid: 5847, label: 'Safari'
+    Window (Main), 0x105a3d5f0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x105a58fe0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x105a44e60, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x105a49970, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x105a48bc0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x105a42f20, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x105a3e060, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x105a59360, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x105a48820, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x105a56aa0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x105a5cca0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=F6EFCF55-B60E-412C-AB05-37AE44BB91EC&UsingLoweredBar=true&IsSecure=true&IsTabBarAvailable=false'
+                        Other, 0x105a4fa80, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x105a4be60, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x105a520a0, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x105a3d270, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x105a4a050, {{0.0, 0.0}, {402.0, 49.0}}
+                            Other, 0x105a47410, {{0.0, 0.0}, {402.0, 62.0}}
+                            ScrollView, 0x105a469d0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x105a48f30, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=DA5E5F2C-623B-4E28-8337-A4CD24873678&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=5863'
+                                WebView, 0x105a58540, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'WebView'
+                                  WebView, 0x105a44ae0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x105a5ac10, {{0.0, 0.0}, {402.0, 62.0}}
+                                    Other, 0x105a56e30, {{0.0, 0.0}, {402.0, 874.0}}
+                                    WebView, 0x105a52430, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x105a3c100, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x105a3ff10, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x105a519d0, {{0.0, 62.0}, {402.0, 874.0}}
+                                            Other, 0x105a55050, {{0.0, 62.0}, {402.0, 2160.0}}, label: 'Jump Bot', Focused
+                                              Other, 0x105a45530, {{0.0, 62.0}, {402.0, 60.0}}, label: 'banner', Focused
+                                                Image, 0x105a5bdb0, {{14.0, 72.0}, {40.0, 40.0}}, label: 'Jump Bot', Focused
+                                                Other, 0x105a7a710, {{64.0, 72.0}, {190.0, 24.0}}, label: 'Jump Bot', value: 1, Focused
+                                                  StaticText, 0x105a20a50, {{64.0, 72.0}, {67.0, 24.0}}, label: 'Jump ', value: Jump , Focused
+                                                  StaticText, 0x105a36910, {{130.0, 72.0}, {39.0, 24.0}}, label: 'Bot', value: Bot, Focused
+                                                Other, 0x105a1d920, {{64.0, 95.0}, {190.0, 16.0}}, Focused
+                                                  StaticText, 0x105a204d0, {{64.0, 95.0}, {191.0, 16.0}}, label: 'Practice money only. No real orders.', value: Practice money onl..., Focused
+                                                Other, 0x105a7d010, {{280.0, 72.0}, {108.0, 40.0}}, label: 'Prices: Live Kraken prices. Change where prices come from', Focused
+                                              Other, 0x105a8d820, {{14.0, 142.0}, {374.0, 1683.0}}, label: 'main', Focused
+                                                Other, 0x105a8e060, {{14.0, 142.0}, {374.0, 1671.0}}, label: 'Home, tab panel', Focused
+                                                  Other, 0x105a8e480, {{14.0, 142.0}, {374.0, 81.0}}, label: 'Put it on your iPhone, region', Focused
+                                                    Other, 0x105a8e8a0, {{85.0, 153.0}, {174.0, 21.0}}, label: 'Put it on your iPhone', value: 2, Focused
+                                                      StaticText, 0x105a8f0e0, {{85.0, 153.0}, {153.0, 21.0}}, label: 'Put it on your iPhone', value: Put it on your iPh..., Focused
+                                                    Other, 0x10545e840, {{85.0, 175.0}, {174.0, 36.0}}, Focused
+                                                      StaticText, 0x105a8ecc0, {{85.0, 175.0}, {125.0, 35.0}}, label: 'Free. Opens without internet.', value: Free. Opens withou..., Focused
+                                                    Button, 0x105a8f500, {{270.0, 163.0}, {63.0, 39.0}}, label: 'How', Focused
+                                                    Button, 0x105a8b790, {{345.0, 162.0}, {34.0, 41.0}}, label: 'Not now', Focused
+                                                  Other, 0x105484c10, {{14.0, 235.0}, {374.0, 220.0}}, label: 'Welcome to Jump Bot, region', Focused
+                                                    Other, 0x105a9c350, {{31.0, 252.0}, {174.0, 26.0}}, label: 'Welcome to Jump Bot', value: 2, Focused
+                                                      StaticText, 0x105a8bbb0, {{31.0, 253.0}, {174.0, 23.0}}, label: 'Welcome to Jump Bot', value: Welcome to Jump Bot, Focused
+                                                    StaticText, 0x105a8c9a0, {{307.0, 258.0}, {64.0, 18.0}}, label: 'Step 1 of 3', value: Step 1 of 3, Focused
+                                                    Other, 0x105a8cdc0, {{31.0, 288.0}, {340.0, 90.0}}, Focused
+                                                      Other, 0x105a94660, {{31.0, 288.0}, {340.0, 25.0}}, label: 'Try it here', value: 3, Focused
+                                                        StaticText, 0x105a94780, {{31.0, 289.0}, {83.0, 22.0}}, label: 'Try it here', value: Try it here, Focused
+                                                      Other, 0x105a948a0, {{31.0, 315.0}, {340.0, 63.0}}, Focused
+                                                        StaticText, 0x105a949c0, {{31.0, 316.0}, {338.0, 61.0}}, label: 'Practice money only: nothing real can be bought here. The demo, with made-up coins, finds a dip in half a minute. Live prices can be quiet for days.', value: Practice money onl..., Focused
+                                                    Button, 0x105a94ae0, {{31.0, 404.0}, {124.0, 34.0}}, label: 'Watch the demo', Focused
+                                                    Button, 0x105a94c00, {{160.0, 404.0}, {53.0, 34.0}}, label: 'Next', Focused
+                                                  Other, 0x105a94d20, {{14.0, 467.0}, {374.0, 141.0}}, Focused
+                                                    Image, 0x105a94e40, {{14.0, 467.0}, {374.0, 141.0}}, label: 'A rally car slides past throwing gravel; Jump Bolt, an electric dirt bike, rides down into the low price and jumps high off it; the rally car flies over a crest. Buy low. Jump high. Jump Bot.', Focused
+                                                    Button, 0x105a94f60, {{14.0, 467.0}, {374.0, 141.0}}, label: 'Play the Jump Bolt ad again', Focused
+                                                  Other, 0x10549d5f0, {{14.0, 633.0}, {374.0, 553.0}}, label: 'Account, region', Focused
+                                                    StaticText, 0x10545bb80, {{31.0, 661.0}, {107.0, 19.0}}, label: 'Practice account', value: Practice account, Focused
+                                                    Image, 0x105450840, {{220.0, 650.0}, {53.0, 41.0}}, label: 'Jump Bolt is parked: the bot is off', Focused
+                                                    StaticText, 0x105450170, {{307.0, 662.0}, {52.0, 17.0}}, label: 'Bot is off', value: Bot is off, Focused
+                                                    Other, 0x10544cb00, {{31.0, 690.0}, {340.0, 67.0}}, Focused
+                                                      StaticText, 0x10544fab0, {{31.0, 690.0}, {186.0, 67.0}}, label: '$100.00', value: $100.00, Focused
+                                                    StaticText, 0x105448de0, {{40.0, 760.0}, {86.0, 18.0}}, label: '$0.00 (0.00%)', value: $0.00 (0.00%), Focused
+                                                    StaticText, 0x1054512e0, {{142.0, 759.0}, {92.0, 19.0}}, label: 'since the start', value: since the start, Focused
+                                                    Image, 0x1054613d0, {{31.0, 793.0}, {340.0, 157.0}}, label: 'Account value now $100.00. It started at $100.00.', Focused
+                                                    Other, 0x10544b690, {{31.0, 955.0}, {340.0, 31.0}}, label: 'How far back the chart goes', Focused
+                                                      Switch, 0x10544d890, {{109.0, 955.0}, {68.0, 31.0}}, label: '15 min', value: 0, Focused
+                                                      Switch, 0x105a95080, {{179.0, 955.0}, {67.0, 31.0}}, label: '1 hour', value: 0, Focused
+                                                      Switch, 0x105a951a0, {{249.0, 955.0}, {44.0, 31.0}}, label: 'All', value: 1, Focused
+                                                    Other, 0x105b5d3c0, {{31.0, 997.0}, {340.0, 102.0}}, Focused
+                                                      Other, 0x105a952c0, {{31.0, 1009.0}, {106.0, 17.0}}, Focused
+                                                        StaticText, 0x105b5d7e0, {{31.0, 1009.0}, {53.0, 17.0}}, label: 'Free cash', value: Free cash, Focused
+                                                      Other, 0x105b5b2f0, {{31.0, 1027.0}, {106.0, 26.0}}, Focused
+                                                        StaticText, 0x105b5c340, {{31.0, 1028.0}, {64.0, 23.0}}, label: '$100.00', value: $100.00, Focused
+                                                      Other, 0x105b620f0, {{157.0, 1009.0}, {93.0, 17.0}}, Focused
+                                                        StaticText, 0x105b62510, {{157.0, 1009.0}, {83.0, 17.0}}, label: 'In open trades', value: In open trades, Focused
+                                                      Other, 0x105b5acb0, {{157.0, 1027.0}, {93.0, 60.0}}, Focused
+                                                        StaticText, 0x105b5bf20, {{157.0, 1028.0}, {44.0, 23.0}}, label: '$0.00', value: $0.00, Focused
+                                                        StaticText, 0x105a953e0, {{157.0, 1052.0}, {57.0, 34.0}}, label: 'of $100.00 budget', value: of $100.00 budget, Focused
+                                                      Other, 0x105a95500, {{270.0, 1009.0}, {93.0, 17.0}}, Focused
+                                                        StaticText, 0x105a95620, {{270.0, 1009.0}, {65.0, 17.0}}, label: 'Trades won', value: Trades won, Focused
+                                                      Other, 0x105b49040, {{270.0, 1027.0}, {93.0, 26.0}}, Focused
+                                                        StaticText, 0x105b5cfa0, {{270.0, 1028.0}, {73.0, 23.0}}, label: 'None yet', value: None yet, Focused
+                                                    Other, 0x105b64940, {{31.0, 1112.0}, {340.0, 57.0}}, Focused
+                                                      Button, 0x105b58980, {{31.0, 1112.0}, {340.0, 57.0}}, label: 'Start bot', Focused
+                                                  Other, 0x105a95740, {{14.0, 1197.0}, {374.0, 503.0}}, label: 'Buy low, region', Focused
+                                                    Other, 0x105a95860, {{30.0, 1213.0}, {64.0, 27.0}}, label: 'Buy low', value: 2, Focused
+                                                      StaticText, 0x105a95980, {{30.0, 1214.0}, {64.0, 24.0}}, label: 'Buy low', value: Buy low, Focused
+                                                    Button, 0x105a95aa0, {{272.0, 1211.0}, {102.0, 31.0}}, label: 'The bot asks you before each buy. Change it in Settings', Focused
+                                                    Button, 0x105a95bc0, {{254.0, 1260.0}, {303.0, 104.0}}, label: 'BTC, 0.03% down, buys at -1.6%. Opens its chart', Focused
+                                                    Button, 0x105a95ce0, {{303.0, 1411.0}, {353.0, 255.0}}, label: 'ETH, 0.01% down, buys at -1.6%. Opens its chart', Focused
+                                                    Button, 0x10544df50, {{175.0, 1501.0}, {223.0, 346.0}}, label: 'SOL, 0.13% down, buys at -1.6%. Opens its chart', Focused
+                                                    Button, 0x105a95e00, {{46.0, 1411.0}, {95.0, 255.0}}, label: 'XRP, 0.01% down, buys at -1.6%. Opens its chart', Focused
+                                                    Button, 0x105a95f20, {{97.0, 1263.0}, {150.0, 106.0}}, label: 'DOGE, 0.14% down, buys at -1.6%. Opens its chart', Focused
+                                                    Button, 0x105a96040, {{146.0, 1329.0}, {110.0, 110.0}}, label: 'Off, Tap to start', Focused
+                                                    Other, 0x105a96160, {{51.0, 1554.0}, {300.0, 55.0}}, Focused
+                                                      StaticText, 0x105a96280, {{101.0, 1554.0}, {200.0, 54.0}}, label: 'The closer to the middle, the cheaper. Past the wreath, the bot checks the dip and asks you.', value: The closer to the ..., Focused
+                                                    Button, 0x105a963a0, {{122.0, 1620.0}, {158.0, 35.0}}, label: 'Watch 49 more coins', Focused
+                                                    Other, 0x105a964c0, {{13.0, 1653.0}, {1.0, 2.0}}, label: 'application status', Focused
+                                                  Other, 0x10544af80, {{14.0, 1712.0}, {374.0, 102.0}}, label: 'Open trades, region', Focused
+                                                    Other, 0x1054632b0, {{31.0, 1729.0}, {100.0, 27.0}}, label: 'Open trades', value: 2, Focused
+                                                      StaticText, 0x105454320, {{31.0, 1730.0}, {100.0, 24.0}}, label: 'Open trades', value: Open trades, Focused
+                                                    Other, 0x1054640a0, {{31.0, 1767.0}, {109.0, 22.0}}, Focused
+                                                      StaticText, 0x10544a200, {{31.0, 1768.0}, {109.0, 20.0}}, label: 'No open trades.', value: No open trades., Focused
+                                                    Button, 0x10545b150, {{229.0, 1760.0}, {143.0, 35.0}}, label: 'Buy a coin yourself', Focused
+                                                    Other, 0x105455180, {{14.0, 1712.0}, {374.0, 10.0}}, Focused
+                                                Other, 0x1054af800, {{10.0, 704.0}, {382.0, 62.0}}, label: 'Sections', Focused
+                                                  Button, 0x10549a890, {{15.0, 709.0}, {75.0, 52.0}}, label: 'Home', Focused, Selected
+                                                  Button, 0x1054853c0, {{89.0, 709.0}, {75.0, 52.0}}, label: 'Market', Focused
+                                                  Button, 0x10549b730, {{163.0, 709.0}, {76.0, 52.0}}, label: 'Coins 5', Focused
+                                                  Button, 0x105a965e0, {{238.0, 709.0}, {75.0, 52.0}}, label: 'History', Focused
+                                                  Button, 0x105a96700, {{312.0, 709.0}, {75.0, 52.0}}, label: 'Settings', Focused
+                                              Other, 0x105a96820, {{14.0, 1847.0}, {374.0, 260.0}}, label: 'content information', Focused
+                                                Other, 0x105a96940, {{14.0, 1862.0}, {374.0, 20.0}}, Focused
+                                                  StaticText, 0x105a96a60, {{14.0, 1863.0}, {124.0, 17.0}}, label: 'Trying Jump Bot out?', value: Trying Jump Bot ou..., Focused
+                                                  Button, 0x105b62930, {{137.0, 1862.0}, {142.0, 20.0}}, label: 'Tell us what you noticed', Focused
+                                                Other, 0x105b597f0, {{14.0, 1889.0}, {374.0, 58.0}}, Focused
+                                                  StaticText, 0x105b67770, {{14.0, 1890.0}, {371.0, 55.0}}, label: 'The bot works only while Jump Bot is open. On a phone it rests when you switch to another app or the screen turns off: nothing is bought or sold then, and stop losses do not fire.', value: The bot works only..., Focused
+                                                Other, 0x105b67350, {{14.0, 1954.0}, {374.0, 153.0}}, Focused
+                                                  StaticText, 0x105b66690, {{14.0, 1955.0}, {373.0, 150.0}}, label: 'Practice trades assume your whole order fills at once at the best quoted price, so real trading would likely do somewhat worse. Jump Bot gets its prices from Kraken, without an account. Besides that it only asks its own site, jump-bot.pages.dev, for new versions. It uses practice money only and can’t place a real order. Not financial advice, and for adults (18+). A price that has dropped can drop further, and past practice results don’t promise future ones.', value: Practice trades as..., Focused
+                                              Other, 0x105b5c760, {{0.0, 62.0}, {402.0, 10.0}}, label: 'Where prices come from, web dialog', Focused
+                                              Other, 0x105b62d50, {{0.0, 62.0}, {402.0, 10.0}}, label: 'Put it on your iPhone, web dialog', Focused
+                                              Other, 0x105b63290, {{0.0, 62.0}, {402.0, 10.0}}, label: 'What did you notice?, web dialog', Focused
+                                              Other, 0x105b5ee90, {{0.0, 62.0}, {402.0, 10.0}}, label: 'Coin, web dialog', Focused
+                                              Other, 0x105b641f0, {{0.0, 62.0}, {402.0, 10.0}}, label: 'Buy with practice money, web dialog', Focused
+                                              Other, 0x105b61450, {{0.0, 62.0}, {402.0, 10.0}}, label: 'web dialog', Focused
+                                              Other, 0x105b61570, {{0.0, 62.0}, {402.0, 10.0}}, label: 'Connect Trust Wallet, web dialog', Focused
+                                              Other, 0x105b56b30, {{0.0, 62.0}, {402.0, 10.0}}, label: 'web dialog', Focused
+                                              Other, 0x10549acb0, {{0.0, 62.0}, {402.0, 10.0}}, label: 'Enter your PIN, web dialog', Focused
+                                    Other, 0x1054824b0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x105484190, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x105483530, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 4 pages', value: 0%
+                                      Other, 0x105483950, {{396.0, 65.0}, {3.0, 36.0}}
+                                    Other, 0x105483d70, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x1054879b0, {{65.0, 868.0}, {272.0, 3.0}}
+                                    Other, 0x1054883f0, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 4 pages', value: 0%
+                                      Other, 0x105488810, {{396.0, 65.0}, {3.0, 36.0}}
+                                    Other, 0x105481010, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x105481430, {{65.0, 868.0}, {272.0, 3.0}}
+                              Other, 0x105482090, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x105481c70, {{59.0, 868.0}, {284.0, 3.0}}
+                              Other, 0x105481850, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x105487590, {{59.0, 868.0}, {284.0, 3.0}}
+                        Other, 0x105487170, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'CapsuleViewController'
+                          Other, 0x105486730, {{0.0, 0.0}, {402.0, 62.0}}
+                            Other, 0x1054828d0, {{0.0, 0.0}, {402.0, 62.0}}
+                          Other, 0x105482cf0, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x105483110, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x1054b2980, {{320.0, 792.0}, {48.0, 48.0}}
+                              Other, 0x1054b2aa0, {{320.0, 792.0}, {48.0, 48.0}}
+                                Button, 0x1054b2bc0, {{320.0, 792.0}, {48.0, 48.0}}, label: 'More'
+                  Other, 0x1054b2ce0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1054b2e00, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1054b2f20, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1054b3040, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1054b3160, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1054b3280, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1054b33a0, {{126.0, 511.0}, {250.0, 329.0}}
+            Other, 0x1054b34c0, {{126.0, 511.0}, {250.0, 329.0}}
+              Other, 0x1054b35e0, {{126.0, 511.0}, {250.0, 329.0}}
+                Other, 0x105a96b80, {{126.0, 511.0}, {250.0, 329.0}}
+                CollectionView, 0x105a96ca0, {{126.0, 511.0}, {250.0, 874.0}}
+                  Cell, 0x105a96dc0, {{126.0, 521.0}, {250.0, 42.0}}
+                    Button, 0x105a96ee0, {{126.0, 521.0}, {250.0, 42.0}}, label: 'Share'
+                      Image, 0x105a97000, {{152.7, 530.0}, {19.0, 22.0}}, identifier: 'square.and.arrow.up', label: 'Share'
+                  Cell, 0x105a97120, {{126.0, 563.0}, {250.0, 42.0}}
+                    Button, 0x105a97240, {{126.0, 563.0}, {250.0, 42.0}}, label: 'Add to Bookmarks'
+                      Image, 0x105a97360, {{153.3, 574.3}, {17.3, 20.0}}, identifier: 'bookmark', label: 'bookmark'
+                  Cell, 0x105a97480, {{126.0, 605.0}, {250.0, 42.0}}
+                    Button, 0x105a975a0, {{126.0, 605.0}, {250.0, 42.0}}, label: 'Add Bookmark to…'
+                      Image, 0x105a976c0, {{150.7, 617.3}, {22.7, 17.7}}, identifier: 'book', label: 'bookmark'
+                  Other, 0x105a977e0, {{150.0, 657.0}, {202.0, 1.0}}
+                  Cell, 0x105b56c50, {{126.0, 668.0}, {250.0, 42.0}}
+                    Button, 0x105b56d70, {{126.0, 668.0}, {250.0, 42.0}}, label: 'New Tab'
+                      Image, 0x105b56e90, {{153.0, 681.3}, {18.0, 16.0}}, identifier: 'plus', label: 'add'
+                  Cell, 0x105b56fb0, {{126.0, 710.0}, {250.0, 42.0}}
+                    Button, 0x105b6d7d0, {{126.0, 710.0}, {250.0, 42.0}}, label: 'New Private Tab'
+                      Image, 0x105b6d8f0, {{152.0, 720.7}, {20.3, 20.3}}, identifier: 'hand.raised', label: 'block'
+                  Cell, 0x105b6da10, {{134.0, 763.0}, {117.0, 77.0}}
+                    Button, 0x105b6db30, {{134.0, 763.0}, {117.0, 77.0}}, label: 'Bookmarks'
+                      Image, 0x105b6dc50, {{181.0, 782.7}, {23.3, 17.3}}, identifier: 'book.fill', label: 'bookmark'
+                  Other, 0x10549d980, {{150.0, 762.0}, {202.0, 1.0}}
+                  Cell, 0x105a97900, {{251.0, 763.0}, {117.0, 77.0}}
+                    Button, 0x105a97a20, {{251.0, 763.0}, {117.0, 77.0}}, label: 'All Tabs'
+                      Image, 0x105a97b40, {{298.7, 781.7}, {22.0, 20.7}}, identifier: 'square.fill.on.square.fill', label: 'square.fill.on.square.fill'
+                  Other, 0x105a97c60, {{343.0, 541.0}, {30.0, 269.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x105a97d80, {{370.0, 544.0}, {3.0, 263.0}}
+                  Other, 0x105a97ea0, {{188.0, 777.0}, {188.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x105a97fc0, {{191.0, 804.0}, {182.0, 3.0}}
+                  Other, 0x105a980e0, {{343.0, 541.0}, {30.0, 269.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x105a98200, {{370.0, 544.0}, {3.0, 263.0}}
+                  Other, 0x105a9c670, {{188.0, 777.0}, {188.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x105a9c790, {{191.0, 804.0}, {182.0, 3.0}}
+              Other, 0x105a9c8b0, {{126.0, 511.0}, {250.0, 329.0}}
+                Other, 0x105a9c9d0, {{126.0, 511.0}, {250.0, 329.0}}
+                  Other, 0x105a9caf0, {{126.0, 511.0}, {250.0, 329.0}}
+                    Other, 0x105a9cc10, {{126.0, 511.0}, {250.0, 329.0}}
+                      Other, 0x105a9cd30, {{126.0, 511.0}, {250.0, 329.0}}
+                        Other, 0x105a9ce50, {{126.0, 511.0}, {250.0, 44.0}}
+                    Other, 0x105a9cf70, {{126.0, 511.0}, {250.0, 329.0}}
+                      Other, 0x105a9d090, {{126.0, 511.0}, {250.0, 44.0}}
+    Window, 0x105a9d1b0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x105a9d2d0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x105a9d3f0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x105a458a0, pid: 5847, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x11926f7f0, pid: 5847, label: 'Safari'
+  }

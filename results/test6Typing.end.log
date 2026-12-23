@@ -1,0 +1,75 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination id=FC67E6B0-AA11-4A98-B330-1A05649FBB2D -derivedDataPath dd -only-testing PhoneTests/PhoneTests/test6Typing
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:FC67E6B0-AA11-4A98-B330-1A05649FBB2D, OS:26.2, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:FC67E6B0-AA11-4A98-B330-1A05649FBB2D, OS:26.2, name:iPhone 17 }
+2026-12-23 12:47:55.443295+0000 PhoneTests-Runner[40539:117097] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-23 12:47:55.456774+0000 PhoneTests-Runner[40539:117097] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 12:47:57.986.
+Test Suite 'PhoneTests.xctest' started at 2026-12-23 12:47:57.986.
+Test Suite 'PhoneTests' started at 2026-12-23 12:47:57.986.
+Test Case '-[PhoneTests.PhoneTests test6Typing]' started.
+    t =     0.00s Start Test at 2026-12-23 12:47:57.987
+    t =     0.10s Set Up
+    t =     0.11s Opening default application for URL https://jump-bot.pages.dev/try/
+    t =     3.26s     Wait for com.apple.mobilesafari to idle
+    t =     3.27s Wait for com.apple.mobilesafari to become Running Foreground
+    t =    11.12s Waiting 40.0s for Any (First Match) to exist
+    t =    12.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    12.16s         Checking existence of `Any (First Match)`
+    t =    15.54s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH[c] "Settings"'
+    t =    15.69s Find the Any (Element at index 0)
+    t =    15.90s Tap Application 'com.apple.mobilesafari'[0.00, 0.00] -> (349.5, 735.0)
+    t =    15.90s     Wait for com.apple.mobilesafari to idle
+    t =    15.91s     Find the Application 'com.apple.mobilesafari'
+    t =    16.00s     Check for interrupting elements affecting "Safari" Application
+    t =    16.13s     Synthesize event
+    t =    16.15s         Find the Application 'com.apple.mobilesafari'
+    t =    16.25s         Find the Application 'com.apple.mobilesafari'
+    t =    16.38s         Find the Application 'com.apple.mobilesafari'
+    t =    16.79s     Wait for com.apple.mobilesafari to idle
+    t =    18.32s Get number of matches for: Descendants matching type TextField
+    t =    18.68s Waiting 5.0s for TextField (First Match) to exist
+    t =    19.77s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    19.77s         Checking existence of `TextField (First Match)`
+    t =    19.90s Tap TextField (First Match)
+    t =    19.90s     Wait for com.apple.mobilesafari to idle
+    t =    19.91s     Find the TextField (First Match)
+    t =    20.06s     Check for interrupting elements affecting "Bot budget, $" TextField
+    t =    20.17s     Synthesize event
+    t =    20.51s     Wait for com.apple.mobilesafari to idle
+    t =    22.97s Type '5' into "Bot budget, $" TextField
+    t =    22.97s     Wait for com.apple.mobilesafari to idle
+    t =    22.98s     Find the "Bot budget, $" TextField
+    t =    23.17s     Check for interrupting elements affecting "Bot budget, $" TextField
+    t =    23.29s     Synthesize event
+    t =    23.53s     Wait for com.apple.mobilesafari to idle
+    t =    24.84s Requesting snapshot of accessibility hierarchy for app with pid 5847
+    t =    26.75s Requesting snapshot of accessibility hierarchy for app with pid 5847
+    t =    27.03s Checking existence of `"Done" Button`
+    t =    27.19s Tap "Done" Button
+    t =    27.19s     Wait for com.apple.mobilesafari to idle
+    t =    27.19s     Find the "Done" Button
+    t =    27.37s     Check for interrupting elements affecting "Done" Button
+    t =    27.47s     Synthesize event
+    t =    28.00s     Wait for com.apple.mobilesafari to idle
+    t =    31.28s Tear Down
+Test Case '-[PhoneTests.PhoneTests test6Typing]' passed (31.468 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 12:48:29.456.
+	 Executed 1 test, with 0 failures (0 unexpected) in 31.468 (31.470) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 12:48:29.458.
+	 Executed 1 test, with 0 failures (0 unexpected) in 31.468 (31.472) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 12:48:29.459.
+	 Executed 1 test, with 0 failures (0 unexpected) in 31.468 (31.473) seconds
+2026-12-23 12:48:30.279 xcodebuild[39722:114070] [MT] IDETestOperationsObserverDebug: 57.357 elapsed -- Testing started completed.
+2026-12-23 12:48:30.280 xcodebuild[39722:114070] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 12:48:30.280 xcodebuild[39722:114070] [MT] IDETestOperationsObserverDebug: 57.357 sec, +57.357 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_12-47-32-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

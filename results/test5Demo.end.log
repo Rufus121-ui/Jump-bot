@@ -1,0 +1,83 @@
+    Find the Application 'com.apple.mobilesafari'
+    t =    29.13s         Find the Application 'com.apple.mobilesafari'
+    t =    29.71s     Wait for com.apple.mobilesafari to idle
+    t =    33.13s Waiting 240.0s for Any (First Match) to exist
+    t =    34.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    34.21s         Checking existence of `Any (First Match)`
+    t =    34.68s         Capturing element debug description
+    t =    35.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    35.22s         Checking existence of `Any (First Match)`
+    t =    35.84s         Capturing element debug description
+    t =    36.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    36.15s         Checking existence of `Any (First Match)`
+    t =    36.80s         Capturing element debug description
+    t =    37.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    37.13s         Checking existence of `Any (First Match)`
+    t =    37.76s         Capturing element debug description
+    t =    38.14s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    38.14s         Checking existence of `Any (First Match)`
+    t =    38.67s         Capturing element debug description
+    t =    39.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    39.15s         Checking existence of `Any (First Match)`
+    t =    39.90s         Capturing element debug description
+    t =    40.14s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    40.14s         Checking existence of `Any (First Match)`
+    t =    40.35s         Capturing element debug description
+    t =    41.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    41.14s         Checking existence of `Any (First Match)`
+    t =    41.65s         Capturing element debug description
+    t =    42.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    42.20s         Checking existence of `Any (First Match)`
+    t =    43.04s         Capturing element debug description
+    t =    43.14s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    43.14s         Checking existence of `Any (First Match)`
+    t =    43.74s         Capturing element debug description
+    t =    44.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    44.20s         Checking existence of `Any (First Match)`
+    t =    44.46s         Capturing element debug description
+    t =    45.19s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    45.19s         Checking existence of `Any (First Match)`
+    t =    47.93s Requesting snapshot of accessibility hierarchy for app with pid 5847
+    t =    51.46s Requesting snapshot of accessibility hierarchy for app with pid 5847
+    t =    51.67s Waiting 5.0s for Button (First Match) to exist
+    t =    52.73s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    52.73s         Checking existence of `Button (First Match)`
+    t =    52.85s Find the Button (First Match)
+    t =    53.19s Tap Application 'com.apple.mobilesafari'[0.00, 0.00] -> (264.5, 742.5)
+    t =    53.20s     Wait for com.apple.mobilesafari to idle
+    t =    53.21s     Find the Application 'com.apple.mobilesafari'
+    t =    53.55s     Check for interrupting elements affecting "Safari" Application
+    t =    53.98s     Synthesize event
+    t =    53.99s         Find the Application 'com.apple.mobilesafari'
+    t =    54.16s         Find the Application 'com.apple.mobilesafari'
+    t =    54.25s         Find the Application 'com.apple.mobilesafari'
+    t =    54.73s     Wait for com.apple.mobilesafari to idle
+    t =    54.84s Find the "Buy $33.33" Button
+    t =    56.15s     Find the "Buy $33.33" Button (retry 1)
+    t =    57.41s     Find the "Buy $33.33" Button (retry 2)
+    t =    57.82s     Collecting debug information to assist test failure triage
+    t =    57.83s         Requesting snapshot of accessibility hierarchy for app with pid 5847
+    t =    58.36s     Requesting snapshot of accessibility hierarchy for app with pid 5847
+    t =    58.71s     Requesting snapshot of accessibility hierarchy for app with pid 5847
+/Users/runner/work/Jump-bot/Jump-bot/iphone/Tests/PhoneTests.swift:315: error: -[PhoneTests.PhoneTests test5Demo] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Button` -> `Elements matching predicate 'label BEGINSWITH "Buy $"'`, given input App element pid: 5847
+    t =    61.63s Tear Down
+Test Case '-[PhoneTests.PhoneTests test5Demo]' failed (70.148 seconds).
+Test Suite 'PhoneTests' failed at 2026-12-23 12:32:23.900.
+	 Executed 1 test, with 1 failure (0 unexpected) in 70.148 (70.152) seconds
+Test Suite 'PhoneTests.xctest' failed at 2026-12-23 12:32:23.902.
+	 Executed 1 test, with 1 failure (0 unexpected) in 70.148 (70.154) seconds
+Test Suite 'Selected tests' failed at 2026-12-23 12:32:23.903.
+	 Executed 1 test, with 1 failure (0 unexpected) in 70.148 (70.170) seconds
+2026-12-23 12:35:31.612 xcodebuild[13141:41898] [MT] IDETestOperationsObserverDebug: 283.600 elapsed -- Testing started completed.
+2026-12-23 12:35:31.614 xcodebuild[13141:41898] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 12:35:31.614 xcodebuild[13141:41898] [MT] IDETestOperationsObserverDebug: 283.623 sec, +283.623 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_12-30-47-+0000.xcresult
+
+Failing tests:
+	PhoneTests.test5Demo()
+
+** TEST EXECUTE FAILED **
+
+Testing started

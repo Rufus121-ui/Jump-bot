@@ -1,0 +1,95 @@
+n 'com.apple.webapp'
+    t =    31.87s         Find the Application 'com.apple.webapp'
+    t =    31.99s         Find the Application 'com.apple.webapp'
+    t =    32.55s     Wait for com.apple.webapp to idle
+    t =    32.62s Waiting 20.0s for Any (First Match) to exist
+    t =    33.68s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    33.68s         Checking existence of `Any (First Match)`
+    t =    34.77s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH[c] "Market"'
+    t =    34.94s Find the Any (Element at index 0)
+    t =    35.09s Tap Application 'com.apple.webapp'[0.00, 0.00] -> (126.5, 799.5)
+    t =    35.09s     Wait for com.apple.webapp to idle
+    t =    35.09s     Find the Application 'com.apple.webapp'
+    t =    35.19s     Check for interrupting elements affecting "Web" Application
+    t =    35.28s     Synthesize event
+    t =    35.29s         Find the Application 'com.apple.webapp'
+    t =    35.37s         Find the Application 'com.apple.webapp'
+    t =    35.46s         Find the Application 'com.apple.webapp'
+    t =    35.82s     Wait for com.apple.webapp to idle
+    t =    37.55s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH[c] "Coins"'
+    t =    40.71s Find the Any (Element at index 0)
+    t =    41.07s Tap Application 'com.apple.webapp'[0.00, 0.00] -> (201.0, 799.0)
+    t =    41.07s     Wait for com.apple.webapp to idle
+    t =    41.08s     Find the Application 'com.apple.webapp'
+    t =    41.18s     Check for interrupting elements affecting "Web" Application
+    t =    41.31s     Synthesize event
+    t =    41.33s         Find the Application 'com.apple.webapp'
+    t =    41.41s         Find the Application 'com.apple.webapp'
+    t =    41.52s         Find the Application 'com.apple.webapp'
+    t =    41.95s     Wait for com.apple.webapp to idle
+    t =    43.72s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH[c] "History"'
+    t =    44.48s Find the Any (Element at index 0)
+    t =    45.24s Tap Application 'com.apple.webapp'[0.00, 0.00] -> (275.5, 799.0)
+    t =    45.24s     Wait for com.apple.webapp to idle
+    t =    45.25s     Find the Application 'com.apple.webapp'
+    t =    45.45s     Check for interrupting elements affecting "Web" Application
+    t =    45.71s     Synthesize event
+    t =    45.75s         Find the Application 'com.apple.webapp'
+    t =    45.94s         Find the Application 'com.apple.webapp'
+    t =    46.14s         Find the Application 'com.apple.webapp'
+    t =    46.62s     Wait for com.apple.webapp to idle
+    t =    48.48s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH[c] "Settings"'
+    t =    48.62s Find the Any (Element at index 0)
+    t =    48.79s Tap Application 'com.apple.webapp'[0.00, 0.00] -> (349.5, 799.0)
+    t =    48.79s     Wait for com.apple.webapp to idle
+    t =    48.80s     Find the Application 'com.apple.webapp'
+    t =    48.85s     Check for interrupting elements affecting "Web" Application
+    t =    48.91s     Synthesize event
+    t =    48.92s         Find the Application 'com.apple.webapp'
+    t =    48.97s         Find the Application 'com.apple.webapp'
+    t =    49.05s         Find the Application 'com.apple.webapp'
+    t =    49.41s     Wait for com.apple.webapp to idle
+    t =    51.34s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH[c] "Home"'
+    t =    51.68s Find the Any (Element at index 0)
+    t =    52.00s Tap Application 'com.apple.webapp'[0.00, 0.00] -> (52.5, 799.0)
+    t =    52.01s     Wait for com.apple.webapp to idle
+    t =    52.01s     Find the Application 'com.apple.webapp'
+    t =    52.13s     Check for interrupting elements affecting "Web" Application
+    t =    52.26s     Synthesize event
+    t =    52.27s         Find the Application 'com.apple.webapp'
+    t =    52.38s         Find the Application 'com.apple.webapp'
+    t =    52.48s         Find the Application 'com.apple.webapp'
+    t =    52.88s     Wait for com.apple.webapp to idle
+    t =    54.40s Pressing Home button
+    t =    74.96s Checking existence of `"Jump Bot" Icon`
+    t =    75.35s Find the "Jump Bot" Icon
+    t =    75.64s Checking existence of `"Jump Bot" Icon`
+    t =    75.84s Find the "Jump Bot" Icon
+    t =    76.18s Checking existence of `"Jump Bot" Icon`
+    t =    76.42s Find the "Jump Bot" Icon
+    t =    76.61s Checking existence of `"Jump Bot" Icon`
+    t =    76.97s Find the "Jump Bot" Icon
+    t =    77.37s Tap "Jump Bot" Icon
+    t =    77.37s     Wait for com.apple.springboard to idle
+    t =    77.39s     Find the "Jump Bot" Icon
+    t =    77.69s     Check for interrupting elements affecting "Jump Bot" Icon
+    t =    77.80s     Synthesize event
+    t =    78.89s     Wait for com.apple.springboard to idle
+    t =    90.35s Tear Down
+Test Case '-[PhoneTests.PhoneTests test4App]' passed (90.854 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 12:45:24.441.
+	 Executed 1 test, with 0 failures (0 unexpected) in 90.854 (90.857) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 12:45:24.443.
+	 Executed 1 test, with 0 failures (0 unexpected) in 90.854 (90.859) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 12:45:24.445.
+	 Executed 1 test, with 0 failures (0 unexpected) in 90.854 (90.863) seconds
+2026-12-23 12:45:27.296 xcodebuild[32930:95780] [MT] IDETestOperationsObserverDebug: 122.296 elapsed -- Testing started completed.
+2026-12-23 12:45:27.297 xcodebuild[32930:95780] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 12:45:27.297 xcodebuild[32930:95780] [MT] IDETestOperationsObserverDebug: 122.296 sec, +122.296 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_12-43-24-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

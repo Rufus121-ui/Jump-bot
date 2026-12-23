@@ -1,0 +1,89 @@
+Attributes: Application, 0x1037662f0, pid: 5847, label: 'Safari'
+Element subtree:
+ →Application, 0x1037662f0, pid: 5847, label: 'Safari'
+    Window (Main), 0x103554970, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10353db40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x103584a50, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x103550890, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1035e0f30, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10355fe30, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10355a190, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1035a4280, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1035f8740, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1035589e0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=F6EFCF55-B60E-412C-AB05-37AE44BB91EC&UsingLoweredBar=true&IsSecure=true&IsTabBarAvailable=false'
+                        Other, 0x10356b0a0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10356d690, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x103577450, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x1035603e0, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x103575dd0, {{0.0, 0.0}, {402.0, 49.0}}
+                            Other, 0x10357b860, {{0.0, 0.0}, {402.0, 62.0}}
+                            ScrollView, 0x1035b8660, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x116f419e0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=76984853-C151-40AE-8772-397CDFDE5FB1&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=6414'
+                                WebView, 0x1037ffe80, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'WebView'
+                                  WebView, 0x1035cd060, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x1035d3ba0, {{0.0, -0.0}, {402.0, 874.0}}
+                                    Other, 0x10359b120, {{0.0, -0.0}, {402.0, 874.0}}
+                                    Other, 0x1035ab840, {{0.0, 0.0}, {402.0, 62.0}}
+                                    WebView, 0x1035b0060, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x1035c0840, {{0.0, 0.0}, {402.0, 875.0}}
+                                        Other, 0x103551580, {{0.0, 0.0}, {402.0, 875.0}}
+                                          Other, 0x10359d220, {{0.0, -437.0}, {402.0, 875.0}}
+                                            Other, 0x1035bfbe0, {{0.0, -437.0}, {402.0, 1930.0}}, label: 'Buy JULIETT? Jump Bot'
+                                              Other, 0x1035c14a0, {{0.0, 466.0}, {402.0, 350.0}}, label: 'JULIETT, web dialog'
+                                                Other, 0x1035c0c60, {{18.0, 486.0}, {58.0, 59.0}}, label: '5 minutes left to answer, timer'
+                                                Other, 0x1035c7380, {{89.0, 488.0}, {194.0, 29.0}}, label: 'JULIETT', value: 2
+                                                  StaticText, 0x1035c35a0, {{89.0, 488.0}, {114.0, 29.0}}, label: 'JULIETT', value: JULIETT
+                                                Other, 0x1035c39c0, {{89.0, 519.0}, {194.0, 22.0}}
+                                                  StaticText, 0x1035c56a0, {{89.0, 520.0}, {55.0, 19.0}}, label: 'Real dip', value: Real dip
+                                                StaticText, 0x1035c4620, {{295.0, 488.0}, {89.0, 29.0}}, label: '-6.83%', value: -6.83%
+                                                StaticText, 0x1035c4e60, {{331.0, 520.0}, {53.0, 19.0}}, label: '$596.88', value: $596.88
+                                                Other, 0x1035c18c0, {{18.0, 684.0}, {366.0, 22.0}}
+                                                  StaticText, 0x1035c6300, {{98.0, 685.0}, {224.0, 19.0}}, label: 'Locked: it buys at $601.88 or less.', value: Locked: it buys at...
+                                                Button, 0x1035ca920, {{18.0, 715.0}, {120.0, 55.0}}, label: 'Skip', Focused
+                                                Button, 0x1035c77a0, {{145.0, 715.0}, {239.0, 55.0}}, label: 'Buy $33.33'
+                                                Other, 0x1035d1260, {{18.0, 780.0}, {366.0, 20.0}}
+                                                  StaticText, 0x1035c7fe0, {{88.0, 781.0}, {226.0, 18.0}}, label: 'Practice money. It can still fall further.', value: Practice money. It...
+                                    Other, 0x1035b96e0, {{0.0, 816.0}, {402.0, 58.0}}
+                                    Other, 0x1035ceb20, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 3 pages', value: 42%
+                                      Other, 0x1035cbfe0, {{396.0, 241.0}, {3.0, 309.0}}
+                                    Other, 0x1035ca0e0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x1035bd2a0, {{65.0, 868.0}, {272.0, 3.0}}
+                                    Other, 0x1035bc220, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 3 pages', value: 42%
+                                      Other, 0x103541280, {{396.0, 241.0}, {3.0, 309.0}}
+                                    Other, 0x10355ab40, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x103666050, {{65.0, 868.0}, {272.0, 3.0}}
+                              Other, 0x10365ae60, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x10365b1d0, {{59.0, 868.0}, {284.0, 3.0}}
+                              Other, 0x10365f2f0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x103646f60, {{59.0, 868.0}, {284.0, 3.0}}
+                        Other, 0x103663410, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'CapsuleViewController'
+                          Other, 0x10365c600, {{0.0, 0.0}, {402.0, 62.0}}
+                            Other, 0x10353d300, {{0.0, 0.0}, {402.0, 62.0}}
+                          Other, 0x1035391e0, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x1035d7da0, {{0.0, 776.0}, {402.0, 98.0}}
+                              Other, 0x1035d9440, {{0.0, 776.0}, {402.0, 98.0}}
+                                Other, 0x1035de3f0, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x1035df470, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x1035e2740, {{0.0, 776.0}, {402.0, 98.0}}
+                                      Other, 0x1035e37c0, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x1035e6b60, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x1035eb580, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x1035e8e60, {{124.3, 828.0}, {153.3, 32.0}}
+                              Other, 0x1035e9ac0, {{124.3, 828.0}, {153.3, 32.0}}
+                                Other, 0x1035e96a0, {{124.3, 828.0}, {153.3, 32.0}}
+                                  Other, 0x1035dad00, {{124.3, 828.0}, {153.3, 32.0}}, identifier: 'CapsuleNavigationBar?isSelected=true&isDistractionControlOverlayUp=false', Selected
+                                    Other, 0x1035e6100, {{142.3, 837.0}, {117.3, 14.3}}, identifier: 'TabBarItemTitle', label: 'Address', value: ‎jump-bot.pages.dev
+                  Other, 0x1035ea920, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1035eca20, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1035ece40, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1035ed680, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x1035edec0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1035eeb20, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1035eef40, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1037662f0, pid: 5847, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x103585e70, pid: 5847, label: 'Safari'
+  }

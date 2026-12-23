@@ -1,0 +1,73 @@
+12:18:34 15.8.3 Xcode 16.4 Build version 16F6 
+iOS 18.5 (18.5 - 22F77) - com.apple.CoreSimulator.SimRuntime.iOS-18-5
+iOS 18.6 (18.6 - 22G86) - com.apple.CoreSimulator.SimRuntime.iOS-18-6
+iOS 26.0 (26.0.1 - 23A8464) - com.apple.CoreSimulator.SimRuntime.iOS-26-0
+iOS 26.1 (26.1 - 23B86) - com.apple.CoreSimulator.SimRuntime.iOS-26-1
+iOS 26.2 (26.2 - 23C54) - com.apple.CoreSimulator.SimRuntime.iOS-26-2
+12:19:10 phone: iPhone 17, iOS 26.2
+12:19:54 built
+12:24:41 started
+12:26:43 warm
+12:29:51 testAGet: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+12:30:37 test8Start: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+12:36:00 test5Demo: exit 65
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+/Users/runner/work/Jump-bot/Jump-bot/iphone/Tests/PhoneTests.swift:315: error: -[PhoneTests.PhoneTests test5Demo] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Button` -> `Elements matching predicate 'label BEGINSWITH "Buy $"'`, given 
+12:43:15 test3Install: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+12:45:29 test4App: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.apple.webapp com.jumpbot.phonetest.PhoneTests.xctrunner 
+12:47:16 test9Light: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.apple.webapp com.jumpbot.phonetest.PhoneTests.xctrunner 
+12:48:30 test6Typing: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.apple.webapp com.jumpbot.phonetest.PhoneTests.xctrunner 
+total 137432
+drwxr-xr-x  47 runner  staff      1504 Dec 23 12:48 .
+drwxr-xr-x   8 runner  staff       256 Dec 23 12:18 ..
+-rw-r--r--   1 runner  staff     61804 Dec 23 12:44 app-1-opening.jpg
+-rw-r--r--   1 runner  staff     59743 Dec 23 12:44 app-2-opening.jpg
+-rw-r--r--   1 runner  staff    424970 Dec 23 12:44 app-3-open.jpg
+-rw-r--r--   1 runner  staff    445684 Dec 23 12:44 app-3-up.jpg
+-rw-r--r--   1 runner  staff    393004 Dec 23 12:44 app-4-on.jpg
+-rw-r--r--   1 runner  staff    393262 Dec 23 12:44 app-5-1-Market.jpg
+-rw-r--r--   1 runner  staff    468839 Dec 23 12:44 app-5-2-Coins.jpg
+-rw-r--r--   1 runner  staff    489245 Dec 23 12:44 app-5-3-History.jpg
+-rw-r--r--   1 runner  staff    411916 Dec 23 12:44 app-5-4-Settings.jpg
+-rw-r--r--   1 runner  staff    448233 Dec 23 12:45 app-6-back-later.jpg
+-rw-r--r--   1 runner  staff    448888 Dec 23 12:45 app-6-back.jpg
+-rw-r--r--   1 runner  staff    316685 Dec 23 12:31 demo-1-choose.jpg
+-rw-r--r--@  1 runner  staff      8776 Dec 23 12:31 demo-1-choose.tree.txt
+-rw-r--r--   1 runner  staff    442914 Dec 23 12:31 demo-2-on.jpg
+-rw-r--r--   1 runner  staff    385806 Dec 23 12:31 demo-3-started.jpg
+-rw-r--r--   1 runner  staff    299208 Dec 23 12:32 demo-4-asks.jpg
+-rw-r--r--@  1 runner  staff      8179 Dec 23 12:32 demo-4-asks.tree.txt
+-rw-r--r--@  1 runner  staff      2349 Dec 23 12:48 facts.txt
+-rw-r--r--   1 runner  staff    459819 Dec 23 12:41 get-0-site.jpg
+-rw-r--r--   1 runner  staff    371758 Dec 23 12:42 get-1-steps.jpg
+-rw-r--r--   1 runner  staff    412390 Dec 23 12:42 get-2-more.jpg
+-rw-r--r--@  1 runner  staff     25321 Dec 23 12:42 get-2-more.tree.txt
+-rw-r--r--   1 runner  staff    260587 Dec 23 12:42 get-3-share.jpg
+-rw-r--r--@  1 runner  staff     33644 Dec 23 12:42 get-3-share.tree.txt
+-rw-r--r--   1 runner  staff    286689 Dec 23 12:42 get-4-list-1.jpg
+-rw-r--r--   1 runner  staff     92613 Dec 23 12:42 get-5-add.jpg
+-rw-r--r--@  1 runner  staff     42258 Dec 23 12:42 get-5-add.tree.txt
+-rw-r--r--   1 runner  staff    408460 Dec 23 12:43 get-6-after.jpg
+-rw-r--r--@  1 runner  staff     15893 Dec 23 12:43 get-6-after.tree.txt
+-rw-r--r--   1 runner  staff    387015 Dec 23 12:29 get-by-itself.jpg
+-rw-r--r--   1 runner  staff    465986 Dec 23 12:47 light-app-home.jpg
+-rw-r--r--   1 runner  staff    444203 Dec 23 12:47 light-app-settings.jpg
+-rw-r--r--   1 runner  staff      2570 Dec 23 12:48 run.txt
+-rw-r--r--   1 runner  staff      6000 Dec 23 12:43 test3Install.end.log
+-rw-r--r--   1 runner  staff      6000 Dec 23 12:45 test4App.end.log
+-rw-r--r--   1 runner  staff      6000 Dec 23 12:36 test5Demo.end.log
+-rw-r--r--@  1 runner  staff  59635337 Dec 23 12:36 test5Demo.mov
+-rw-r--r--   1 runner  staff      5165 Dec 23 12:48 test6Typing.end.log
+-rw-r--r--   1 runner  staff      2065 Dec 23 12:30 test8Start.end.log
+-rw-r--r--   1 runner  staff      4158 Dec 23 12:47 test9Light.end.log
+-rw-r--r--   1 runner  staff      2754 Dec 23 12:29 testAGet.end.log
+-rw-r--r--   1 runner  staff    350028 Dec 23 12:48 type-1-keyboard.jpg
+-rw-r--r--   1 runner  staff    352047 Dec 23 12:48 type-2-typed.jpg
+-rw-r--r--@  1 runner  staff     36834 Dec 23 12:48 type-2-typed.tree.txt
+-rw-r--r--   1 runner  staff    400256 Dec 23 12:48 type-3-after.jpg

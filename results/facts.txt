@@ -1,0 +1,67 @@
+   0.0 == -[PhoneTests testAGet]
+   4.2 ok       the steps open by themselves
+   9.4 picture get-by-itself
+   0.0 == -[PhoneTests test5Demo]
+   3.7 ok       Market
+  11.3 pressed  Kraken  at 334,92  (108 x 40)
+  14.2 picture demo-1-choose
+  17.5 pressed  Demo  at 201,645  (366 x 68)
+  20.9 picture demo-2-on
+  29.8 pressed  Start bot  at 201,513  (340 x 58)
+  33.0 picture demo-3-started
+  45.2 ok       the bot asks
+  47.8 picture demo-4-asks
+   0.0 == -[PhoneTests test3Install]
+   6.8 ok       Put it on your iPhone
+   9.4 picture get-0-site
+  11.9 pressed  Put it on your iPhone  at 201,444  (362 x 73)
+  33.0 MISSING  the steps, turn 1
+  41.4 pressed  Put it on your iPhone  at 201,444  (362 x 73)
+  42.9 ok       the steps open
+  46.4 picture get-1-steps
+  48.5 pressed  Close  at 201,731  (362 x 46)
+  54.0 pressed  More  at 344,816  (48 x 48)
+  57.4 picture get-2-more
+  63.0 Share at (126.0, 521.0, 250.0, 42.0)
+  71.1 picture get-3-share
+  79.4 picture get-4-list-1
+  84.7 Add to Home Screen at (16.0, 565.0, 370.0, 50.33333333333337)
+  89.1 picture get-5-add
+ 103.0 pressed  Add  at 354,110  (56 x 36)
+ 109.6 picture get-6-after
+   0.0 == -[PhoneTests test4App]
+  10.0 picture app-1-opening
+  12.0 picture app-2-opening
+  19.1 picture app-3-open
+  19.2 com.apple.webapp: state 4
+  19.2 com.apple.WebApp: state 1
+  19.3 com.apple.WebKit.WebApp: state 1
+  19.3 com.apple.mobilesafari: state 2
+  21.6 ok       Start bot
+  25.2 picture app-3-up
+  32.5 pressed  Start bot  at 201,517  (340 x 58)
+  33.7 ok       Stop buying
+  34.6 picture app-4-on
+  35.7 tab      Market  at 126,800  (75 x 53)
+  37.4 picture app-5-1-Market
+  41.8 tab      Coins  at 201,799  (76 x 52)
+  43.6 picture app-5-2-Coins
+  46.5 tab      History  at 276,799  (75 x 52)
+  48.3 picture app-5-3-History
+  49.3 tab      Settings  at 350,799  (75 x 52)
+  51.2 picture app-5-4-Settings
+  52.7 tab      Home  at 52,799  (75 x 52)
+  83.6 picture app-6-back
+  90.2 picture app-6-back-later
+   0.0 == -[PhoneTests test9Light]
+   7.0 ok       Settings
+  12.7 picture light-app-home
+  14.1 tab      Settings  at 350,799  (75 x 52)
+  15.8 picture light-app-settings
+   0.0 == -[PhoneTests test6Typing]
+  12.4 ok       Settings
+  16.7 tab      Settings  at 350,735  (75 x 52)
+  18.6 fields: 6
+  22.9 picture type-1-keyboard
+  24.7 picture type-2-typed
+  31.2 picture type-3-after
