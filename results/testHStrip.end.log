@@ -1,0 +1,22 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination id=9B6F560B-8E6C-40E7-BE2F-A28DFCD9B041 -derivedDataPath dd -only-testing PhoneTests/PhoneTests/testHStrip
+
+2026-12-23 16:53:42.717115+0000 PhoneTests-Runner[30541:81458] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-23 16:53:42.734057+0000 PhoneTests-Runner[30541:81458] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 16:54:24.871.
+Test Suite 'PhoneTests.xctest' started at 2026-12-23 16:54:24.875.
+Test Suite 'PhoneTests' started at 2026-12-23 16:54:24.876.
+Test Case '-[PhoneTests.PhoneTests testHStrip]' started.
+    t =     0.00s Start Test at 2026-12-23 16:54:24.878
+    t =    60.18s Set Up
+    t =    60.21s Setting appearance mode to Light
+/Users/runner/work/Jump-bot/Jump-bot/iphone/Tests/PhoneTests.swift:374: error: -[PhoneTests.PhoneTests testHStrip] : Failed to set appearance mode: Timed out while setting appearance mode to Light.
+    t =   125.63s Tear Down
+Test Case '-[PhoneTests.PhoneTests testHStrip]' failed (136.909 seconds).
+Test Suite 'PhoneTests' failed at 2026-12-23 16:56:41.787.
+	 Executed 1 test, with 1 failure (0 unexpected) in 136.909 (136.911) seconds
+Test Suite 'PhoneTests.xctest' failed at 2026-12-23 16:56:41.789.
+	 Executed 1 test, with 1 failure (0 unexpected) in 136.909 (136.914) seconds
+Test Suite 'Selected tests' failed at 2026-12-23 16:56:41.790.
+	 Executed 1 test, with 1 failure (0 unexpected) in 136.909 (136.919) seconds
