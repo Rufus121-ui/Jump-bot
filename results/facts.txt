@@ -1,0 +1,57 @@
+   0.0 == -[PhoneTests test8Start]
+   6.5 ok       Start bot
+  29.0 pressed  Start bot  at 201,224  (340 x 57)
+  30.3 ok       Stop buying
+  34.0 pressed  Stop buying  at 201,224  (340 x 57)
+  35.2 ok       Start bot
+  39.3 pressed  Start bot  at 201,224  (340 x 57)
+  40.5 ok       Stop buying
+  41.5 picture start-slow
+   0.0 == -[PhoneTests test3Install]
+   2.7 ok       Put it on your iPhone
+   5.5 picture get-0-site
+   8.5 picture get-1-steps
+  12.6 NOTHING TO PRESS  Close
+  17.5 NOTHING TO PRESS  More
+  23.7 pressed  Page Menu  at 114,816  (48 x 48)
+  27.2 picture get-2-lines
+  32.5 Share at (90.0, 330.0, 250.0, 42.0)
+  41.1 picture get-3-share
+  54.4 pressed  View More at (291.6666666666667, 730.6666666666665, 82.0, 134.33333333333337)
+  58.3 picture get-4-list-1
+  65.8 Add to Home Screen at (16.0, 612.0, 370.0, 50.33333333333337)
+  71.1 picture get-5-add
+  91.5 pressed  Add  at 354,100  (56 x 36)
+  97.1 picture get-6-after
+   0.0 == -[PhoneTests test4App]
+   8.9 picture app-1-opening
+  10.2 picture app-2-opening
+  16.5 picture app-3-open
+  16.9 com.apple.webapp: state 4
+  16.9 com.apple.WebApp: state 1
+  16.9 com.apple.WebKit.WebApp: state 1
+  16.9 com.apple.mobilesafari: state 2
+ 270.1 MISSING  Start bot
+ 273.8 picture app-3-up
+ 309.6 pressed  Start bot  at 201,616  (340 x 57)
+ 311.7 ok       Stop buying
+ 313.1 picture app-4-on
+ 319.9 tab      Market  at 126,799  (75 x 52)
+ 322.4 picture app-5-1-Market
+ 327.0 tab      Coins  at 201,799  (76 x 52)
+ 328.9 picture app-5-2-Coins
+ 333.3 tab      History  at 276,799  (75 x 52)
+ 335.7 picture app-5-3-History
+ 337.4 tab      Settings  at 350,799  (75 x 52)
+ 339.7 picture app-5-4-Settings
+ 346.1 tab      Home  at 52,799  (75 x 52)
+ 378.4 picture app-6-back
+ 385.3 picture app-6-back-later
+   0.0 == -[PhoneTests testBOffline]
+  25.7 ok       Settings
+  39.7 picture off-1-opens
+  42.3 pressed  Change where prices come from  at 335,92  (106 x 40)
+  46.4 pressed  Demo  at 201,708  (366 x 70)
+  55.5 pressed  Start bot  at 201,423  (340 x 57)
+  73.7 ok       the demo works, the bot asks
+  74.5 picture off-2-demo
