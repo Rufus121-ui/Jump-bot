@@ -1,0 +1,63 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination id=0E35278A-84FB-4E53-9621-13E45896124F -derivedDataPath dd -only-testing PhoneTests/PhoneTests/test9Light
+
+2026-12-23 12:46:05.076447+0000 PhoneTests-Runner[51023:137826] [Default] Running tests...
+2026-12-23 12:46:05.275871+0000 PhoneTests-Runner[51023:138078] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-23 12:46:05.316283+0000 PhoneTests-Runner[51023:138080] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 12:46:19.495.
+Test Suite 'PhoneTests.xctest' started at 2026-12-23 12:46:19.501.
+Test Suite 'PhoneTests' started at 2026-12-23 12:46:19.503.
+Test Case '-[PhoneTests.PhoneTests test9Light]' started.
+    t =     0.00s Start Test at 2026-12-23 12:46:19.507
+    t =     0.24s Set Up
+    t =     0.28s Pressing Home button
+    t =     2.78s Checking existence of `"Jump Bot" Icon`
+    t =     3.70s Find the "Jump Bot" Icon
+    t =     4.54s Checking existence of `"Jump Bot" Icon`
+    t =     5.14s Find the "Jump Bot" Icon
+    t =     5.84s Checking existence of `"Jump Bot" Icon`
+    t =     6.30s Find the "Jump Bot" Icon
+    t =     7.01s Checking existence of `"Jump Bot" Icon`
+    t =     7.60s Find the "Jump Bot" Icon
+    t =     8.42s Checking existence of `"Jump Bot" Icon`
+    t =     8.96s Find the "Jump Bot" Icon
+    t =     9.61s Tap "Jump Bot" Icon
+    t =     9.62s     Wait for com.apple.springboard to idle
+    t =     9.62s     Find the "Jump Bot" Icon
+    t =    10.24s     Check for interrupting elements affecting "Jump Bot" Icon
+    t =    10.48s     Synthesize event
+    t =    12.03s     Wait for com.apple.springboard to idle
+    t =    14.03s Waiting 240.0s for Any (First Match) to exist
+    t =    15.11s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.13s         Checking existence of `Any (First Match)`
+    t =    21.99s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH[c] "Settings"'
+    t =    22.51s Find the Any (Element at index 0)
+    t =    22.98s Find the Any (Element at index 1)
+    t =    23.60s Tap Application 'com.apple.webapp'[0.00, 0.00] -> (342.0, 777.0)
+    t =    23.61s     Wait for com.apple.webapp to idle
+    t =    23.63s     Find the Application 'com.apple.webapp'
+    t =    23.99s     Check for interrupting elements affecting "Web" Application
+    t =    24.34s     Synthesize event
+    t =    24.40s         Find the Application 'com.apple.webapp'
+    t =    24.82s         Find the Application 'com.apple.webapp'
+    t =    25.18s         Find the Application 'com.apple.webapp'
+    t =    25.87s     Wait for com.apple.webapp to idle
+    t =    28.13s Tear Down
+Test Case '-[PhoneTests.PhoneTests test9Light]' passed (34.941 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 12:46:54.446.
+	 Executed 1 test, with 0 failures (0 unexpected) in 34.941 (34.943) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 12:46:54.448.
+	 Executed 1 test, with 0 failures (0 unexpected) in 34.941 (34.947) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 12:46:54.449.
+	 Executed 1 test, with 0 failures (0 unexpected) in 34.941 (34.954) seconds
+2026-12-23 12:47:05.311 xcodebuild[49602:134489] [MT] IDETestOperationsObserverDebug: 79.063 elapsed -- Testing started completed.
+2026-12-23 12:47:05.312 xcodebuild[49602:134489] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 12:47:05.312 xcodebuild[49602:134489] [MT] IDETestOperationsObserverDebug: 79.063 sec, +79.062 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_12-45-43-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,25 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination id=0E35278A-84FB-4E53-9621-13E45896124F -derivedDataPath dd -only-testing PhoneTests/PhoneTests/test8Start
+
+2026-12-23 12:27:08.966483+0000 PhoneTests-Runner[27847:75595] [Default] Running tests...
+2026-12-23 12:27:11.040287+0000 PhoneTests-Runner[27847:75873] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 12:27:24.367.
+Test Suite 'PhoneTests.xctest' started at 2026-12-23 12:27:24.380.
+Test Suite 'PhoneTests' started at 2026-12-23 12:27:24.406.
+Test Suite 'PhoneTests' passed at 2026-12-23 12:27:24.411.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.006) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 12:27:24.413.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.033) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 12:27:24.415.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.048) seconds
+2026-12-23 12:27:41.952 xcodebuild[26652:72106] [MT] IDETestOperationsObserverDebug: 74.274 elapsed -- Testing started completed.
+2026-12-23 12:27:41.952 xcodebuild[26652:72106] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 12:27:41.953 xcodebuild[26652:72106] [MT] IDETestOperationsObserverDebug: 74.274 sec, +74.274 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_12-26-27-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

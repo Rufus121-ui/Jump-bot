@@ -1,0 +1,37 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination id=0E35278A-84FB-4E53-9621-13E45896124F -derivedDataPath dd -only-testing PhoneTests/PhoneTests/testAGet
+
+2026-12-23 12:25:20.501009+0000 PhoneTests-Runner[25396:68693] [Default] Running tests...
+2026-12-23 12:25:20.572065+0000 PhoneTests-Runner[25396:69201] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-23 12:25:20.610375+0000 PhoneTests-Runner[25396:69204] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 12:25:42.266.
+Test Suite 'PhoneTests.xctest' started at 2026-12-23 12:25:42.269.
+Test Suite 'PhoneTests' started at 2026-12-23 12:25:42.270.
+Test Case '-[PhoneTests.PhoneTests testAGet]' started.
+    t =     0.01s Start Test at 2026-12-23 12:25:42.276
+    t =     0.84s Set Up
+    t =     0.85s Opening default application for URL https://jump-bot.pages.dev/try/#get
+    t =     2.34s     Wait for com.apple.mobilesafari to idle
+    t =     4.24s Wait for com.apple.mobilesafari to become Running Foreground
+    t =     4.24s Waiting 60.0s for "Close" Button to exist
+    t =     5.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =     5.40s         Checking existence of `"Close" Button`
+    t =    11.97s Tear Down
+Test Case '-[PhoneTests.PhoneTests testAGet]' passed (24.119 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 12:26:06.392.
+	 Executed 1 test, with 0 failures (0 unexpected) in 24.119 (24.122) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 12:26:06.395.
+	 Executed 1 test, with 0 failures (0 unexpected) in 24.119 (24.125) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 12:26:06.396.
+	 Executed 1 test, with 0 failures (0 unexpected) in 24.119 (24.131) seconds
+2026-12-23 12:26:08.157 xcodebuild[22490:60669] [MT] IDETestOperationsObserverDebug: 131.986 elapsed -- Testing started completed.
+2026-12-23 12:26:08.157 xcodebuild[22490:60669] [MT] IDETestOperationsObserverDebug: 0.001 sec, +0.001 sec -- start
+2026-12-23 12:26:08.157 xcodebuild[22490:60669] [MT] IDETestOperationsObserverDebug: 131.986 sec, +131.986 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_12-23-51-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

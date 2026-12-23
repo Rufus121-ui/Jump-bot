@@ -1,0 +1,48 @@
+   0.0 == -[PhoneTests testAGet]
+   5.3 ok       the steps open by themselves
+  11.1 picture get-by-itself
+   0.0 == -[PhoneTests test5Demo]
+   0.0 == -[PhoneTests test3Install]
+   5.5 ok       Put it on your iPhone
+   9.4 picture get-0-site
+  15.1 pressed  Put it on your iPhone  at 196,468  (353 x 73)
+  17.2 ok       the steps open
+  26.2 picture get-1-steps
+  31.0 pressed  Close  at 196,673  (353 x 46)
+  35.9 Share at (166.66666666666666, 774.0, 60.0, 44.0)
+  45.0 picture get-3-share
+  67.8 picture get-4-list-1
+  83.8 Add to Home Screen at (16.0, 577.6666666666667, 361.0, 50.33333333333337)
+  89.5 picture get-5-add
+ 119.8 pressed  Add  at 365,97  (40 x 44)
+ 128.8 picture get-6-after
+   0.0 == -[PhoneTests test4App]
+  35.3 picture app-1-opening
+  36.7 picture app-2-opening
+  43.2 picture app-3-open
+  43.2 com.apple.webapp: state 4
+  43.3 com.apple.WebApp: state 1
+  43.3 com.apple.WebKit.WebApp: state 1
+  43.3 com.apple.mobilesafari: state 3
+  45.2 ok       Start bot
+  51.7 picture app-3-up
+  66.0 pressed  Start bot  at 196,504  (331 x 58)
+  68.0 ok       Stop buying
+  68.9 picture app-4-on
+  73.1 tab      Market  at 124,778  (74 x 53)
+  75.1 picture app-5-1-Market
+  80.9 tab      Coins  at 196,777  (73 x 52)
+  83.8 picture app-5-2-Coins
+ 104.0 tab      History  at 269,777  (74 x 52)
+ 106.5 picture app-5-3-History
+ 109.9 tab      Settings  at 342,777  (74 x 52)
+ 111.8 picture app-5-4-Settings
+ 122.3 tab      Home  at 52,777  (73 x 52)
+ 155.6 picture app-6-back
+ 162.6 picture app-6-back-later
+   0.0 == -[PhoneTests test9Light]
+  15.5 ok       Settings
+  21.7 picture light-app-home
+  25.6 tab      Settings  at 342,777  (74 x 52)
+  27.9 picture light-app-settings
+   0.0 == -[PhoneTests test6Typing]

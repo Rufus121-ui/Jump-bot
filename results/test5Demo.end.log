@@ -1,0 +1,34 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination id=0E35278A-84FB-4E53-9621-13E45896124F -derivedDataPath dd -only-testing PhoneTests/PhoneTests/test5Demo
+
+2026-12-23 12:28:39.016713+0000 PhoneTests-Runner[29729:81111] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 12:28:46.432.
+Test Suite 'PhoneTests.xctest' started at 2026-12-23 12:28:46.434.
+Test Suite 'PhoneTests' started at 2026-12-23 12:28:46.435.
+Test Case '-[PhoneTests.PhoneTests test5Demo]' started.
+    t =     0.01s Start Test at 2026-12-23 12:28:46.442
+    t =     0.06s Set Up
+    t =     0.06s Opening default application for URL https://jump-bot.pages.dev/try/
+/Users/runner/work/Jump-bot/Jump-bot/iphone/Tests/PhoneTests.swift:47: error: -[PhoneTests.PhoneTests test5Demo] : Failed to open the default app for a URL: Timed out while opening the default app for a URL.
+    t =    85.28s Tear Down
+Test Case '-[PhoneTests.PhoneTests test5Demo]' failed (96.587 seconds).
+Test Suite 'PhoneTests' failed at 2026-12-23 12:30:23.024.
+	 Executed 1 test, with 1 failure (0 unexpected) in 96.587 (96.590) seconds
+Test Suite 'PhoneTests.xctest' failed at 2026-12-23 12:30:23.026.
+	 Executed 1 test, with 1 failure (0 unexpected) in 96.587 (96.593) seconds
+Test Suite 'Selected tests' failed at 2026-12-23 12:30:23.029.
+	 Executed 1 test, with 1 failure (0 unexpected) in 96.587 (96.597) seconds
+2026-12-23 12:36:59.010 xcodebuild[28826:78754] [MT] IDETestOperationsObserverDebug: 521.372 elapsed -- Testing started completed.
+2026-12-23 12:36:59.011 xcodebuild[28826:78754] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 12:36:59.011 xcodebuild[28826:78754] [MT] IDETestOperationsObserverDebug: 521.372 sec, +521.372 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_12-28-15-+0000.xcresult
+
+Failing tests:
+	PhoneTests.test5Demo()
+
+** TEST EXECUTE FAILED **
+
+Testing started

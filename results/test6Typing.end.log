@@ -1,0 +1,43 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination id=0E35278A-84FB-4E53-9621-13E45896124F -derivedDataPath dd -only-testing PhoneTests/PhoneTests/test6Typing
+
+2026-12-23 12:47:35.154606+0000 PhoneTests-Runner[53603:144478] [Default] Running tests...
+2026-12-23 12:47:35.249814+0000 PhoneTests-Runner[53603:144597] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 12:47:43.163.
+Test Suite 'PhoneTests.xctest' started at 2026-12-23 12:47:43.165.
+Test Suite 'PhoneTests' started at 2026-12-23 12:47:43.166.
+Test Case '-[PhoneTests.PhoneTests test6Typing]' started.
+    t =     0.00s Start Test at 2026-12-23 12:47:43.167
+    t =     0.03s Set Up
+    t =     0.05s Opening default application for URL https://jump-bot.pages.dev/try/
+2026-12-23 12:47:43.586465+0000 PhoneTests-Runner[53603:145509] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =     1.49s     Wait for com.apple.webapp to idle
+    t =     1.78s     Wait for com.apple.mobilesafari to idle
+    t =     1.78s Wait for com.apple.mobilesafari to become Running Foreground
+    t =     4.18s Waiting 40.0s for Any (First Match) to exist
+    t =     5.24s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     5.24s         Checking existence of `Any (First Match)`
+/Users/runner/work/Jump-bot/Jump-bot/iphone/Tests/PhoneTests.swift:58: error: -[PhoneTests.PhoneTests test6Typing] : Failed to get matching snapshots: Unable to perform work on main run loop, process main thread busy for 30.0s
+    t =    39.14s         Capturing element debug description
+    t =    39.22s Tear Down
+Test Case '-[PhoneTests.PhoneTests test6Typing]' failed (50.911 seconds).
+Test Suite 'PhoneTests' failed at 2026-12-23 12:48:34.078.
+	 Executed 1 test, with 1 failure (0 unexpected) in 50.911 (50.913) seconds
+Test Suite 'PhoneTests.xctest' failed at 2026-12-23 12:48:34.080.
+	 Executed 1 test, with 1 failure (0 unexpected) in 50.911 (50.915) seconds
+Test Suite 'Selected tests' failed at 2026-12-23 12:48:34.081.
+	 Executed 1 test, with 1 failure (0 unexpected) in 50.911 (50.918) seconds
+2026-12-23 12:51:44.100 xcodebuild[52855:142567] [MT] IDETestOperationsObserverDebug: 257.990 elapsed -- Testing started completed.
+2026-12-23 12:51:44.101 xcodebuild[52855:142567] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 12:51:44.101 xcodebuild[52855:142567] [MT] IDETestOperationsObserverDebug: 257.990 sec, +257.990 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_12-47-25-+0000.xcresult
+
+Failing tests:
+	PhoneTests.test6Typing()
+
+** TEST EXECUTE FAILED **
+
+Testing started
