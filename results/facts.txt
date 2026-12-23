@@ -1,0 +1,55 @@
+   0.0 == -[PhoneTests test8Start]
+   5.1 ok       Start bot
+  36.1 pressed  Start bot  at 196,611  (331 x 58)
+  38.5 ok       Stop buying
+  46.6 pressed  Stop buying  at 196,611  (331 x 58)
+  48.6 ok       Start bot
+  57.9 pressed  Start bot  at 196,611  (331 x 58)
+  60.0 ok       Stop buying
+  61.5 picture start-slow
+   0.0 == -[PhoneTests test3Install]
+  21.1 ok       Put it on your iPhone
+  26.3 picture get-0-site
+  34.0 picture get-1-steps
+  40.3 NOTHING TO PRESS  Close
+  46.1 Share at (166.66666666666666, 774.0, 60.0, 44.0)
+  53.7 picture get-3-share
+ 104.7 picture get-4-list-1
+ 139.8 Add to Home Screen at (16.0, 577.6666666666667, 361.0, 50.33333333333337)
+ 147.6 picture get-5-add
+ 202.1 pressed  Add  at 365,97  (40 x 44)
+ 209.7 picture get-6-after
+   0.0 == -[PhoneTests test4App]
+  55.7 picture app-1-opening
+  57.8 picture app-2-opening
+  65.2 picture app-3-open
+  65.3 com.apple.webapp: state 4
+  65.4 com.apple.WebApp: state 1
+  65.5 com.apple.WebKit.WebApp: state 1
+  65.5 com.apple.mobilesafari: state 3
+  73.0 ok       Start bot
+  78.2 picture app-3-up
+  91.3 pressed  Start bot  at 196,486  (331 x 57)
+  93.8 ok       Stop buying
+  95.5 picture app-4-on
+  99.4 tab      Market  at 124,777  (74 x 52)
+ 102.6 picture app-5-1-Market
+ 107.6 tab      Coins  at 197,777  (74 x 54)
+ 109.9 picture app-5-2-Coins
+ 130.0 tab      History  at 269,777  (74 x 52)
+ 133.1 picture app-5-3-History
+ 136.3 tab      Settings  at 342,777  (74 x 54)
+ 139.1 picture app-5-4-Settings
+ 149.8 tab      Home  at 52,777  (73 x 52)
+ 190.8 picture app-6-back
+ 198.2 picture app-6-back-later
+   0.0 == -[PhoneTests test9Light]
+  16.2 ok       Settings
+  22.9 picture light-app-home
+  27.3 tab      Settings  at 342,777  (74 x 52)
+  29.4 picture light-app-settings
+   0.0 == -[PhoneTests testBOffline]
+ 253.8 MISSING  Settings
+ 266.3 picture off-1-opens
+ 281.9 NOTHING TO PRESS  Change where prices come from
+ 289.5 NOTHING TO PRESS  Demo

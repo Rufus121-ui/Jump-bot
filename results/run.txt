@@ -1,0 +1,61 @@
+14:14:48 15.8.3 Xcode 16.4 Build version 16F6 
+iOS 18.5 (18.5 - 22F77) - com.apple.CoreSimulator.SimRuntime.iOS-18-5
+iOS 18.6 (18.6 - 22G86) - com.apple.CoreSimulator.SimRuntime.iOS-18-6
+iOS 26.0 (26.0.1 - 23A8464) - com.apple.CoreSimulator.SimRuntime.iOS-26-0
+iOS 26.1 (26.1 - 23B86) - com.apple.CoreSimulator.SimRuntime.iOS-26-1
+iOS 26.2 (26.2 - 23C54) - com.apple.CoreSimulator.SimRuntime.iOS-26-2
+14:15:01 phone: iPhone 16, iOS 18.6
+14:24:00 built
+14:28:42 started
+14:30:31 warm
+14:34:07 test8Start: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilesafari com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+14:42:26 test5Demo: exit 142
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilesafari com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+14:49:55 test3Install: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+14:54:21 test4App: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.apple.webapp com.jumpbot.phonetest.PhoneTests.xctrunner 
+14:56:13 test9Light: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.apple.webapp com.jumpbot.phonetest.PhoneTests.xctrunner 
+14:56:29 the site answers: 000
+15:04:29 testBOffline: exit 142
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.apple.webapp com.jumpbot.phonetest.PhoneTests.xctrunner 
+total 97960
+drwxr-xr-x  37 runner  staff      1184 Dec 23 15:04 .
+drwxr-xr-x   8 runner  staff       256 Dec 23 14:14 ..
+-rw-r--r--   1 runner  staff     58395 Dec 23 14:51 app-1-opening.jpg
+-rw-r--r--   1 runner  staff     58395 Dec 23 14:51 app-2-opening.jpg
+-rw-r--r--   1 runner  staff    312552 Dec 23 14:51 app-3-open.jpg
+-rw-r--r--   1 runner  staff    391553 Dec 23 14:52 app-3-up.jpg
+-rw-r--r--   1 runner  staff    376906 Dec 23 14:52 app-4-on.jpg
+-rw-r--r--   1 runner  staff    376175 Dec 23 14:52 app-5-1-Market.jpg
+-rw-r--r--   1 runner  staff    468368 Dec 23 14:52 app-5-2-Coins.jpg
+-rw-r--r--   1 runner  staff    474074 Dec 23 14:53 app-5-3-History.jpg
+-rw-r--r--   1 runner  staff    426508 Dec 23 14:53 app-5-4-Settings.jpg
+-rw-r--r--   1 runner  staff    442152 Dec 23 14:54 app-6-back-later.jpg
+-rw-r--r--   1 runner  staff     58395 Dec 23 14:54 app-6-back.jpg
+-rw-r--r--@  1 runner  staff      1935 Dec 23 15:01 facts.txt
+-rw-r--r--   1 runner  staff    426472 Dec 23 14:45 get-0-site.jpg
+-rw-r--r--   1 runner  staff    426143 Dec 23 14:45 get-1-steps.jpg
+-rw-r--r--   1 runner  staff    374036 Dec 23 14:45 get-3-share.jpg
+-rw-r--r--@  1 runner  staff     34927 Dec 23 14:46 get-3-share.tree.txt
+-rw-r--r--   1 runner  staff    247150 Dec 23 14:46 get-4-list-1.jpg
+-rw-r--r--   1 runner  staff     83142 Dec 23 14:47 get-5-add.jpg
+-rw-r--r--@  1 runner  staff     51096 Dec 23 14:48 get-5-add.tree.txt
+-rw-r--r--   1 runner  staff    339929 Dec 23 14:48 get-6-after.jpg
+-rw-r--r--@  1 runner  staff     13669 Dec 23 14:49 get-6-after.tree.txt
+-rw-r--r--   1 runner  staff    430726 Dec 23 14:55 light-app-home.jpg
+-rw-r--r--   1 runner  staff    425513 Dec 23 14:56 light-app-settings.jpg
+-rw-r--r--   1 runner  staff    113523 Dec 23 15:01 off-1-opens.jpg
+-rw-r--r--   1 runner  staff      1974 Dec 23 15:04 run.txt
+-rw-r--r--   1 runner  staff    372257 Dec 23 14:33 start-slow.jpg
+-rw-r--r--   1 runner  staff      6000 Dec 23 14:50 test3Install.end.log
+-rw-r--r--@  1 runner  staff  10190298 Dec 23 14:49 test3Install.mov
+-rw-r--r--   1 runner  staff      6000 Dec 23 14:54 test4App.end.log
+-rw-r--r--@  1 runner  staff   9024326 Dec 23 14:54 test4App.mov
+-rw-r--r--   1 runner  staff       277 Dec 23 14:42 test5Demo.end.log
+-rw-r--r--@  1 runner  staff  23009451 Dec 23 14:42 test5Demo.mov
+-rw-r--r--   1 runner  staff      6000 Dec 23 14:34 test8Start.end.log
+-rw-r--r--   1 runner  staff      6000 Dec 23 14:56 test9Light.end.log
+-rw-r--r--   1 runner  staff      6000 Dec 23 15:04 testBOffline.end.log

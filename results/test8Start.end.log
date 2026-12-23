@@ -1,0 +1,87 @@
+s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     4.24s         Checking existence of `Any (First Match)`
+    t =    11.99s Waiting 15.0s for Any (First Match) to exist
+    t =    13.09s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.10s         Checking existence of `Any (First Match)`
+    t =    15.28s Find the Application 'com.apple.mobilesafari'
+    t =    15.70s Find the Any (First Match)
+    t =    17.95s Press Application 'com.apple.mobilesafari'[0.03, 0.72] for 0.1 seconds, then drag to Application 'com.apple.mobilesafari'[0.03, 0.32] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    17.95s     Wait for com.apple.mobilesafari to idle
+    t =    25.29s     Find the Application 'com.apple.mobilesafari'
+    t =    25.59s     Check for interrupting elements affecting "Safari" Application
+    t =    25.99s     Synthesize event
+    t =    26.51s         Find the Application 'com.apple.mobilesafari'
+    t =    26.76s         Find the Application 'com.apple.mobilesafari'
+    t =    27.72s         Find the Application 'com.apple.mobilesafari'
+    t =    28.03s         Find the Application 'com.apple.mobilesafari'
+    t =    28.28s         Find the Application 'com.apple.mobilesafari'
+    t =    29.72s     Wait for com.apple.mobilesafari to idle
+    t =    32.95s Find the "Start bot" SearchField
+    t =    34.49s Find the "Start bot" Button
+    t =    35.29s Tap Application 'com.apple.mobilesafari'[0.00, 0.00] -> (196.5, 611.0)
+    t =    35.29s     Wait for com.apple.mobilesafari to idle
+    t =    35.32s     Find the Application 'com.apple.mobilesafari'
+    t =    35.53s     Check for interrupting elements affecting "Safari" Application
+    t =    35.78s     Synthesize event
+    t =    36.03s         Find the Application 'com.apple.mobilesafari'
+    t =    36.22s         Find the Application 'com.apple.mobilesafari'
+    t =    36.44s         Find the Application 'com.apple.mobilesafari'
+    t =    36.92s     Wait for com.apple.mobilesafari to idle
+    t =    36.94s Waiting 8.0s for Any (First Match) to exist
+    t =    38.01s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    38.01s         Checking existence of `Any (First Match)`
+    t =    39.40s Waiting 2.0s for Any (First Match) to exist
+    t =    40.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    40.49s         Checking existence of `Any (First Match)`
+    t =    41.26s Find the Application 'com.apple.mobilesafari'
+    t =    41.56s Find the Any (First Match)
+    t =    42.42s Find the "Stop buying" Button
+    t =    43.67s Press Application 'com.apple.mobilesafari'[0.00, 0.00] -> (196.5, 611.0) for 0.7 seconds
+    t =    43.67s     Wait for com.apple.mobilesafari to idle
+    t =    43.69s     Find the Application 'com.apple.mobilesafari'
+    t =    44.54s     Check for interrupting elements affecting "Safari" Application
+    t =    45.23s     Synthesize event
+    t =    45.30s         Find the Application 'com.apple.mobilesafari'
+    t =    45.61s         Find the Application 'com.apple.mobilesafari'
+    t =    45.87s         Find the Application 'com.apple.mobilesafari'
+    t =    47.22s     Wait for com.apple.mobilesafari to idle
+    t =    47.45s Waiting 8.0s for Any (First Match) to exist
+    t =    48.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    48.50s         Checking existence of `Any (First Match)`
+    t =    49.48s Waiting 2.0s for Any (First Match) to exist
+    t =    50.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    50.58s         Checking existence of `Any (First Match)`
+    t =    51.53s     Checking existence of `Any (First Match)`
+    t =    52.32s Find the Application 'com.apple.mobilesafari'
+    t =    52.67s Find the Any (First Match)
+    t =    53.63s Find the "Start bot" Button
+    t =    54.34s Press Application 'com.apple.mobilesafari'[0.00, 0.00] -> (196.5, 611.0) for 2.0 seconds
+    t =    54.34s     Wait for com.apple.mobilesafari to idle
+    t =    54.57s     Find the Application 'com.apple.mobilesafari'
+    t =    54.85s     Check for interrupting elements affecting "Safari" Application
+    t =    55.24s     Synthesize event
+    t =    55.50s         Find the Application 'com.apple.mobilesafari'
+    t =    55.92s         Find the Application 'com.apple.mobilesafari'
+    t =    56.17s         Find the Application 'com.apple.mobilesafari'
+    t =    58.76s     Wait for com.apple.mobilesafari to idle
+    t =    58.77s Waiting 8.0s for Any (First Match) to exist
+    t =    59.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    59.78s         Checking existence of `Any (First Match)`
+    t =    62.38s Tear Down
+Test Case '-[PhoneTests.PhoneTests test8Start]' passed (74.138 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 14:34:00.700.
+	 Executed 1 test, with 0 failures (0 unexpected) in 74.138 (74.143) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 14:34:00.702.
+	 Executed 1 test, with 0 failures (0 unexpected) in 74.138 (74.146) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 14:34:00.704.
+	 Executed 1 test, with 0 failures (0 unexpected) in 74.138 (74.175) seconds
+2026-12-23 14:34:02.475 xcodebuild[23206:62979] [MT] IDETestOperationsObserverDebug: 171.219 elapsed -- Testing started completed.
+2026-12-23 14:34:02.475 xcodebuild[23206:62979] [MT] IDETestOperationsObserverDebug: 0.002 sec, +0.002 sec -- start
+2026-12-23 14:34:02.476 xcodebuild[23206:62979] [MT] IDETestOperationsObserverDebug: 171.219 sec, +171.217 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_14-31-10-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
