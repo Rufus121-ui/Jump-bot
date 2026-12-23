@@ -1,0 +1,19 @@
+14:56:37 15.8.3 Xcode 16.4 Build version 16F6 
+iOS 18.5 (18.5 - 22F77) - com.apple.CoreSimulator.SimRuntime.iOS-18-5
+iOS 18.6 (18.6 - 22G86) - com.apple.CoreSimulator.SimRuntime.iOS-18-6
+iOS 26.0 (26.0.1 - 23A8464) - com.apple.CoreSimulator.SimRuntime.iOS-26-0
+iOS 26.1 (26.1 - 23B86) - com.apple.CoreSimulator.SimRuntime.iOS-26-1
+iOS 26.2 (26.2 - 23C54) - com.apple.CoreSimulator.SimRuntime.iOS-26-2
+14:56:45 phone: iPhone 17, iOS 26.2
+15:02:58 built
+15:08:23 started
+15:10:17 warm
+15:23:02 testFStrip: exit 65
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+/Users/runner/work/Jump-bot/Jump-bot/iphone/Tests/PhoneTests.swift:58: error: -[PhoneTests.PhoneTests testFStrip] : Failed to get matching snapshots: Timed out while evaluating UI query.
+total 32
+drwxr-xr-x  5 runner  staff   160 Dec 23 15:23 .
+drwxr-xr-x  8 runner  staff   256 Dec 23 14:56 ..
+-rw-r--r--@ 1 runner  staff   257 Dec 23 15:19 facts.txt
+-rw-r--r--  1 runner  staff   931 Dec 23 15:23 run.txt
+-rw-r--r--  1 runner  staff  6000 Dec 23 15:23 testFStrip.end.log

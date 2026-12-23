@@ -1,0 +1,7 @@
+   0.0 == -[PhoneTests testFStrip]
+  18.3 ok       Strip A
+  25.3 pressed  More  at 344,816  (48 x 48)
+  70.5 pressed  Add  at 354,110  (56 x 36)
+  91.8 ok       Strip B
+ 100.0 pressed  More  at 344,816  (48 x 48)
+ 136.4 pressed  Add  at 354,110  (56 x 36)
