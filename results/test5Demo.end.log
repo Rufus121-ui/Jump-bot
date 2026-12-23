@@ -1,0 +1,77 @@
+.90s Checking existence of `Any (First Match)`
+    t =    62.19s Waiting 2.0s for Any (First Match) to exist
+    t =    63.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    63.36s         Checking existence of `Any (First Match)`
+    t =    64.50s         Capturing element debug description
+    t =    64.61s     Checking existence of `Any (First Match)`
+    t =    64.82s Collecting debug information to assist test failure triage
+    t =    64.94s     Requesting snapshot of accessibility hierarchy for app with pid 3708
+    t =    66.61s Checking existence of `Button (First Match)`
+    t =    66.74s Press Application 'com.apple.mobilesafari'[0.50, 0.72] for 0.1 seconds, then drag to Application 'com.apple.mobilesafari'[0.50, 0.27] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    66.74s     Wait for com.apple.mobilesafari to idle
+    t =    66.82s     Find the Application 'com.apple.mobilesafari'
+    t =    67.03s     Check for interrupting elements affecting "Safari" Application
+    t =    67.50s     Synthesize event
+    t =    67.63s         Find the Application 'com.apple.mobilesafari'
+    t =    67.73s         Find the Application 'com.apple.mobilesafari'
+    t =    68.04s         Find the Application 'com.apple.mobilesafari'
+    t =    68.14s         Find the Application 'com.apple.mobilesafari'
+    t =    68.32s         Find the Application 'com.apple.mobilesafari'
+    t =    69.98s     Wait for com.apple.mobilesafari to idle
+    t =    71.25s Checking existence of `Button (First Match)`
+    t =    71.33s Press Application 'com.apple.mobilesafari'[0.50, 0.72] for 0.1 seconds, then drag to Application 'com.apple.mobilesafari'[0.50, 0.27] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    71.33s     Wait for com.apple.mobilesafari to idle
+    t =    71.34s     Find the Application 'com.apple.mobilesafari'
+    t =    71.38s     Check for interrupting elements affecting "Safari" Application
+    t =    71.42s     Synthesize event
+    t =    71.43s         Find the Application 'com.apple.mobilesafari'
+    t =    71.46s         Find the Application 'com.apple.mobilesafari'
+    t =    71.51s         Find the Application 'com.apple.mobilesafari'
+    t =    71.59s         Find the Application 'com.apple.mobilesafari'
+    t =    71.70s         Find the Application 'com.apple.mobilesafari'
+    t =    72.98s     Wait for com.apple.mobilesafari to idle
+    t =    74.21s Checking existence of `Button (First Match)`
+    t =    74.29s Press Application 'com.apple.mobilesafari'[0.50, 0.72] for 0.1 seconds, then drag to Application 'com.apple.mobilesafari'[0.50, 0.27] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    74.29s     Wait for com.apple.mobilesafari to idle
+    t =    74.30s     Find the Application 'com.apple.mobilesafari'
+    t =    74.33s     Check for interrupting elements affecting "Safari" Application
+    t =    74.37s     Synthesize event
+    t =    74.38s         Find the Application 'com.apple.mobilesafari'
+    t =    74.40s         Find the Application 'com.apple.mobilesafari'
+    t =    74.44s         Find the Application 'com.apple.mobilesafari'
+    t =    74.46s         Find the Application 'com.apple.mobilesafari'
+    t =    74.50s         Find the Application 'com.apple.mobilesafari'
+    t =    75.66s     Wait for com.apple.mobilesafari to idle
+    t =    77.29s Checking existence of `Button (First Match)`
+    t =    77.51s Press Application 'com.apple.mobilesafari'[0.50, 0.72] for 0.1 seconds, then drag to Application 'com.apple.mobilesafari'[0.50, 0.27] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    77.51s     Wait for com.apple.mobilesafari to idle
+    t =    77.52s     Find the Application 'com.apple.mobilesafari'
+    t =    77.57s     Check for interrupting elements affecting "Safari" Application
+    t =    77.64s     Synthesize event
+    t =    77.66s         Find the Application 'com.apple.mobilesafari'
+    t =    77.71s         Find the Application 'com.apple.mobilesafari'
+    t =    77.75s         Find the Application 'com.apple.mobilesafari'
+    t =    77.80s         Find the Application 'com.apple.mobilesafari'
+    t =    77.87s         Find the Application 'com.apple.mobilesafari'
+    t =    79.21s     Wait for com.apple.mobilesafari to idle
+    t =    82.68s Tear Down
+Test Case '-[PhoneTests.PhoneTests test5Demo]' passed (95.877 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 14:20:34.817.
+	 Executed 1 test, with 0 failures (0 unexpected) in 95.877 (95.944) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 14:20:34.833.
+	 Executed 1 test, with 0 failures (0 unexpected) in 95.877 (95.961) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 14:20:34.836.
+	 Executed 1 test, with 0 failures (0 unexpected) in 95.877 (95.967) seconds
+2026-12-23 14:20:38.797 xcodebuild[9007:31317] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 14:20:38.806 xcodebuild[9007:31317] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 14:20:38.868 xcodebuild[9007:31317] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 14:20:39.489 xcodebuild[9007:31317] [MT] IDETestOperationsObserverDebug: 152.916 elapsed -- Testing started completed.
+2026-12-23 14:20:39.489 xcodebuild[9007:31317] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 14:20:39.489 xcodebuild[9007:31317] [MT] IDETestOperationsObserverDebug: 152.916 sec, +152.916 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_14-18-05-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,257 @@
+Attributes: Application, 0x10b370c80, pid: 3708, label: 'Safari'
+Element subtree:
+ →Application, 0x10b370c80, pid: 3708, label: 'Safari'
+    Window (Main), 0x10b370dc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10b370b40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10b370000, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10b3703c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10b370280, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=F8339C11-ACBD-4857-A06C-33A3B956ACC4&UsingLoweredBar=true&IsSecure=true&IsTabBarAvailable=false'
+            Other, 0x10b370140, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10b370780, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10b370500, {{0.0, 0.0}, {402.0, 49.0}}
+                  Other, 0x10b3708c0, {{0.0, 0.0}, {402.0, 49.0}}
+                  Other, 0x10b370f00, {{0.0, 0.0}, {402.0, 49.0}}
+                Other, 0x10b370640, {{0.0, 0.0}, {402.0, 62.0}}
+                ScrollView, 0x10b370a00, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10b367d40, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10b367340, {{0.0, 0.0}, {402.0, 102.0}}
+                  Other, 0x10b367c00, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10b366f80, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=CD77FB8E-6A93-4865-9B85-F6279A682085&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=3725'
+                    WebView, 0x10b367980, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'WebView'
+                      WebView, 0x10b366940, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10b3670c0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10b366a80, {{0.0, 0.0}, {402.0, 89.0}}
+                          Other, 0x10b366080, {{0.0, 736.0}, {402.0, 138.0}}
+                        WebView, 0x10b366800, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10b367700, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10b367200, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10b367840, {{0.0, 62.0}, {402.0, 874.0}}
+                                Other, 0x10b367e80, {{0.0, 62.0}, {402.0, 6514.0}}, label: 'Jump Bot: the crypto bot that spots fake dips', Focused
+                                  Other, 0x10b367480, {{20.0, 62.0}, {362.0, 80.0}}, label: 'banner', Focused
+                                    Other, 0x10b367ac0, {{76.0, 88.0}, {123.0, 28.0}}, Focused
+                                      StaticText, 0x10b366e40, {{76.0, 88.0}, {123.0, 28.0}}, label: 'Jump Bot', value: Jump Bot, Focused
+                                    StaticText, 0x10b366d00, {{282.0, 93.0}, {87.0, 18.0}}, label: 'Version 1.29.2', value: Version 1.29.2, Focused
+                                  Other, 0x10b3675c0, {{20.0, 142.0}, {362.0, 6257.0}}, label: 'main', Focused
+                                    Other, 0x10b366580, {{20.0, 167.0}, {362.0, 89.0}}, label: 'The bot that spots fake dips.', value: 1, Focused
+                                      StaticText, 0x10b366440, {{20.0, 167.0}, {351.0, 89.0}}, label: 'The bot that spots fake dips.', value: The bot that spots..., Focused
+                                    Other, 0x10b366300, {{20.0, 272.0}, {362.0, 113.0}}, Focused
+                                      StaticText, 0x10b3666c0, {{20.0, 275.0}, {355.0, 107.0}}, label: 'Jump Bot watches crypto prices, checks every dip, and asks you before it buys. It starts with pretend money, and trades from your own wallet only when you say so.', value: Jump Bot watches c..., Focused
+                                    Link, 0x10b3661c0, {{20.0, 412.0}, {362.0, 75.0}}, label: 'Put it on your iPhone Free, in 3 steps. No App Store needed.', Focused
+                                      StaticText, 0x10b365040, {{87.0, 424.0}, {182.0, 25.0}}, label: 'Put it on your iPhone', value: Put it on your iPh..., Focused
+                                      StaticText, 0x10b364dc0, {{87.0, 452.0}, {248.0, 19.0}}, label: 'Free, in 3 steps. No App Store needed.', value: Free, in 3 steps. ..., Focused
+                                    Link, 0x10b364a00, {{20.0, 498.0}, {362.0, 97.0}}, label: 'Try it now In your browser, with practice money. Nothing to install.', Focused
+                                      StaticText, 0x10b366bc0, {{87.0, 510.0}, {86.0, 25.0}}, label: 'Try it now', value: Try it now, Focused
+                                      StaticText, 0x10b364780, {{87.0, 538.0}, {246.0, 41.0}}, label: 'In your browser, with practice money. Nothing to install.', value: In your browser, w..., Focused
+                                    StaticText, 0x10b3648c0, {{20.0, 620.0}, {112.0, 21.0}}, label: 'Another device?', value: Another device?, Focused
+                                    Link, 0x10b364500, {{154.0, 620.0}, {57.0, 21.0}}, label: 'Android', Focused
+                                      StaticText, 0x10b364b40, {{154.0, 620.0}, {57.0, 21.0}}, label: 'Android', value: Android, Focused
+                                    Link, 0x10b364000, {{248.0, 620.0}, {65.0, 21.0}}, label: 'Windows', Focused
+                                      StaticText, 0x10b3643c0, {{248.0, 620.0}, {65.0, 21.0}}, label: 'Windows', value: Windows, Focused
+                                    Link, 0x10b364640, {{35.0, 668.0}, {29.0, 21.0}}, label: 'Mac', Focused
+                                      StaticText, 0x10b364140, {{35.0, 668.0}, {29.0, 21.0}}, label: 'Mac', value: Mac, Focused
+                                    Link, 0x10b364f00, {{101.0, 668.0}, {39.0, 21.0}}, label: 'Linux', Focused
+                                      StaticText, 0x10b364c80, {{101.0, 668.0}, {39.0, 21.0}}, label: 'Linux', value: Linux, Focused
+                                    Other, 0x10b365400, {{20.0, 714.0}, {362.0, 46.0}}, Focused
+                                      StaticText, 0x10b365180, {{20.0, 716.0}, {221.0, 19.0}}, label: 'Version 1.29.2, 23 December 2026.', value: Version 1.29.2, 23..., Focused
+                                      Link, 0x10b364280, {{240.0, 716.0}, {92.0, 19.0}}, label: 'How to install', Focused
+                                        StaticText, 0x10b365900, {{240.0, 716.0}, {92.0, 19.0}}, label: 'How to install', value: How to install, Focused
+                                      StaticText, 0x10b365540, {{331.0, 716.0}, {8.0, 19.0}}, label: '.', value: . , Focused
+                                      Link, 0x10b365680, {{20.0, 716.0}, {358.0, 42.0}}, label: 'Check the files', Focused
+                                        StaticText, 0x10b3657c0, {{20.0, 716.0}, {358.0, 42.0}}, label: 'Check the files', value: Check the files, Focused
+                                      StaticText, 0x10b365b80, {{72.0, 739.0}, {5.0, 19.0}}, label: '.', value: ., Focused
+                                    Other, 0x10b365e00, {{54.0, 809.0}, {294.0, 558.0}}, label: 'An honest video of 11 seconds: in a test on 2 years of past prices the bot turned $100 into $18, and doing nothing left $42. So: practice money first., 0 seconds, 11 seconds', Focused
+                                    Other, 0x10b365cc0, {{20.0, 1432.0}, {362.0, 5.0}}, label: 'separator', Focused, Disabled
+                                    Other, 0x10b365f40, {{20.0, 1436.0}, {362.0, 1995.0}}, label: 'What it does, region', Focused
+                                      Other, 0x10b365a40, {{20.0, 1491.0}, {362.0, 35.0}}, label: 'What it does', value: 2, Focused
+                                        StaticText, 0x10b37a800, {{20.0, 1491.0}, {201.0, 35.0}}, label: 'What it does', value: What it does, Focused
+                                      Other, 0x10b37a300, {{20.0, 1552.0}, {362.0, 438.0}}, label: 'Checks every dip, article', Focused
+                                        Image, 0x10b3797c0, {{21.0, 1553.0}, {360.0, 281.0}}, label: 'Jump Bot's Home screen: twelve coins as stars on a ring, and one of them, down 4.46%, being checked in the middle.', Focused
+                                        Other, 0x10b378780, {{43.0, 1853.0}, {316.0, 27.0}}, label: 'Checks every dip', value: 3, Focused
+                                          StaticText, 0x10b378280, {{43.0, 1853.0}, {162.0, 27.0}}, label: 'Checks every dip', value: Checks every dip, Focused
+                                        Other, 0x10b378000, {{43.0, 1887.0}, {316.0, 80.0}}, Focused
+                                          StaticText, 0x10b3783c0, {{43.0, 1890.0}, {305.0, 75.0}}, label: 'A low has to hold for 15 seconds and be a real move for that coin, not just its usual wiggle.', value: A low has to hold ..., Focused
+                                      Other, 0x10b378640, {{20.0, 2011.0}, {362.0, 439.0}}, label: 'Flags the fakes, article', Focused
+                                        Image, 0x10b3788c0, {{21.0, 2012.0}, {360.0, 281.0}}, label: 'Jump Bot's list of alerts with the tags Fake dip: it snapped back, and Fake jump: it fell back.', Focused
+                                        Other, 0x10b37aa80, {{43.0, 2312.0}, {316.0, 28.0}}, label: 'Flags the fakes', value: 3, Focused
+                                          StaticText, 0x10b378500, {{43.0, 2312.0}, {144.0, 27.0}}, label: 'Flags the fakes', value: Flags the fakes, Focused
+                                        Other, 0x10b378b40, {{43.0, 2346.0}, {316.0, 80.0}}, Focused
+                                          StaticText, 0x10b379400, {{43.0, 2349.0}, {296.0, 75.0}}, label: 'A drop that snaps back, or a jump that falls right back, is marked as fake. The bot leaves it alone.', value: A drop that snaps ..., Focused
+                                      Other, 0x10b379040, {{20.0, 2470.0}, {362.0, 465.0}}, label: 'Asks before it buys New, article', Focused
+                                        Image, 0x10b378a00, {{21.0, 2471.0}, {360.0, 281.0}}, label: 'Jump Bot's question: a real dip of 4.30%, the coin's price line, 5 minutes to answer, and the buttons Skip and Buy $33.33.', Focused
+                                        Other, 0x10b378140, {{43.0, 2771.0}, {316.0, 28.0}}, label: 'Asks before it buys New', value: 3, Focused
+                                          StaticText, 0x10b379540, {{43.0, 2772.0}, {183.0, 27.0}}, label: 'Asks before it buys', value: Asks before it buys, Focused
+                                          StaticText, 0x10b378f00, {{242.0, 2777.0}, {25.0, 17.0}}, label: 'New', value: New, Focused
+                                        Other, 0x10b379cc0, {{43.0, 2806.0}, {316.0, 106.0}}, Focused
+                                          StaticText, 0x10b379180, {{43.0, 2808.0}, {314.0, 101.0}}, label: 'A real dip sends you a notification. Nothing is bought until you say yes. With your own wallet, you also approve every trade there.', value: A real dip sends y..., Focused
+                                      Other, 0x10b378c80, {{41.0, 2964.0}, {341.0, 27.0}}, label: 'Starts with pretend money', value: 3, Focused
+                                        StaticText, 0x10b379e00, {{41.0, 2964.0}, {257.0, 27.0}}, label: 'Starts with pretend money', value: Starts with preten..., Focused
+                                      Other, 0x10b379900, {{41.0, 2998.0}, {341.0, 80.0}}, Focused
+                                        StaticText, 0x10b379a40, {{41.0, 3001.0}, {332.0, 75.0}}, label: 'Practice on live prices from Kraken or Bybit EU. Real money stays off until you type REAL.', value: Practice on live p..., Focused
+                                      Other, 0x10b379b80, {{41.0, 3099.0}, {341.0, 28.0}}, label: 'Each coin its own %', value: 3, Focused
+                                        StaticText, 0x10b379680, {{41.0, 3099.0}, {187.0, 27.0}}, label: 'Each coin its own %', value: Each coin its own %, Focused
+                                      Other, 0x10b3792c0, {{41.0, 3134.0}, {341.0, 80.0}}, Focused
+                                        StaticText, 0x10b37a1c0, {{41.0, 3136.0}, {337.0, 75.0}}, label: 'Calm coins like BTC get a small %, wild ones a big one, worked out from how each coin usually moves.', value: Calm coins like BT..., Focused
+                                      Other, 0x10b379f40, {{41.0, 3235.0}, {341.0, 27.0}}, label: 'Your wallet, your OK', value: 3, Focused
+                                        StaticText, 0x10b37ae40, {{41.0, 3235.0}, {195.0, 27.0}}, label: 'Your wallet, your OK', value: Your wallet, your OK, Focused
+                                      Other, 0x10b37a440, {{41.0, 3269.0}, {341.0, 106.0}}, Focused
+                                        StaticText, 0x10b37a080, {{41.0, 3272.0}, {340.0, 101.0}}, label: 'Trade Solana coins from your own wallet through WalletConnect, Trust Wallet for one. Every buy and sale waits for your approval in the wallet.', value: Trade Solana coins..., Focused
+                                    Other, 0x10b37a940, {{20.0, 3430.0}, {362.0, 5.0}}, label: 'separator', Focused, Disabled
+                                    Other, 0x10b37a580, {{20.0, 3434.0}, {362.0, 504.0}}, label: 'New in 1.29.2, region', Focused
+                                      Other, 0x10b37af80, {{20.0, 3489.0}, {362.0, 35.0}}, label: 'New in 1.29.2', value: 2, Focused
+                                        StaticText, 0x10b37a6c0, {{20.0, 3489.0}, {218.0, 35.0}}, label: 'New in 1.29.2', value: New in 1.29.2, Focused
+                                      Other, 0x10b37abc0, {{20.0, 3550.0}, {362.0, 168.0}}, Focused
+                                        StaticText, 0x10b378dc0, {{20.0, 3553.0}, {345.0, 162.0}}, label: 'Two small things for the iPhone. With slow internet the page no longer says for a moment that it isn’t running, and the strip with the clock gets the right colour when the phone goes from dark to light. On Android and Windows nothing changes.', value: Two small things f..., Focused
+                                      Other, 0x10b37ad00, {{20.0, 3729.0}, {362.0, 140.0}}, Focused
+                                        StaticText, 0x10b2cbe80, {{20.0, 3732.0}, {358.0, 135.0}}, label: 'Already have it? Press “Update now” in the app (Android from 1.26.0 on, Windows from 1.28.0 on; an older one needs this file once). iPhone, Mac and Linux update by themselves. Your data stays.', value: Already have it? P..., Focused
+                                    Other, 0x10b2cbc00, {{20.0, 3937.0}, {362.0, 5.0}}, label: 'separator', Focused, Disabled
+                                    Other, 0x10b2cb5c0, {{20.0, 3941.0}, {362.0, 914.0}}, label: 'How to install, region', Focused
+                                      Other, 0x10b2cbd40, {{20.0, 3995.0}, {362.0, 35.0}}, label: 'How to install', value: 2, Focused
+                                        StaticText, 0x10b2cb840, {{20.0, 3995.0}, {222.0, 35.0}}, label: 'How to install', value: How to install, Focused
+                                      Other, 0x10b2cb980, {{20.0, 4056.0}, {362.0, 97.0}}, label: 'Your device', Focused
+                                        Button, 0x10b2cb700, {{20.0, 4056.0}, {91.0, 45.0}}, label: 'iPhone', Focused, Selected
+                                        Button, 0x10b2cb340, {{118.0, 4056.0}, {99.0, 45.0}}, label: 'Android', Focused
+                                        Button, 0x10b2cb480, {{224.0, 4056.0}, {108.0, 45.0}}, label: 'Windows', Focused
+                                        Button, 0x10b2cb200, {{20.0, 4108.0}, {69.0, 45.0}}, label: 'Mac', Focused
+                                        Button, 0x10b2cbac0, {{96.0, 4108.0}, {80.0, 45.0}}, label: 'Linux', Focused
+                                      Other, 0x10b2b61c0, {{20.0, 4170.0}, {362.0, 629.0}}, label: 'iPhone, tab panel', Focused
+                                        Other, 0x10b2b4000, {{45.0, 4195.0}, {312.0, 54.0}}, Focused
+                                          StaticText, 0x10a072300, {{45.0, 4198.0}, {103.0, 22.0}}, label: 'In Safari, tap', value: In Safari, tap , Focused
+                                          Link, 0x10a072bc0, {{147.0, 4198.0}, {163.0, 22.0}}, label: 'Put it on your iPhone', Focused
+                                            StaticText, 0x10a0721c0, {{147.0, 4198.0}, {163.0, 22.0}}, label: 'Put it on your iPhone', value: Put it on your iPh..., Focused
+                                          StaticText, 0x10a072a80, {{45.0, 4198.0}, {269.0, 48.0}}, label: '. Then:', value: . Then:, Focused
+                                        Other, 0x10a073d40, {{45.0, 4264.0}, {312.0, 328.0}}, Focused
+                                          Other, 0x10a072e40, {{45.0, 4264.0}, {312.0, 110.0}}, Focused
+                                            StaticText, 0x10a0712c0, {{186.0, 4265.0}, {9.0, 22.0}}, label: '1', Focused
+                                            StaticText, 0x10a072d00, {{194.0, 4265.0}, {9.0, 22.0}}, label: '.', Focused
+                                            StaticText, 0x10a071040, {{202.0, 4265.0}, {33.0, 22.0}}, label: 'Tap', value: Tap , Focused
+                                            StaticText, 0x10a0735c0, {{234.0, 4265.0}, {12.0, 22.0}}, label: '≡', value: ≡, Focused
+                                            StaticText, 0x10a071f40, {{186.0, 4265.0}, {148.0, 46.0}}, label: 'next to the address, then', value:  next to the addre..., Focused
+                                            StaticText, 0x10a073840, {{295.0, 4289.0}, {46.0, 22.0}}, label: 'Share', value: Share, Focused
+                                            StaticText, 0x10a073980, {{340.0, 4289.0}, {5.0, 22.0}}, label: '.', value: ., Focused
+                                            StaticText, 0x10a071540, {{186.0, 4315.0}, {168.0, 58.0}}, label: 'No ≡? Look for ⋯, or for the square with the arrow: that is Share.', value: No ≡? Look for ⋯, ..., Focused
+                                          Other, 0x10a0730c0, {{45.0, 4381.0}, {312.0, 115.0}}, Focused
+                                            StaticText, 0x10a072f80, {{186.0, 4383.0}, {10.0, 22.0}}, label: '2', Focused
+                                            StaticText, 0x10a073700, {{195.0, 4383.0}, {9.0, 22.0}}, label: '.', Focused
+                                            StaticText, 0x10a073e80, {{203.0, 4383.0}, {33.0, 22.0}}, label: 'Tap', value: Tap , Focused
+                                            StaticText, 0x10a070500, {{235.0, 4383.0}, {81.0, 22.0}}, label: 'View More', value: View More, Focused
+                                            StaticText, 0x10a071180, {{186.0, 4383.0}, {134.0, 45.0}}, label: ', then', value: , then , Focused
+                                            StaticText, 0x10a072580, {{186.0, 4406.0}, {141.0, 46.0}}, label: 'Add to Home Screen', value: Add to Home Screen, Focused
+                                            StaticText, 0x10a071a40, {{239.0, 4430.0}, {6.0, 22.0}}, label: '.', value: ., Focused
+                                            StaticText, 0x10a070640, {{186.0, 4456.0}, {133.0, 39.0}}, label: 'No View More? Scroll down.', value: No View More? Scro..., Focused
+                                          Other, 0x10a071400, {{45.0, 4503.0}, {312.0, 89.0}}, Focused
+                                            StaticText, 0x10a073c00, {{186.0, 4515.0}, {10.0, 22.0}}, label: '3', Focused
+                                            StaticText, 0x10a072800, {{195.0, 4515.0}, {9.0, 22.0}}, label: '.', Focused
+                                            StaticText, 0x10a070f00, {{203.0, 4515.0}, {33.0, 22.0}}, label: 'Tap', value: Tap , Focused
+                                            StaticText, 0x10a071900, {{235.0, 4515.0}, {32.0, 22.0}}, label: 'Add', value: Add, Focused
+                                            StaticText, 0x10a072080, {{266.0, 4515.0}, {5.0, 22.0}}, label: '.', value: ., Focused
+                                            StaticText, 0x10a0726c0, {{186.0, 4542.0}, {152.0, 38.0}}, label: 'Leave Open as Web App on.', value: Leave Open as Web ..., Focused
+                                        Other, 0x10a072940, {{45.0, 4605.0}, {312.0, 169.0}}, Focused
+                                          StaticText, 0x10a072440, {{45.0, 4607.0}, {311.0, 165.0}}, label: 'Then open Jump Bot from your Home Screen, the first time with internet. iOS 16.4 or newer, iPads too. It is a web app, not an App Store app: it opens full screen, also without internet, and updates itself. Practice money only, and the bot rests when you leave it.', value: Then open Jump Bot..., Focused
+                                    Other, 0x10a073340, {{20.0, 4854.0}, {362.0, 5.0}}, label: 'separator', Focused, Disabled
+                                    Other, 0x10a071e00, {{20.0, 4858.0}, {362.0, 849.0}}, label: 'Before you start, region', Focused
+                                      Other, 0x10a073ac0, {{20.0, 4913.0}, {362.0, 35.0}}, label: 'Before you start', value: 2, Focused
+                                        StaticText, 0x10a071b80, {{20.0, 4913.0}, {259.0, 35.0}}, label: 'Before you start', value: Before you start, Focused
+                                      Other, 0x1071ff0c0, {{20.0, 4974.0}, {362.0, 677.0}}, Focused
+                                        Other, 0x1071fed00, {{20.0, 4974.0}, {362.0, 106.0}}, label: 'It starts with pretend money. Real money stays off until you type REAL in Settings, and then every buy waits for your yes. In the browser there is no real money at all.', Focused
+                                          StaticText, 0x1071ff5c0, {{50.0, 4977.0}, {317.0, 101.0}}, label: 'It starts with pretend money. Real money stays off until you type REAL in Settings, and then every buy waits for your yes. In the browser there is no real money at all.', value: It starts with pre..., Focused
+                                        Other, 0x1071fee40, {{20.0, 5093.0}, {362.0, 107.0}}, label: 'With your wallet, every trade waits for your OK in the wallet app. Jump Bot never asks for your recovery phrase. Never type it anywhere.', Focused
+                                          StaticText, 0x1071fea80, {{50.0, 5096.0}, {331.0, 101.0}}, label: 'With your wallet, every trade waits for your OK in the wallet app. Jump Bot never asks for your recovery phrase. Never type it anywhere.', value: With your wallet, ..., Focused
+                                        Other, 0x1071ff840, {{20.0, 5213.0}, {362.0, 80.0}}, label: 'For Bybit EU, make a key that cannot withdraw. Jump Bot refuses a key that can, and never saves it.', Focused
+                                          StaticText, 0x1071ff200, {{50.0, 5215.0}, {327.0, 75.0}}, label: 'For Bybit EU, make a key that cannot withdraw. Jump Bot refuses a key that can, and never saves it.', value: For Bybit EU, make..., Focused
+                                        Other, 0x1071ff340, {{20.0, 5306.0}, {362.0, 159.0}}, label: 'Crypto can drop fast, and you can lose money. On past prices (2018, 2025 and 2026) this way of buying dips lost money after fees, with every coin tested. So practice first, and good practice results don't promise real ones.', Focused
+                                          StaticText, 0x1071ffc00, {{50.0, 5308.0}, {312.0, 154.0}}, label: 'Crypto can drop fast, and you can lose money. On past prices (2018, 2025 and 2026) this way of buying dips lost money after fees, with every coin tested. So practice first, and good practice results don't promise real ones.', value: Crypto can drop fa..., Focused
+                                        Other, 0x1071ff700, {{20.0, 5478.0}, {362.0, 132.0}}, label: 'No sign-up, no ads, no tracking of its own. Your data stays on your device. It talks only to what you use: Kraken or Bybit EU for prices, and Telegram, WalletConnect and Jupiter only if you set them up.', Focused
+                                          StaticText, 0x1071fd2c0, {{50.0, 5480.0}, {324.0, 128.0}}, label: 'No sign-up, no ads, no tracking of its own. Your data stays on your device. It talks only to what you use: Kraken or Bybit EU for prices, and Telegram, WalletConnect and Jupiter only if you set them up.', value: No sign-up, no ads..., Focused
+                                        Other, 0x1071ff980, {{20.0, 5623.0}, {362.0, 28.0}}, label: 'For adults (18+). Not financial advice.', Focused
+                                          StaticText, 0x1071ffac0, {{50.0, 5626.0}, {283.0, 22.0}}, label: 'For adults (18+). Not financial advice.', value: For adults (18+). ..., Focused
+                                    Other, 0x1071fef80, {{20.0, 5706.0}, {362.0, 5.0}}, label: 'separator', Focused, Disabled
+                                    Other, 0x1071fd180, {{20.0, 5710.0}, {362.0, 689.0}}, label: 'Check the files, region', Focused
+                                      Other, 0x10b363ac0, {{20.0, 5764.0}, {362.0, 35.0}}, label: 'Check the files', value: 2, Focused
+                                        StaticText, 0x10b362bc0, {{20.0, 5765.0}, {240.0, 35.0}}, label: 'Check the files', value: Check the files, Focused
+                                      StaticText, 0x10b362f80, {{39.0, 5845.0}, {150.0, 22.0}}, label: 'JumpBot-1.29.2.apk', value: JumpBot-1.29.2.apk, Focused
+                                      StaticText, 0x10b362e40, {{193.0, 5845.0}, {49.0, 22.0}}, label: '1.3 MB', value: 1.3 MB, Focused
+                                      Other, 0x10b363200, {{39.0, 5875.0}, {324.0, 64.0}}, Focused
+                                        StaticText, 0x10b363340, {{39.0, 5876.0}, {321.0, 61.0}}, label: 'SHA-256 22a18404030c05aa2209b9e6247429f93eef5e774d7a69adb01df8101e9bde79', value: SHA-256 22a1840403..., Focused
+                                      StaticText, 0x10b363e80, {{39.0, 5988.0}, {221.0, 22.0}}, label: 'JumpBot-Windows-1.29.2.zip', value: JumpBot-Windows-1...., Focused
+                                      StaticText, 0x10b3635c0, {{264.0, 5988.0}, {51.0, 22.0}}, label: '6.6 MB', value: 6.6 MB, Focused
+                                      Other, 0x10b363700, {{39.0, 6018.0}, {324.0, 64.0}}, Focused
+                                        StaticText, 0x10b363480, {{39.0, 6019.0}, {321.0, 61.0}}, label: 'SHA-256 26f05af8fdcc260661da207ea5d6a3018f868bb3fe63ec81a11d8057a6a2324d', value: SHA-256 26f05af8fd..., Focused
+                                      Other, 0x10b363c00, {{20.0, 6114.0}, {362.0, 217.0}}, Focused
+                                        StaticText, 0x10b361e00, {{20.0, 6116.0}, {362.0, 213.0}}, label: 'On Windows, open PowerShell where the file is and run Get-FileHash JumpBot-Windows-1.29.2.zip: the number must match. Android installs an update only over a Jump Bot signed with the same key (certificate SHA-256 f39e5b7f187a35594cc72ed317b7d828cc8c27665e60c8c2eead8d3240bc2682), so a changed copy cannot replace yours. “Update now” inside the app checks the same signature.', value: On Windows, open P..., Focused
+                                        Other, 0x10b3621c0, {{20.0, 6140.0}, {294.0, 45.0}}, Focused
+                                        Other, 0x10b362300, {{20.0, 6236.0}, {356.0, 45.0}}, Focused
+                                  Other, 0x10b362080, {{20.0, 6398.0}, {362.0, 5.0}}, label: 'separator', Focused, Disabled
+                                  Other, 0x10b361540, {{20.0, 6402.0}, {362.0, 175.0}}, label: 'content information', Focused
+                                    Other, 0x10b361680, {{20.0, 6438.0}, {362.0, 46.0}}, Focused
+                                      StaticText, 0x10b361040, {{20.0, 6440.0}, {361.0, 42.0}}, label: 'Jump Bot 1.29.2. Prices come from Kraken and Bybit EU; Jump Bot is not made by them.', value: Jump Bot 1.29.2. P..., Focused
+                                    Other, 0x10b3612c0, {{20.0, 6489.0}, {362.0, 46.0}}, Focused
+                                      StaticText, 0x10b361400, {{20.0, 6491.0}, {298.0, 19.0}}, label: 'Fonts: Archivo Black and Fira Sans, under the', value: Fonts: Archivo Bla..., Focused
+                                      Link, 0x10b361b80, {{20.0, 6491.0}, {356.0, 42.0}}, label: 'SIL Open Font License', Focused
+                                        StaticText, 0x10b3617c0, {{20.0, 6491.0}, {356.0, 42.0}}, label: 'SIL Open Font License', value: SIL Open Font Lice..., Focused
+                                      StaticText, 0x10b361a40, {{101.0, 6514.0}, {5.0, 19.0}}, label: '.', value: ., Focused
+                        Other, 0x10b361900, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10b362440, {{0.0, 0.0}, {402.0, 89.0}}
+                          Other, 0x10b356f80, {{0.0, 736.0}, {402.0, 138.0}}
+                        Other, 0x10b3570c0, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 10 pages', value: 0%
+                          Other, 0x10b357340, {{396.0, 65.0}, {3.0, 62.3}}
+                        Other, 0x10b357480, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                          Other, 0x10b3575c0, {{65.0, 868.0}, {272.0, 3.0}}
+                        Other, 0x10b357700, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 10 pages', value: 0%
+                          Other, 0x10b357840, {{396.0, 65.0}, {3.0, 62.3}}
+                        Other, 0x10b357e80, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                          Other, 0x10b357d40, {{65.0, 868.0}, {272.0, 3.0}}
+                  Other, 0x10b357980, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x10b357c00, {{334.3, 868.0}, {7.0, 3.0}}
+                  Other, 0x10b357ac0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x10b357200, {{334.3, 868.0}, {7.0, 3.0}}
+            Other, 0x10b35c000, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'CapsuleViewController'
+              Other, 0x10b35c140, {{0.0, 776.0}, {402.0, 98.0}}
+                Other, 0x10b35c280, {{0.0, 776.0}, {402.0, 98.0}}
+                  Other, 0x10b35c3c0, {{0.0, 776.0}, {402.0, 98.0}}
+                    Other, 0x10b35c500, {{0.0, 776.0}, {402.0, 98.0}}
+                      Other, 0x10b35c640, {{0.0, 776.0}, {402.0, 98.0}}
+                        Other, 0x10b35c780, {{0.0, 776.0}, {402.0, 98.0}}
+                          Other, 0x10b35c8c0, {{0.0, 776.0}, {402.0, 98.0}}
+                      Other, 0x10b35ca00, {{0.0, 776.0}, {402.0, 98.0}}
+                        Other, 0x10b35cb40, {{0.0, 776.0}, {402.0, 98.0}}
+                Other, 0x10b35cc80, {{34.0, 792.0}, {48.0, 48.0}}
+                  Other, 0x10b35cdc0, {{34.0, 792.0}, {48.0, 48.0}}
+                    Button, 0x10b35cf00, {{34.0, 792.0}, {48.0, 48.0}}, identifier: 'BackButton', label: 'Back', Disabled
+                Other, 0x10b35d040, {{90.0, 792.0}, {222.0, 48.0}}
+                  Other, 0x10b35d180, {{90.0, 792.0}, {222.0, 48.0}}
+                    Other, 0x10b35d2c0, {{90.0, 792.0}, {222.0, 48.0}}
+                      Other, 0x10b35d400, {{90.0, 792.0}, {222.0, 48.0}}, identifier: 'CapsuleNavigationBar?isSelected=true&isDistractionControlOverlayUp=false', Selected
+                        Button, 0x10b35d540, {{90.0, 792.0}, {48.0, 48.0}}, identifier: 'MoreMenuButton', label: 'Page Menu'
+                          StaticText, 0x10b35d680, {{90.0, 792.0}, {0.0, 0.0}}
+                        TextField, 0x10b35d7c0, {{140.0, 806.0}, {128.3, 20.3}}, identifier: 'TabBarItemTitle', label: 'Address', value: ‎jump-bot.pages.dev
+                        Button, 0x10b35d900, {{281.3, 805.3}, {17.7, 21.7}}, identifier: 'ReloadButton', label: 'refresh'
+                Other, 0x10b35da40, {{320.0, 792.0}, {48.0, 48.0}}
+                  Other, 0x10b35db80, {{320.0, 792.0}, {48.0, 48.0}}
+                    Button, 0x10b35dcc0, {{320.0, 792.0}, {48.0, 48.0}}, identifier: 'TabOverviewButton', label: 'Tabs'
+      Other, 0x10b35de00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10b35df40, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Popover, 0x10b35e080, {{13.0, 305.0}, {375.0, 560.0}}
+          Other, 0x10b35e1c0, {{13.0, 305.0}, {375.0, 560.0}}
+            Other, 0x10b35e300, {{13.0, 305.0}, {375.0, 560.0}}
+              Other, 0x10b35e440, {{13.0, 305.0}, {375.0, 560.0}}
+                Other, 0x10b35e580, {{13.0, 305.0}, {375.0, 560.0}}
+                  Other, 0x10b35e6c0, {{13.0, 305.0}, {375.0, 560.0}}
+                    Other, 0x10b35e800, {{13.0, 305.0}, {0.0, 0.0}}
+                      Other, 0x10b35e940, {{13.0, 305.0}, {375.0, 560.0}}
+                        Other, 0x10b35ea80, {{13.0, 305.0}, {375.0, 560.0}}
+                          Other, 0x10b35ebc0, {{13.0, 305.0}, {375.0, 560.0}}
+                            Other, 0x10b35ed00, {{13.0, 305.0}, {375.0, 560.0}}
+                              Other, 0x10b35ee40, {{13.0, 305.0}, {375.0, 560.0}}, identifier: 'ActivityListView'
+                                Other, 0x10b35ef80, {{13.0, 305.0}, {375.0, 560.0}}, identifier: 'ShareSheet.RemoteContainerView'
+                                  Other, 0x10b35f0c0, {{13.0, 305.0}, {375.0, 560.0}}
+                                    Other, 0x10b35f200, {{13.0, 305.0}, {375.0, 560.0}}
+    Window, 0x10b35f340, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10b35f480, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10b35f5c0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10b370c80, pid: 3708, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x10b35f700, pid: 3708, label: 'Safari'
+  }

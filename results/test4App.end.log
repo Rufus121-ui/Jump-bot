@@ -1,0 +1,70 @@
+plication 'com.apple.webapp'
+    t =   223.70s         Find the Application 'com.apple.webapp'
+    t =   224.38s     Wait for com.apple.webapp to idle
+    t =   226.86s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH[c] "Home"'
+    t =   227.22s Find the Any (Element at index 0)
+    t =   227.56s Tap Application 'com.apple.webapp'[0.00, 0.00] -> (52.5, 799.0)
+    t =   227.56s     Wait for com.apple.webapp to idle
+    t =   227.57s     Find the Application 'com.apple.webapp'
+    t =   227.69s     Check for interrupting elements affecting "Web" Application
+    t =   227.85s     Synthesize event
+    t =   227.86s         Find the Application 'com.apple.webapp'
+    t =   227.97s         Find the Application 'com.apple.webapp'
+    t =   228.08s         Find the Application 'com.apple.webapp'
+    t =   228.54s     Wait for com.apple.webapp to idle
+    t =   230.27s Pressing Home button
+    t =   250.82s Checking existence of `"Jump Bot" Icon`
+    t =   251.57s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   251.58s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   251.61s Find the "Jump Bot" Icon
+    t =   251.66s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   251.67s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   251.85s Checking existence of `"Jump Bot" Icon`
+    t =   251.91s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   251.91s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   251.92s Find the "Jump Bot" Icon
+    t =   251.98s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   251.99s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   252.01s Checking existence of `"Jump Bot" Icon`
+    t =   252.07s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   252.07s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   252.08s Find the "Jump Bot" Icon
+    t =   252.15s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   252.15s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   252.17s Checking existence of `"Jump Bot" Icon`
+    t =   252.22s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   252.23s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   252.23s Find the "Jump Bot" Icon
+    t =   252.28s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   252.28s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   252.30s Tap "Jump Bot" Icon
+    t =   252.30s     Wait for com.apple.springboard to idle
+    t =   252.31s     Find the "Jump Bot" Icon
+    t =   252.36s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   252.37s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   252.37s     Check for interrupting elements affecting "Jump Bot" Icon
+    t =   252.47s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   252.47s Ignoring failure to get hierarchy for remote element in process 8615 (Error getting main window kAXErrorServerNotFound)
+    t =   252.48s     Synthesize event
+    t =   254.48s     Wait for com.apple.springboard to idle
+    t =   266.35s Tear Down
+Test Case '-[PhoneTests.PhoneTests test4App]' passed (269.690 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 14:29:20.737.
+	 Executed 1 test, with 0 failures (0 unexpected) in 269.690 (269.730) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 14:29:20.738.
+	 Executed 1 test, with 0 failures (0 unexpected) in 269.690 (269.732) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 14:29:20.739.
+	 Executed 1 test, with 0 failures (0 unexpected) in 269.690 (269.735) seconds
+2026-12-23 14:29:22.749 xcodebuild[12984:44096] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 14:29:22.797 xcodebuild[12984:44096] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 14:29:22.844 xcodebuild[12984:44096] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 14:29:23.263 xcodebuild[12984:44096] [MT] IDETestOperationsObserverDebug: 288.604 elapsed -- Testing started completed.
+2026-12-23 14:29:23.263 xcodebuild[12984:44096] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 14:29:23.264 xcodebuild[12984:44096] [MT] IDETestOperationsObserverDebug: 288.604 sec, +288.604 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_14-24-34-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

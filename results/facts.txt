@@ -1,0 +1,74 @@
+   0.0 == -[PhoneTests test8Start]
+  14.3 ok       Start bot
+  40.1 pressed  Start bot  at 201,265  (340 x 57)
+  41.3 ok       Stop buying
+  44.4 pressed  Stop buying  at 201,265  (340 x 57)
+  45.5 ok       Start bot
+  49.6 pressed  Start bot  at 201,265  (340 x 57)
+  50.8 ok       Stop buying
+  51.9 picture start-slow
+   0.0 == -[PhoneTests test5Demo]
+   1.9 ok       Market
+  10.3 pressed  Kraken  at 334,92  (108 x 40)
+  13.8 picture demo-1-choose
+  19.9 pressed  Demo  at 201,644  (366 x 70)
+  23.4 picture demo-2-on
+  31.4 pressed  Start bot  at 201,512  (340 x 57)
+  34.9 picture demo-3-started
+  39.4 picture demo-5-bought
+  62.0 picture demo-6-later
+  66.5 MISSING  Bought
+  82.1 picture demo-7-trade
+   0.0 == -[PhoneTests test3Install]
+   4.3 ok       Put it on your iPhone
+   7.3 picture get-0-site
+  12.2 picture get-1-steps
+  15.8 NOTHING TO PRESS  Close
+  20.5 NOTHING TO PRESS  More
+  25.1 pressed  Page Menu  at 114,816  (48 x 48)
+  28.5 picture get-2-lines
+  34.0 Share at (82.3333333333333, 330.0, 250.0, 42.0)
+  42.1 picture get-3-share
+  56.1 pressed  View More at (291.6666666666667, 730.6666666666665, 82.0, 134.33333333333337)
+  60.4 picture get-4-list-1
+  70.9 Add to Home Screen at (16.0, 612.0, 370.0, 50.33333333333337)
+  78.2 picture get-5-add
+ 119.4 pressed  Add  at 354,100  (56 x 36)
+ 126.3 picture get-6-after
+   0.0 == -[PhoneTests test4App]
+  10.0 picture app-1-opening
+  11.4 picture app-2-opening
+  17.6 picture app-3-open
+  17.6 com.apple.webapp: state 4
+  17.6 com.apple.WebApp: state 1
+  17.7 com.apple.WebKit.WebApp: state 1
+  17.7 com.apple.mobilesafari: state 2
+ 177.4 ok       Start bot
+ 188.0 picture app-3-up
+ 201.8 pressed  Start bot  at 201,533  (340 x 57)
+ 203.3 ok       Stop buying
+ 204.2 picture app-4-on
+ 210.5 tab      Market  at 126,800  (75 x 52)
+ 213.4 picture app-5-1-Market
+ 215.8 tab      Coins  at 201,799  (76 x 52)
+ 218.0 picture app-5-2-Coins
+ 221.0 tab      History  at 276,799  (75 x 52)
+ 222.9 picture app-5-3-History
+ 224.5 tab      Settings  at 350,799  (75 x 52)
+ 226.7 picture app-5-4-Settings
+ 228.6 tab      Home  at 52,799  (75 x 52)
+ 259.7 picture app-6-back
+ 266.1 picture app-6-back-later
+   0.0 == -[PhoneTests test9Light]
+   7.4 ok       Settings
+  13.4 picture light-app-home
+  16.1 tab      Settings  at 350,799  (75 x 52)
+  17.8 picture light-app-settings
+   0.0 == -[PhoneTests testBOffline]
+  21.9 ok       Settings
+  35.4 picture off-1-opens
+  38.0 pressed  Change where prices come from  at 335,92  (106 x 40)
+  42.2 pressed  Demo  at 201,708  (366 x 70)
+  51.6 pressed  Start bot  at 201,423  (340 x 57)
+  69.8 ok       the demo works, the bot asks
+  70.6 picture off-2-demo
