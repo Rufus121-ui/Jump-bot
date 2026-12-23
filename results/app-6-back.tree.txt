@@ -1,0 +1,17 @@
+Attributes: Application, 0x10ec9f010, pid: 35889, label: 'Web'
+Element subtree:
+ →Application, 0x10ec9f010, pid: 35889, label: 'Web'
+    Window (Main), 0x10ecbb130, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10ecbad10, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10ec7a720, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10ec75d40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10ec670c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10ec61c90, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10ec9f430, {{0.0, 0.0}, {804.0, 1748.0}}
+Path to element:
+ →Application, 0x10ec9f010, pid: 35889, label: 'Web'
+Query chain:
+ →Find: Application 'com.apple.webapp'
+  Output: {
+    Application, 0x10eeb2c00, pid: 35889, label: 'Web'
+  }

@@ -1,0 +1,35 @@
+   0.0 == -[PhoneTests test3Install]
+  10.0 ok       Put it on your iPhone
+  13.1 picture get-0-site
+  22.6 picture get-1-steps
+  29.3 NOTHING TO PRESS  Close
+  41.6 pressed  More  at 344,816  (48 x 48)
+  46.6 picture get-2-more
+  69.4 Share at (118.0, 521.0, 250.0, 42.0)
+  80.8 picture get-3-share
+ 160.6 picture get-4-list-1
+ 220.3 Add to Home Screen at (16.0, 565.0, 370.0, 50.33333333333337)
+ 234.2 picture get-5-add
+ 295.2 pressed  Add  at 354,110  (56 x 36)
+ 305.7 picture get-6-after
+   0.0 == -[PhoneTests test4App]
+  40.7 picture app-1-opening
+  43.4 picture app-2-opening
+  52.9 picture app-3-open
+  53.4 com.apple.webapp: state 4
+  53.4 com.apple.WebApp: state 1
+  53.4 com.apple.WebKit.WebApp: state 1
+  53.4 com.apple.mobilesafari: state 2
+ 101.6 pressed  Start bot  at 201,542  (340 x 57)
+ 109.0 picture app-4-on
+ 113.7 tab      Market  at 126,799  (75 x 52)
+ 118.5 picture app-5-1-Market
+ 126.0 tab      Coins  at 201,799  (76 x 52)
+ 129.3 picture app-5-2-Coins
+ 144.1 tab      History  at 276,799  (75 x 52)
+ 147.1 picture app-5-3-History
+ 149.6 tab      Settings  at 350,799  (75 x 52)
+ 152.2 picture app-5-4-Settings
+ 157.3 tab      Home  at 52,799  (75 x 52)
+ 162.3 NOTHING TO PRESS  Start bot
+ 198.8 picture app-6-back
