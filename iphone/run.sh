@@ -56,4 +56,5 @@ if [ -n "${DRIVE:-}" ]; then
   note "drive.py: exit $?"
 fi
 ls -la "$OUT" >> "$OUT/run.txt"
+xcrun simctl shutdown all > /dev/null 2>&1      # or GitHub waits minutes for it
 exit 0

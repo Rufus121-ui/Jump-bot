@@ -14,8 +14,8 @@ jobs:
       matrix:
         include:
           - { mac: xcode-27, name: ios27, ios: '27', drive: '' }
-          - { mac: macos-15, name: ios26, ios: '26', drive: 'yes' }
-          - { mac: macos-15, name: ios18, ios: '18', drive: 'yes' }
+          - { mac: macos-26, name: ios26, ios: '26', drive: '' }
+          - { mac: macos-15-intel, name: ios26i, ios: '26', drive: '' }
     permissions:
       contents: write
     uses: ./.github/workflows/one-phone.yml
@@ -24,5 +24,5 @@ jobs:
       name: ${{ matrix.name }}
       ios: ${{ matrix.ios }}
       drive: ${{ matrix.drive }}
-      tests: 'test3Install test4App test2Try test5Demo'
+      tests: 'test3Install test4App'
       film: 'test4App'

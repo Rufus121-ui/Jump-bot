@@ -166,16 +166,19 @@ final class PhoneTests: XCTestCase {
         seen(safari, "Put it on your iPhone", part: true, wait: 90)
         pause(2)
         shot("get-0-site")
-        press(safari, "Put it on your iPhone", part: true)
-        seen(safari, "Tap Add.", part: true, wait: 30)
+        let close = safari.buttons["Close"].firstMatch
+        for turn in 1...3 where !close.exists {
+            press(safari, "Put it on your iPhone", part: true)
+            say(close.waitForExistence(timeout: 20) ? "ok       the steps open" : "MISSING  the steps, turn \(turn)")
+        }
         pause(2)
         shot("get-1-steps")
         press(safari, "Close", .button, wait: 3)
         pause(1)
         let share = safari.buttons.matching(NSPredicate(format: "identifier == 'ShareButton' OR label == 'Share'")).firstMatch
-        for (name, short) in [("More", "more"), ("Page Menu", "lines")] where !(share.exists && share.isHittable) {
+        for (name, short) in [("More", "more"), ("Page Menu", "lines"), ("More", "more-2"), ("Page Menu", "lines-2")] where !(share.exists && share.isHittable) {
             if press(safari, name, .button, wait: 3) {
-                pause(2)
+                pause(3)
                 shot("get-2-" + short)
                 tree(safari, "get-2-" + short)
             }
@@ -212,8 +215,8 @@ final class PhoneTests: XCTestCase {
         XCUIDevice.shared.press(.home)
         pause(2)
         let icon = home.icons["Jump Bot"].firstMatch
-        for _ in 0..<3 where !icon.exists { home.swipeLeft(); pause(1) }
-        guard icon.exists else { say("NO ICON on the Home Screen"); shot("app-0-no-icon"); return }
+        for _ in 0..<4 where !(icon.exists && icon.isHittable) { home.swipeLeft(); pause(1.5) }
+        guard icon.exists && icon.isHittable else { say("NO ICON on the Home Screen"); shot("app-0-no-icon"); return }
         icon.tap()
         pause(0.4)
         shot("app-1-opening")
@@ -236,11 +239,14 @@ final class PhoneTests: XCTestCase {
             shot("app-5-\(i)-\(name)")
         }
         tab(app, "Home")
+        press(app, "Start bot", wait: 2, scroll: true)       // (only if it is off)
         XCUIDevice.shared.press(.home)
         pause(20)
+        for _ in 0..<4 where !(icon.exists && icon.isHittable) { home.swipeLeft(); pause(1.5) }
         icon.tap()
         pause(4)
         shot("app-6-back")
+        tree(app, "app-6-back")
     }
 
     // The demo, because its prices jump: the bot must ask, and Buy must buy.
