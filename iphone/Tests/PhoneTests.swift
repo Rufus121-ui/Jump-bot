@@ -64,15 +64,38 @@ final class PhoneTests: XCTestCase {
         app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y))
     }
 
+    /* Brings a part of the page between the app's top bar and its bottom bar. */
+    func reveal(_ app: XCUIApplication, _ element: XCUIElement) {
+        let height = app.frame.height
+        for _ in 0..<14 {
+            let y = element.frame.midY
+            if y > 150 && y < height - 190 { return }
+            let way = max(-0.4, min(0.4, (Double(y) - Double(height) * 0.45) / Double(height)))
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: way > 0 ? 0.72 : 0.3))
+            from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: (way > 0 ? 0.72 : 0.3) - way)))
+            pause(1)
+        }
+    }
+
     @discardableResult
-    func press(_ app: XCUIApplication, _ label: String, _ type: XCUIElement.ElementType = .any, part: Bool = false, wait: Double = 15, long: Double = 0) -> Bool {
+    func press(_ app: XCUIApplication, _ label: String, _ type: XCUIElement.ElementType = .any, part: Bool = false, wait: Double = 15, long: Double = 0, scroll: Bool = false) -> Bool {
         let element = find(app, label, type, part: part)
         guard element.waitForExistence(timeout: wait) else { say("NOTHING TO PRESS  " + label); return false }
+        if scroll { reveal(app, element) }
         let frame = element.frame
         let middle = at(app, frame.midX, frame.midY)
         if long > 0 { middle.press(forDuration: long) } else { middle.tap() }
         say(String(format: "pressed  %@  at %.0f,%.0f  (%.0f x %.0f)", label, frame.midX, frame.midY, frame.width, frame.height))
         return true
+    }
+
+    /* A line in one of the system's lists: a button, a cell or its words, but never a picture that happens to have the same name. */
+    func row(_ app: XCUIApplication, _ label: String) -> XCUIElement? {
+        for type in [XCUIElement.ElementType.button, .cell, .staticText] {
+            let one = find(app, label, type)
+            if one.exists && one.isHittable { return one }
+        }
+        return nil
     }
 
     func drag(_ app: XCUIApplication, up: Bool = true, by: Double = 0.45) {
@@ -111,10 +134,10 @@ final class PhoneTests: XCTestCase {
         shot("try-1-first")
         tree(safari, "try-1-first")
         // a slow finger: more than a second on the button
-        press(safari, "Start bot", long: 1.3)
+        press(safari, "Start bot", long: 1.3, scroll: true)
         pause(1)
         shot("try-2-pressed")
-        if !seen(safari, "Stop buying", wait: 5) { press(safari, "Start bot"); seen(safari, "Stop buying", wait: 10) }
+        if !seen(safari, "Stop buying", wait: 5) { press(safari, "Start bot", scroll: true); seen(safari, "Stop buying", wait: 10) }
         pause(3)
         shot("try-3-on")
         drag(safari); shot("try-4-home-lower")
@@ -139,45 +162,41 @@ final class PhoneTests: XCTestCase {
     }
 
     func test3Install() {
-        open(site + "try/#get")
+        open(site)                                   // away from the app first, so that its page is opened anew
         pause(6)
+        open(site + "try/#get")
+        pause(8)
         shot("get-1-steps")
-        tree(safari, "get-1-steps")
-        // Safari's own bar: the three dots (new iPhones) or Share itself
-        var opened = false
-        for name in ["More", "Page Menu", "Share"] where !opened { opened = press(safari, name, .button, wait: 3) }
-        pause(2)
-        shot("get-2-safari-menu")
-        tree(safari, "get-2-safari-menu")
-        if !find(safari, "Add to Home Screen").exists {
-            press(safari, "Share", .button, wait: 3)
-            pause(3)
-            shot("get-3-share")
-            tree(safari, "get-3-share")
-        }
-        for i in 1...4 {
-            let row = find(safari, "Add to Home Screen")
-            if row.exists && row.isHittable { break }
-            if i == 1, find(safari, "View More").exists {
-                press(safari, "View More")
+        press(safari, "Close", .button, wait: 3)
+        pause(1)
+        let share = safari.buttons.matching(NSPredicate(format: "identifier == 'ShareButton' OR label == 'Share'")).firstMatch
+        for (name, short) in [("More", "more"), ("Page Menu", "lines")] where !(share.exists && share.isHittable) {
+            if press(safari, name, .button, wait: 3) {
                 pause(2)
-                shot("get-4-more")
-            } else {
-                drag(safari, by: 0.35)
+                shot("get-2-" + short)
+                tree(safari, "get-2-" + short)
             }
         }
-        shot("get-5-list")
-        press(safari, "Add to Home Screen", wait: 5)
-        pause(3)
-        shot("get-6-add")
-        tree(safari, "get-6-add")
-        press(safari, "Add", .button, wait: 8)
+        guard share.waitForExistence(timeout: 3) else { say("NO SHARE"); shot("get-3-no-share"); tree(safari, "get-3-no-share"); return }
+        say("Share at \(share.frame)")
+        share.tap()
         pause(4)
-        shot("get-7-after")
-        XCUIDevice.shared.press(.home)
+        shot("get-3-share")
+        tree(safari, "get-3-share")
+        for i in 1...5 where row(safari, "Add to Home Screen") == nil {
+            if let more = row(safari, "View More") ?? row(safari, "More") { say("pressed  \(more.label)"); more.tap(); pause(2) } else { drag(safari, by: 0.4) }
+            shot("get-4-list-\(i)")
+        }
+        guard let line = row(safari, "Add to Home Screen") else { say("NO Add to Home Screen"); tree(safari, "get-4-none"); return }
+        say("Add to Home Screen at \(line.frame)")
+        line.tap()
         pause(3)
-        shot("get-8-home-screen")
-        tree(home, "get-8-home-screen")
+        shot("get-5-add")
+        tree(safari, "get-5-add")
+        press(safari, "Add", .button, wait: 8)
+        pause(5)
+        shot("get-6-after")
+        tree(home, "get-6-after")
     }
 
     func test4App() {
@@ -194,13 +213,13 @@ final class PhoneTests: XCTestCase {
         pause(6)
         shot("app-3-open")
         var app = home
-        for id in ["com.apple.webapp", "com.apple.WebApp"] {
+        for id in ["com.apple.webapp", "com.apple.WebApp", "com.apple.WebKit.WebApp", "com.apple.mobilesafari"] {
             let one = XCUIApplication(bundleIdentifier: id)
             say("\(id): state \(one.state.rawValue)")
-            if one.state == .runningForeground { app = one }
+            if app === home && one.state == .runningForeground { app = one }
         }
         tree(app, "app-3-open")
-        press(app, "Start bot", wait: 10)
+        press(app, "Start bot", wait: 10, scroll: true)
         pause(3)
         shot("app-4-on")
         for (i, name) in tabs.enumerated() where i > 0 {
@@ -227,7 +246,7 @@ final class PhoneTests: XCTestCase {
         press(safari, "Demo", part: true, wait: 5)
         pause(3)
         shot("demo-2-on")
-        if find(safari, "Start bot").exists { press(safari, "Start bot"); pause(2) }
+        if find(safari, "Start bot").exists { press(safari, "Start bot", scroll: true); pause(2) }
         shot("demo-3-started")
         let skip = find(safari, "Skip")
         say(skip.waitForExistence(timeout: 240) ? "ok       the bot asks" : "MISSING  no question in 4 minutes")
@@ -261,5 +280,18 @@ final class PhoneTests: XCTestCase {
         for name in ["Done", "selected"] where safari.buttons[name].exists { safari.buttons[name].tap(); break }
         pause(2)
         shot("type-3-after")
+    }
+
+    // The same in light colours.
+    func test7Light() {
+        XCUIDevice.shared.appearance = .light
+        open(site + "try/")
+        seen(safari, "Settings", part: true, wait: 40)
+        pause(4)
+        shot("light-1-home")
+        tab(safari, "Market"); shot("light-2-market")
+        tab(safari, "Settings"); shot("light-3-settings")
+        XCUIDevice.shared.appearance = .dark
+        pause(2)
     }
 }

@@ -27,20 +27,24 @@ if ! xcodebuild build-for-testing -project Phone.xcodeproj -scheme Phone -destin
 fi
 note "built"
 
+# While a test runs: which apps the phone has open (the app on the Home Screen has a name of its own).
+watch() { while true; do xcrun simctl spawn "$UDID" launchctl list 2> /dev/null | grep -i UIKitApplication | awk '{print $3}'; sleep 4; done; }
 one() {
-  xcrun simctl io "$UDID" recordVideo --codec h264 --force "$OUT/$1.mov" > /dev/null 2>&1 &
-  local film=$!
-  sleep 2
+  local film="" seen
+  case " ${FILM:-} " in *" $1 "*) xcrun simctl io "$UDID" recordVideo --codec h264 --force "$OUT/$1.mov" > /dev/null 2>&1 & film=$!; sleep 2;; esac
+  watch > "$LOGS/$1.apps" & seen=$!
   xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination "id=$UDID" -derivedDataPath dd \
     -only-testing "PhoneTests/PhoneTests/$1" > "$LOGS/$1.log" 2>&1
   note "$1: exit $?"
-  kill -INT "$film"
-  wait "$film" 2> /dev/null
+  if [ -n "$film" ]; then kill -INT "$film"; wait "$film" 2> /dev/null; fi
+  kill "$seen"; wait "$seen" 2> /dev/null
+  echo "apps: $(sort -u "$LOGS/$1.apps" | sed 's/UIKitApplication://' | cut -d'[' -f1 | sort -u | tr '\n' ' ')" >> "$OUT/run.txt"
   grep -E "error:|Assertion|crashed" "$LOGS/$1.log" | sort -u | cut -c1-300 | head -10 >> "$OUT/run.txt"
-  tail -c 40000 "$LOGS/$1.log" > "$OUT/$1.end.log"
+  tail -c 6000 "$LOGS/$1.log" > "$OUT/$1.end.log"
 }
 for test in ${TESTS:-$(grep -oE "func test[A-Za-z0-9]+" Tests/PhoneTests.swift | cut -c6-)}; do one "$test"; done
 
+safaridriver --version >> "$OUT/run.txt" 2>&1
 sudo safaridriver --enable >> "$OUT/run.txt" 2>&1
 python3 drive.py "$OUT" "$UDID" "$IOS" > "$OUT/drive.txt" 2>&1
 note "drive.py: exit $?"

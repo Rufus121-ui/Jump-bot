@@ -13,8 +13,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { mac: macos-26, name: ios26 }
-          - { mac: xcode-27, name: ios27 }
+          - { mac: xcode-27, name: ios27, ios: '27' }
+          - { mac: macos-26-intel, name: ios26, ios: '26' }
+          - { mac: macos-15-intel, name: ios18, ios: '18' }
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 50
     steps:
@@ -22,6 +23,10 @@ jobs:
         with:
           persist-credentials: false
       - run: bash iphone/run.sh
+        env:
+          IOS_WANTED: ${{ matrix.ios }}
+          TESTS: test3Install test4App
+          FILM: test3Install test4App
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

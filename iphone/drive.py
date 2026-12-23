@@ -88,8 +88,16 @@ const q = (s) => document.querySelector(s), t = (s) => { const n = q(s); return 
 return { feed: t('#feedText'), bot: t('#botState'), run: t('#runBtn'), banner: t('#banner'), dip: t('#dipCard') || t('#dip'), toast: t('#toast'), errors: window.__errors || null };
 '''
 try:
-    session = call('POST', '/session', {'capabilities': {'alwaysMatch': {
-        'browserName': 'Safari', 'platformName': 'iOS', 'safari:useSimulator': True, 'safari:deviceUDID': PHONE}}}, 400)['sessionId']
+    plain = {'browserName': 'Safari', 'platformName': 'iOS', 'safari:useSimulator': True}
+    for more in [{'safari:deviceUDID': PHONE}, {'safari:deviceType': 'iPhone', 'safari:platformVersion': IOS}, {'safari:deviceType': 'iPhone'}, {}]:
+        try:
+            session = call('POST', '/session', {'capabilities': {'alwaysMatch': {**plain, **more}}}, 400)['sessionId']
+            say('driver', json.dumps(more))
+            break
+        except RuntimeError as error:
+            say('driver refused', json.dumps(more) + ' ' + str(error)[:220])
+    if not session:
+        raise RuntimeError('no session')
 
     go(SITE)
     time.sleep(3)
