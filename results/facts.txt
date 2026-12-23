@@ -1,0 +1,22 @@
+   0.0 == -[PhoneTests testHStrip]
+  22.0 pressed  More  at 344,816  (48 x 48)
+  48.9 pressed  Add  at 354,110  (56 x 36)
+  69.6 ok       Settings
+  76.4 picture strip-U-1-opened-light
+  83.9 picture strip-U-2-now-dark
+  91.7 picture strip-U-3-light-again
+ 114.1 picture strip-U-4-back-light
+ 137.2 pressed  More  at 344,816  (48 x 48)
+ 163.4 pressed  Add  at 354,110  (56 x 36)
+ 186.8 ok       Settings
+ 193.1 picture strip-V-1-opened-light
+ 200.5 picture strip-V-2-now-dark
+ 207.5 picture strip-V-3-light-again
+ 229.6 picture strip-V-4-back-light
+ 252.6 pressed  More  at 344,816  (48 x 48)
+ 277.8 pressed  Add  at 354,110  (56 x 36)
+ 306.6 ok       Settings
+ 313.0 picture strip-W-1-opened-light
+ 319.8 picture strip-W-2-now-dark
+ 326.7 picture strip-W-3-light-again
+ 349.3 picture strip-W-4-back-light

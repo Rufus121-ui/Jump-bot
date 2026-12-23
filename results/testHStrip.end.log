@@ -1,0 +1,104 @@
+(First Match)
+    t =   269.13s Checking existence of `Button (First Match)`
+    t =   269.27s Checking existence of `Cell (First Match)`
+    t =   269.40s Find the Cell (First Match)
+    t =   269.54s Checking existence of `Button (First Match)`
+    t =   269.67s Checking existence of `Cell (First Match)`
+    t =   269.81s Find the Cell (First Match)
+    t =   269.95s Checking existence of `Button (First Match)`
+    t =   270.10s Checking existence of `Cell (First Match)`
+    t =   270.24s Find the Cell (First Match)
+    t =   270.37s Tap "actionGroupCell" Cell
+    t =   270.37s     Wait for com.apple.mobilesafari to idle
+    t =   270.38s     Find the "actionGroupCell" Cell
+    t =   270.51s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =   270.60s     Synthesize event
+    t =   271.04s     Wait for com.apple.mobilesafari to idle
+    t =   276.42s Waiting 15.0s for Button (First Match) to exist
+    t =   277.47s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   277.49s         Checking existence of `Button (First Match)`
+    t =   277.73s Find the Button (First Match)
+    t =   277.89s Tap Application 'com.apple.mobilesafari'[0.00, 0.00] -> (354.0, 110.0)
+    t =   277.89s     Wait for com.apple.mobilesafari to idle
+    t =   277.89s     Find the Application 'com.apple.mobilesafari'
+    t =   277.99s     Check for interrupting elements affecting "Safari" Application
+    t =   278.13s     Synthesize event
+    t =   278.14s         Find the Application 'com.apple.mobilesafari'
+    t =   278.23s         Find the Application 'com.apple.mobilesafari'
+    t =   278.33s         Find the Application 'com.apple.mobilesafari'
+    t =   278.76s     Wait for com.apple.mobilesafari to idle
+    t =   286.80s Pressing Home button
+    t =   290.28s Checking existence of `"Strip W" Icon`
+    t =   290.41s Find the "Strip W" Icon
+    t =   290.49s Swipe left Application 'com.apple.springboard'
+    t =   290.49s     Wait for com.apple.springboard to idle
+    t =   290.49s     Find the Application 'com.apple.springboard'
+    t =   290.56s     Check for interrupting elements affecting " " Application
+    t =   290.64s     Synthesize event
+    t =   291.08s     Wait for com.apple.springboard to idle
+    t =   293.04s Checking existence of `"Strip W" Icon`
+    t =   293.12s Find the "Strip W" Icon
+    t =   293.25s Checking existence of `"Strip W" Icon`
+    t =   293.38s Find the "Strip W" Icon
+    t =   293.50s Checking existence of `"Strip W" Icon`
+    t =   293.59s Find the "Strip W" Icon
+    t =   293.68s Checking existence of `"Strip W" Icon`
+    t =   293.79s Find the "Strip W" Icon
+    t =   293.89s Tap "Strip W" Icon
+    t =   293.89s     Wait for com.apple.springboard to idle
+    t =   293.89s     Find the "Strip W" Icon
+    t =   293.98s     Check for interrupting elements affecting "Strip W" Icon
+    t =   294.02s     Synthesize event
+    t =   294.55s     Wait for com.apple.springboard to idle
+    t =   295.08s Waiting 240.0s for Any (First Match) to exist
+    t =   296.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   296.17s         Checking existence of `Any (First Match)`
+    t =   301.29s         Capturing element debug description
+    t =   302.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   302.17s         Checking existence of `Any (First Match)`
+    t =   313.97s Setting appearance mode to Dark
+    t =   314.44s     Wait for com.apple.webapp to idle
+    t =   320.76s Setting appearance mode to Light
+    t =   321.08s     Wait for com.apple.webapp to idle
+    t =   327.63s Setting appearance mode to Dark
+    t =   328.12s     Wait for com.apple.webapp to idle
+    t =   332.74s Pressing Home button
+    t =   336.23s Setting appearance mode to Light
+    t =   336.34s     Wait for com.apple.springboard to idle
+    t =   340.35s Checking existence of `"Strip W" Icon`
+    t =   340.48s Find the "Strip W" Icon
+    t =   340.57s Checking existence of `"Strip W" Icon`
+    t =   340.63s Find the "Strip W" Icon
+    t =   340.71s Checking existence of `"Strip W" Icon`
+    t =   340.77s Find the "Strip W" Icon
+    t =   340.84s Checking existence of `"Strip W" Icon`
+    t =   340.90s Find the "Strip W" Icon
+    t =   340.97s Checking existence of `"Strip W" Icon`
+    t =   341.04s Find the "Strip W" Icon
+    t =   341.10s Tap "Strip W" Icon
+    t =   341.10s     Wait for com.apple.springboard to idle
+    t =   341.11s     Find the "Strip W" Icon
+    t =   341.17s     Check for interrupting elements affecting "Strip W" Icon
+    t =   341.22s     Synthesize event
+    t =   341.86s     Wait for com.apple.springboard to idle
+    t =   350.30s Pressing Home button
+    t =   353.82s Setting appearance mode to Dark
+    t =   354.05s     Wait for com.apple.springboard to idle
+    t =   354.27s Tear Down
+Test Case '-[PhoneTests.PhoneTests testHStrip]' passed (355.119 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 17:44:56.878.
+	 Executed 1 test, with 0 failures (0 unexpected) in 355.119 (355.121) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 17:44:56.878.
+	 Executed 1 test, with 0 failures (0 unexpected) in 355.119 (355.122) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 17:44:56.879.
+	 Executed 1 test, with 0 failures (0 unexpected) in 355.119 (355.124) seconds
+2026-12-23 17:45:01.032 xcodebuild[8401:28625] [MT] IDETestOperationsObserverDebug: 396.679 elapsed -- Testing started completed.
+2026-12-23 17:45:01.033 xcodebuild[8401:28625] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 17:45:01.033 xcodebuild[8401:28625] [MT] IDETestOperationsObserverDebug: 396.680 sec, +396.680 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_17-38-23-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
