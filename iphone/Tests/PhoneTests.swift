@@ -318,25 +318,24 @@ final class PhoneTests: XCTestCase {
     // The strip with the clock above an app from the Home Screen: which of four small pages (strip/, served by run.sh) has the right colour there,
     // when it opens in light, when the phone goes dark while it is open, and when it is light again as you come back?
     func testFStrip() {
-        for n in ["A", "B", "C", "D"] {
+        // One page after the other, each one completely: a slow Mac may not get to the last one.
+        for n in ["B", "A", "C", "D"] {
+            XCUIDevice.shared.appearance = .light
             open("http://localhost:8123/" + n.lowercased() + "/")
-            seen(safari, "Strip " + n, part: true, wait: 60)
-            pause(2)
+            pause(12)
             let share = safari.buttons.matching(NSPredicate(format: "identifier == 'ShareButton' OR label == 'Share'")).firstMatch
             for name in ["More", "Page Menu"] where !(share.exists && share.isHittable) { press(safari, name, .button, wait: 3); pause(3) }
             guard share.exists else { say("NO SHARE " + n); continue }
             share.tap()
-            pause(5)
-            for _ in 1...4 where row(safari, "Add to Home Screen") == nil { if let more = row(safari, "View More") { more.tap(); pause(2) } else { drag(safari, by: 0.4) } }
+            pause(6)
+            for _ in 1...4 where row(safari, "Add to Home Screen") == nil { if let more = row(safari, "View More") { more.tap(); pause(3) } else { drag(safari, by: 0.4) } }
             guard let line = row(safari, "Add to Home Screen") else { say("NO LINE " + n); continue }
             line.tap()
-            pause(4)
-            press(safari, "Add", .button, wait: 8)
-            pause(3)
+            pause(5)
+            press(safari, "Add", .button, wait: 15)
+            pause(8)
             XCUIDevice.shared.press(.home)
-            pause(1)
-        }
-        for n in ["A", "B", "C", "D"] {
+            pause(3)
             let icon = home.icons["Strip " + n].firstMatch
             func tapIcon() -> Bool {
                 for _ in 0..<4 where !(icon.exists && icon.isHittable) { home.swipeLeft(); pause(1.5) }
@@ -344,24 +343,27 @@ final class PhoneTests: XCTestCase {
                 icon.tap()
                 return true
             }
-            XCUIDevice.shared.appearance = .light
-            pause(2)
             guard tapIcon() else { continue }
             _ = XCUIApplication(bundleIdentifier: "com.apple.webapp").staticTexts["Strip " + n].firstMatch.waitForExistence(timeout: 200)
-            pause(4)
+            pause(6)
             shot("strip-\(n)-1-opened-light")
             XCUIDevice.shared.appearance = .dark
-            pause(5)
+            pause(6)
             shot("strip-\(n)-2-now-dark")
-            XCUIDevice.shared.press(.home)
-            pause(2)
             XCUIDevice.shared.appearance = .light
-            pause(3)
-            _ = tapIcon()
-            pause(5)
-            shot("strip-\(n)-3-back-light")
+            pause(6)
+            shot("strip-\(n)-3-light-again")
+            XCUIDevice.shared.appearance = .dark
+            pause(4)
             XCUIDevice.shared.press(.home)
-            pause(2)
+            pause(3)
+            XCUIDevice.shared.appearance = .light
+            pause(4)
+            _ = tapIcon()
+            pause(8)
+            shot("strip-\(n)-4-back-light")
+            XCUIDevice.shared.press(.home)
+            pause(3)
         }
         XCUIDevice.shared.appearance = .dark
     }

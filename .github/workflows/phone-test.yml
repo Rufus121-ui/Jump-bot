@@ -14,8 +14,8 @@ jobs:
       matrix:
         include:
           - { mac: xcode-27, name: strip27, ios: '27', drive: '' }
-          - { mac: macos-15-intel, name: strip26i, ios: '26', drive: '' }
-          - { mac: macos-15, name: strip26, ios: '26', drive: '' }
+          - { mac: macos-26, name: strip26, ios: '26', drive: '' }
+          - { mac: macos-26-intel, name: strip26i, ios: '26', drive: '' }
     permissions:
       contents: write
     uses: ./.github/workflows/one-phone.yml
