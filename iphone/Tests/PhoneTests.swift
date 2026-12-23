@@ -233,6 +233,7 @@ final class PhoneTests: XCTestCase {
         let icon = home.icons["Jump Bot"].firstMatch
         for _ in 0..<4 where !(icon.exists && icon.isHittable) { home.swipeLeft(); pause(1.5) }
         guard icon.exists && icon.isHittable else { say("NO ICON on the Home Screen"); shot("app-0-no-icon"); return }
+        let from = Date()
         icon.tap()
         pause(0.4)
         shot("app-1-opening")
@@ -246,7 +247,8 @@ final class PhoneTests: XCTestCase {
             say("\(id): state \(one.state.rawValue)")
             if app === home && one.state == .runningForeground { app = one }
         }
-        seen(app, "Start bot", wait: 240)
+        seen(app, "Start bot", wait: 300)
+        say(String(format: "Jump Bot from the Home Screen: %.0f s after the tap", Date().timeIntervalSince(from)))
         pause(3)
         shot("app-3-up")
         press(app, "Start bot", wait: 10, scroll: true)
@@ -281,6 +283,87 @@ final class PhoneTests: XCTestCase {
         shot("light-app-home")
         tab(app, "Settings")
         shot("light-app-settings")
+    }
+
+    // A page that has nothing to do with Jump Bot, put on the Home Screen the same way: how long does this phone take to open its very first app of
+    // that kind? (Jump Bot's first start took one to five minutes on iOS 27, and seconds after that.)
+    func testDControl() {
+        open("https://example.com/")
+        seen(safari, "Example Domain", part: true, wait: 60)
+        pause(3)
+        let share = safari.buttons.matching(NSPredicate(format: "identifier == 'ShareButton' OR label == 'Share'")).firstMatch
+        for name in ["More", "Page Menu"] where !(share.exists && share.isHittable) { press(safari, name, .button, wait: 3); pause(3) }
+        guard share.exists else { say("NO SHARE"); return }
+        share.tap()
+        pause(6)
+        for _ in 1...4 where row(safari, "Add to Home Screen") == nil { if let more = row(safari, "View More") { more.tap(); pause(2) } else { drag(safari, by: 0.4) } }
+        guard let line = row(safari, "Add to Home Screen") else { say("NO LINE"); return }
+        line.tap()
+        pause(4)
+        press(safari, "Add", .button, wait: 8)
+        pause(4)
+        XCUIDevice.shared.press(.home)
+        pause(2)
+        let icon = home.icons.matching(NSPredicate(format: "label BEGINSWITH 'Example'")).firstMatch
+        for _ in 0..<4 where !(icon.exists && icon.isHittable) { home.swipeLeft(); pause(1.5) }
+        guard icon.exists && icon.isHittable else { say("NO ICON"); return }
+        let from = Date()
+        icon.tap()
+        let there = XCUIApplication(bundleIdentifier: "com.apple.webapp").staticTexts["Example Domain"].firstMatch.waitForExistence(timeout: 420)
+        say(String(format: "example.com from the Home Screen: %@ after %.0f s", there ? "open" : "NOT open", Date().timeIntervalSince(from)))
+        shot("control")
+        XCUIDevice.shared.press(.home)
+    }
+
+    // The strip with the clock above an app from the Home Screen: which of four small pages (strip/, served by run.sh) has the right colour there,
+    // when it opens in light, when the phone goes dark while it is open, and when it is light again as you come back?
+    func testFStrip() {
+        for n in ["A", "B", "C", "D"] {
+            open("http://localhost:8123/" + n.lowercased() + "/")
+            seen(safari, "Strip " + n, part: true, wait: 60)
+            pause(2)
+            let share = safari.buttons.matching(NSPredicate(format: "identifier == 'ShareButton' OR label == 'Share'")).firstMatch
+            for name in ["More", "Page Menu"] where !(share.exists && share.isHittable) { press(safari, name, .button, wait: 3); pause(3) }
+            guard share.exists else { say("NO SHARE " + n); continue }
+            share.tap()
+            pause(5)
+            for _ in 1...4 where row(safari, "Add to Home Screen") == nil { if let more = row(safari, "View More") { more.tap(); pause(2) } else { drag(safari, by: 0.4) } }
+            guard let line = row(safari, "Add to Home Screen") else { say("NO LINE " + n); continue }
+            line.tap()
+            pause(4)
+            press(safari, "Add", .button, wait: 8)
+            pause(3)
+            XCUIDevice.shared.press(.home)
+            pause(1)
+        }
+        for n in ["A", "B", "C", "D"] {
+            let icon = home.icons["Strip " + n].firstMatch
+            func tapIcon() -> Bool {
+                for _ in 0..<4 where !(icon.exists && icon.isHittable) { home.swipeLeft(); pause(1.5) }
+                guard icon.exists && icon.isHittable else { say("NO ICON " + n); return false }
+                icon.tap()
+                return true
+            }
+            XCUIDevice.shared.appearance = .light
+            pause(2)
+            guard tapIcon() else { continue }
+            _ = XCUIApplication(bundleIdentifier: "com.apple.webapp").staticTexts["Strip " + n].firstMatch.waitForExistence(timeout: 200)
+            pause(4)
+            shot("strip-\(n)-1-opened-light")
+            XCUIDevice.shared.appearance = .dark
+            pause(5)
+            shot("strip-\(n)-2-now-dark")
+            XCUIDevice.shared.press(.home)
+            pause(2)
+            XCUIDevice.shared.appearance = .light
+            pause(3)
+            _ = tapIcon()
+            pause(5)
+            shot("strip-\(n)-3-back-light")
+            XCUIDevice.shared.press(.home)
+            pause(2)
+        }
+        XCUIDevice.shared.appearance = .dark
     }
 
     // Without internet (run.sh takes the site and Kraken away): the app must open from the Home Screen, say it, and the demo must work.
