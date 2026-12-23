@@ -58,6 +58,7 @@ one() {
   case " ${OFFLINE:-} " in *" $1 "*) sudo sed -i '' '/^0\.0\.0\.0 /d' /etc/hosts; sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder; sleep 4;; esac
 }
 # A second phone colour: LIGHT="testName" runs that one with the phone in light colours.
+python3 strip/make.py >> "$OUT/run.txt" 2>&1
 (cd strip && python3 -m http.server 8123 > "$LOGS/strip.log" 2>&1) &
 BEGAN=$SECONDS
 for test in ${TESTS:-$(grep -oE "func test[A-Za-z0-9]+" Tests/PhoneTests.swift | cut -c6-)}; do

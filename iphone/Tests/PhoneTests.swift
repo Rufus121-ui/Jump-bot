@@ -368,6 +368,58 @@ final class PhoneTests: XCTestCase {
         XCUIDevice.shared.appearance = .dark
     }
 
+    // The page that is online, three ways (strip/make.py): what does the strip above it do?
+    func testHStrip() {
+        for n in ["U", "V", "W"] {
+            XCUIDevice.shared.appearance = .light
+            open("http://localhost:8123/" + n.lowercased() + "/")
+            pause(15)
+            let share = safari.buttons.matching(NSPredicate(format: "identifier == 'ShareButton' OR label == 'Share'")).firstMatch
+            for name in ["More", "Page Menu"] where !(share.exists && share.isHittable) { press(safari, name, .button, wait: 3); pause(3) }
+            guard share.exists else { say("NO SHARE " + n); continue }
+            share.tap()
+            pause(6)
+            for _ in 1...4 where row(safari, "Add to Home Screen") == nil { if let more = row(safari, "View More") { more.tap(); pause(3) } else { drag(safari, by: 0.4) } }
+            guard let line = row(safari, "Add to Home Screen") else { say("NO LINE " + n); continue }
+            line.tap()
+            pause(5)
+            press(safari, "Add", .button, wait: 15)
+            pause(8)
+            XCUIDevice.shared.press(.home)
+            pause(3)
+            let icon = home.icons["Strip " + n].firstMatch
+            func tapIcon() -> Bool {
+                for _ in 0..<4 where !(icon.exists && icon.isHittable) { home.swipeLeft(); pause(1.5) }
+                guard icon.exists && icon.isHittable else { say("NO ICON " + n); return false }
+                icon.tap()
+                return true
+            }
+            guard tapIcon() else { continue }
+            let app = XCUIApplication(bundleIdentifier: "com.apple.webapp")
+            seen(app, "Settings", part: true, wait: 240)
+            pause(6)
+            shot("strip-\(n)-1-opened-light")
+            XCUIDevice.shared.appearance = .dark
+            pause(6)
+            shot("strip-\(n)-2-now-dark")
+            XCUIDevice.shared.appearance = .light
+            pause(6)
+            shot("strip-\(n)-3-light-again")
+            XCUIDevice.shared.appearance = .dark
+            pause(4)
+            XCUIDevice.shared.press(.home)
+            pause(3)
+            XCUIDevice.shared.appearance = .light
+            pause(4)
+            _ = tapIcon()
+            pause(8)
+            shot("strip-\(n)-4-back-light")
+            XCUIDevice.shared.press(.home)
+            pause(3)
+        }
+        XCUIDevice.shared.appearance = .dark
+    }
+
     // Without internet (run.sh takes the site and Kraken away): the app must open from the Home Screen, say it, and the demo must work.
     func testBOffline() {
         XCUIDevice.shared.press(.home)
