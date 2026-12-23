@@ -1,0 +1,39 @@
+   0.0 == -[PhoneTests testHStrip]
+  24.4 NOTHING TO PRESS  More
+  32.3 pressed  Page Menu  at 114,816  (48 x 48)
+  64.4 pressed  Add  at 354,100  (56 x 36)
+ 154.3 ok       Settings
+ 163.1 picture strip-R-1-opened-light
+ 171.3 picture strip-R-2-now-dark
+ 179.5 picture strip-R-3-light-again
+ 202.8 picture strip-R-4-back-light
+ 204.2 tab      Settings  at 350,799  (75 x 52)
+ 217.2 NOTHING TO PRESS  Dark
+ 225.7 picture strip-R-5-chosen-dark
+ 238.1 NOTHING TO PRESS  Light
+ 245.6 picture strip-R-6-chosen-light
+ 258.8 NOTHING TO PRESS  Auto
+ 297.6 Safari did not come up
+ 317.2 NOTHING TO PRESS  More
+ 325.4 pressed  Page Menu  at 114,816  (48 x 48)
+ 390.7 pressed  Add  at 354,100  (56 x 36)
+ 433.3 ok       Settings
+ 440.1 picture strip-S-1-opened-light
+ 447.5 picture strip-S-2-now-dark
+ 454.6 picture strip-S-3-light-again
+ 477.7 picture strip-S-4-back-light
+ 514.7 tab      Settings  at 350,799  (75 x 52)
+ 539.7 NOTHING TO PRESS  Dark
+ 544.1 picture strip-S-5-chosen-dark
+ 567.4 NOTHING TO PRESS  Light
+ 571.8 picture strip-S-6-chosen-light
+ 595.3 NOTHING TO PRESS  Auto
+ 635.2 NOTHING TO PRESS  More
+ 642.2 pressed  Page Menu  at 114,816  (48 x 48)
+ 669.9 pressed  Add  at 354,100  (56 x 36)
+ 708.6 ok       Settings
+ 715.3 picture strip-T-1-opened-light
+ 722.8 picture strip-T-2-now-dark
+ 729.7 picture strip-T-3-light-again
+ 753.2 picture strip-T-4-back-light
+ 824.9 tab      Settings  at 350,799  (75 x 52)

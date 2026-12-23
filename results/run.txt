@@ -1,0 +1,36 @@
+17:15:36 27.0.1 Xcode 27.1 Build version 27A9275 
+iOS 27.0 (27.0 - 24A434) - com.apple.CoreSimulator.SimRuntime.iOS-27-0
+iOS 27.1 (27.1 - 24A94425) - com.apple.CoreSimulator.SimRuntime.iOS-27-1
+iOS 27.2 (27.2 - 24B8117) - com.apple.CoreSimulator.SimRuntime.iOS-27-2
+iOS 27.2 (27.2 - 24B91016s) - com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4
+17:15:41 phone: iPhone 17, iOS 27.2
+17:16:17 built
+17:20:44 started
+17:22:27 warm
+Strip R 1066371
+Strip S 1066692
+Strip T 1066526
+17:37:32 testHStrip: exit 142
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.apple.webapp com.jumpbot.phonetest.PhoneTests.xctrunner 
+total 13896
+drwxr-xr-x  21 runner  staff     672 Dec 23 17:37 .
+drwxr-xr-x   8 runner  staff     256 Dec 23 17:15 ..
+-rw-r--r--@  1 runner  staff    1417 Dec 23 17:37 facts.txt
+-rw-r--r--   1 runner  staff     740 Dec 23 17:37 run.txt
+-rw-r--r--   1 runner  staff  461519 Dec 23 17:26 strip-R-1-opened-light.jpg
+-rw-r--r--   1 runner  staff  392258 Dec 23 17:26 strip-R-2-now-dark.jpg
+-rw-r--r--   1 runner  staff  459049 Dec 23 17:26 strip-R-3-light-again.jpg
+-rw-r--r--   1 runner  staff  458927 Dec 23 17:26 strip-R-4-back-light.jpg
+-rw-r--r--   1 runner  staff  444541 Dec 23 17:27 strip-R-5-chosen-dark.jpg
+-rw-r--r--   1 runner  staff  444056 Dec 23 17:27 strip-R-6-chosen-light.jpg
+-rw-r--r--   1 runner  staff  418615 Dec 23 17:30 strip-S-1-opened-light.jpg
+-rw-r--r--   1 runner  staff  431216 Dec 23 17:31 strip-S-2-now-dark.jpg
+-rw-r--r--   1 runner  staff  458942 Dec 23 17:31 strip-S-3-light-again.jpg
+-rw-r--r--   1 runner  staff  458727 Dec 23 17:31 strip-S-4-back-light.jpg
+-rw-r--r--   1 runner  staff  444056 Dec 23 17:32 strip-S-5-chosen-dark.jpg
+-rw-r--r--   1 runner  staff  444586 Dec 23 17:33 strip-S-6-chosen-light.jpg
+-rw-r--r--   1 runner  staff  428402 Dec 23 17:35 strip-T-1-opened-light.jpg
+-rw-r--r--   1 runner  staff  428983 Dec 23 17:35 strip-T-2-now-dark.jpg
+-rw-r--r--   1 runner  staff  445413 Dec 23 17:35 strip-T-3-light-again.jpg
+-rw-r--r--   1 runner  staff  445664 Dec 23 17:36 strip-T-4-back-light.jpg
+-rw-r--r--   1 runner  staff    6000 Dec 23 17:37 testHStrip.end.log
