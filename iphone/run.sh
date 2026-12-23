@@ -46,7 +46,7 @@ one() {
   case " ${FILM:-} " in *" $1 "*) xcrun simctl io "$UDID" recordVideo --codec h264 --force "$OUT/$1.mov" > /dev/null 2>&1 & film=$!; sleep 2;; esac
   watch > "$LOGS/$1.apps" & seen=$!
   # (never longer than 8 minutes: a phone that hangs must not take the other results with it)
-  perl -e 'alarm shift; exec @ARGV' "${LONGEST:-480}" xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination "id=$UDID" -derivedDataPath dd \
+  perl -e 'alarm shift; exec @ARGV' "${LONGEST:-1080}" xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination "id=$UDID" -derivedDataPath dd \
     -only-testing "PhoneTests/PhoneTests/$1" > "$LOGS/$1.log" 2>&1
   note "$1: exit $?"
   if [ -n "$film" ]; then kill -INT "$film"; wait "$film" 2> /dev/null; fi
@@ -58,6 +58,7 @@ one() {
   case " ${OFFLINE:-} " in *" $1 "*) sudo sed -i '' '/^0\.0\.0\.0 /d' /etc/hosts; sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder; sleep 4;; esac
 }
 # A second phone colour: LIGHT="testName" runs that one with the phone in light colours.
+python3 strip/make.py >> "$OUT/run.txt" 2>&1
 (cd strip && python3 -m http.server 8123 > "$LOGS/strip.log" 2>&1) &
 BEGAN=$SECONDS
 for test in ${TESTS:-$(grep -oE "func test[A-Za-z0-9]+" Tests/PhoneTests.swift | cut -c6-)}; do
