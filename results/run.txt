@@ -1,0 +1,59 @@
+14:39:06 27.0.1 Xcode 27.1 Build version 27A9275 
+iOS 27.0 (27.0 - 24A434) - com.apple.CoreSimulator.SimRuntime.iOS-27-0
+iOS 27.1 (27.1 - 24A94425) - com.apple.CoreSimulator.SimRuntime.iOS-27-1
+iOS 27.2 (27.2 - 24B91016s) - com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4
+iOS 27.2 (27.2 - 24B8117) - com.apple.CoreSimulator.SimRuntime.iOS-27-2
+14:39:11 phone: iPhone 17, iOS 27.2
+14:39:48 built
+14:44:06 started
+14:45:51 warm
+14:49:24 test5Demo: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+14:51:41 testDControl: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+14:53:41 test3Install: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+14:55:59 test4App: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.SafariViewService com.apple.Spotlight com.apple.webapp com.jumpbot.phonetest.PhoneTests.xctrunner 
+total 372488
+drwxr-xr-x  41 runner  staff      1312 Dec 23 14:56 .
+drwxr-xr-x   8 runner  staff       256 Dec 23 14:39 ..
+-rw-r--r--   1 runner  staff     61840 Dec 23 14:54 app-1-opening.jpg
+-rw-r--r--   1 runner  staff     59779 Dec 23 14:54 app-2-opening.jpg
+-rw-r--r--   1 runner  staff     61325 Dec 23 14:54 app-3-open.jpg
+-rw-r--r--   1 runner  staff    420005 Dec 23 14:54 app-3-up.jpg
+-rw-r--r--   1 runner  staff    397027 Dec 23 14:54 app-4-on.jpg
+-rw-r--r--   1 runner  staff    390527 Dec 23 14:55 app-5-1-Market.jpg
+-rw-r--r--   1 runner  staff    468884 Dec 23 14:55 app-5-2-Coins.jpg
+-rw-r--r--   1 runner  staff    498175 Dec 23 14:55 app-5-3-History.jpg
+-rw-r--r--   1 runner  staff    420178 Dec 23 14:55 app-5-4-Settings.jpg
+-rw-r--r--   1 runner  staff    447520 Dec 23 14:55 app-6-back-later.jpg
+-rw-r--r--   1 runner  staff    447389 Dec 23 14:55 app-6-back.jpg
+-rw-r--r--   1 runner  staff    326887 Dec 23 14:47 demo-1-choose.jpg
+-rw-r--r--@  1 runner  staff      7509 Dec 23 14:47 demo-1-choose.tree.txt
+-rw-r--r--   1 runner  staff    454021 Dec 23 14:47 demo-2-on.jpg
+-rw-r--r--   1 runner  staff    409173 Dec 23 14:47 demo-3-started.jpg
+-rw-r--r--   1 runner  staff    305921 Dec 23 14:48 demo-4-asks.jpg
+-rw-r--r--   1 runner  staff    419741 Dec 23 14:48 demo-5-bought.jpg
+-rw-r--r--   1 runner  staff    417532 Dec 23 14:48 demo-6-later.jpg
+-rw-r--r--   1 runner  staff    334373 Dec 23 14:49 demo-7-trade.jpg
+-rw-r--r--@  1 runner  staff      2323 Dec 23 14:55 facts.txt
+-rw-r--r--   1 runner  staff    448013 Dec 23 14:52 get-0-site.jpg
+-rw-r--r--   1 runner  staff    372416 Dec 23 14:52 get-1-steps.jpg
+-rw-r--r--   1 runner  staff    380645 Dec 23 14:53 get-2-lines.jpg
+-rw-r--r--@  1 runner  staff     15714 Dec 23 14:53 get-2-lines.tree.txt
+-rw-r--r--   1 runner  staff    439359 Dec 23 14:53 get-3-share.jpg
+-rw-r--r--@  1 runner  staff     21955 Dec 23 14:53 get-3-share.tree.txt
+-rw-r--r--   1 runner  staff    279875 Dec 23 14:53 get-4-list-1.jpg
+-rw-r--r--   1 runner  staff    252007 Dec 23 14:53 get-5-add.jpg
+-rw-r--r--@  1 runner  staff     37821 Dec 23 14:53 get-5-add.tree.txt
+-rw-r--r--   1 runner  staff    437274 Dec 23 14:53 get-6-after.jpg
+-rw-r--r--@  1 runner  staff     15785 Dec 23 14:53 get-6-after.tree.txt
+-rw-r--r--   1 runner  staff      1463 Dec 23 14:56 run.txt
+-rw-r--r--   1 runner  staff      6000 Dec 23 14:53 test3Install.end.log
+-rw-r--r--@  1 runner  staff  28552962 Dec 23 14:53 test3Install.mov
+-rw-r--r--   1 runner  staff      6000 Dec 23 14:56 test4App.end.log
+-rw-r--r--@  1 runner  staff  50635462 Dec 23 14:55 test4App.mov
+-rw-r--r--   1 runner  staff      6000 Dec 23 14:49 test5Demo.end.log
+-rw-r--r--@  1 runner  staff  95198379 Dec 23 14:49 test5Demo.mov
+-rw-r--r--   1 runner  staff      6000 Dec 23 14:51 testDControl.end.log

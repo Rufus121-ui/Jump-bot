@@ -1,0 +1,94 @@
+ch)`
+    t =    39.47s Checking existence of `Cell (First Match)`
+    t =    39.71s Checking existence of `StaticText (First Match)`
+    t =    39.90s Checking existence of `Button (First Match)`
+    t =    40.08s Checking existence of `Cell (First Match)`
+    t =    40.26s Find the Cell (First Match)
+    t =    40.61s Tap "actionGroupCell" Cell
+    t =    40.61s     Wait for com.apple.mobilesafari to idle
+    t =    40.61s     Find the "actionGroupCell" Cell
+    t =    40.74s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =    40.82s     Synthesize event
+    t =    41.15s     Wait for com.apple.mobilesafari to idle
+    t =    43.16s Checking existence of `Button (First Match)`
+    t =    43.33s Checking existence of `Cell (First Match)`
+    t =    43.45s Find the Cell (First Match)
+    t =    43.57s Checking existence of `Button (First Match)`
+    t =    43.68s Checking existence of `Cell (First Match)`
+    t =    43.84s Find the Cell (First Match)
+    t =    43.96s Checking existence of `Button (First Match)`
+    t =    44.14s Checking existence of `Cell (First Match)`
+    t =    44.30s Find the Cell (First Match)
+    t =    44.49s Checking existence of `Button (First Match)`
+    t =    44.66s Checking existence of `Cell (First Match)`
+    t =    44.81s Find the Cell (First Match)
+    t =    44.95s Tap "actionGroupCell" Cell
+    t =    44.96s     Wait for com.apple.mobilesafari to idle
+    t =    44.96s     Find the "actionGroupCell" Cell
+    t =    45.10s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =    45.22s     Synthesize event
+    t =    45.55s     Wait for com.apple.mobilesafari to idle
+    t =    49.70s Waiting 8.0s for Button (First Match) to exist
+    t =    50.71s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    50.72s         Checking existence of `Button (First Match)`
+    t =    50.82s Find the Button (First Match)
+    t =    50.91s Tap Application 'com.apple.mobilesafari'[0.00, 0.00] -> (354.0, 100.0)
+    t =    50.91s     Wait for com.apple.mobilesafari to idle
+    t =    50.93s     Find the Application 'com.apple.mobilesafari'
+    t =    51.17s     Check for interrupting elements affecting "Safari" Application
+    t =    51.35s     Synthesize event
+    t =    51.68s         Find the Application 'com.apple.mobilesafari'
+    t =    51.82s         Find the Application 'com.apple.mobilesafari'
+    t =    52.02s         Find the Application 'com.apple.mobilesafari'
+    t =    52.47s     Wait for com.apple.mobilesafari to idle
+    t =    57.20s Pressing Home button
+    t =    59.74s Checking existence of `Icon (First Match)`
+    t =    60.29s Swipe left Application 'com.apple.springboard'
+    t =    60.29s     Wait for com.apple.springboard to idle
+    t =    60.30s     Find the Application 'com.apple.springboard'
+    t =    60.35s     Check for interrupting elements affecting " " Application
+    t =    60.40s     Synthesize event
+    t =    60.84s     Wait for com.apple.springboard to idle
+    t =    62.85s Checking existence of `Icon (First Match)`
+    t =    63.02s Swipe left Application 'com.apple.springboard'
+    t =    63.02s     Wait for com.apple.springboard to idle
+    t =    63.02s     Find the Application 'com.apple.springboard'
+    t =    63.08s     Check for interrupting elements affecting " " Application
+    t =    63.13s     Synthesize event
+    t =    63.57s     Wait for com.apple.springboard to idle
+    t =    65.25s Checking existence of `Icon (First Match)`
+    t =    65.43s Swipe left Application 'com.apple.springboard'
+    t =    65.43s     Wait for com.apple.springboard to idle
+    t =    65.44s     Find the Application 'com.apple.springboard'
+    t =    65.53s     Check for interrupting elements affecting " " Application
+    t =    65.63s     Synthesize event
+    t =    66.08s     Wait for com.apple.springboard to idle
+    t =    67.78s Checking existence of `Icon (First Match)`
+    t =    67.93s Swipe left Application 'com.apple.springboard'
+    t =    67.93s     Wait for com.apple.springboard to idle
+    t =    67.93s     Find the Application 'com.apple.springboard'
+    t =    67.99s     Check for interrupting elements affecting " " Application
+    t =    68.07s     Synthesize event
+    t =    68.51s     Wait for com.apple.springboard to idle
+    t =    70.18s Checking existence of `Icon (First Match)`
+    t =    70.35s Tear Down
+Test Case '-[PhoneTests.PhoneTests testDControl]' passed (70.360 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 14:51:40.576.
+	 Executed 1 test, with 0 failures (0 unexpected) in 70.360 (70.491) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 14:51:40.580.
+	 Executed 1 test, with 0 failures (0 unexpected) in 70.360 (70.496) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 14:51:40.580.
+	 Executed 1 test, with 0 failures (0 unexpected) in 70.360 (70.504) seconds
+2026-12-23 14:51:40.759 xcodebuild[10015:33970] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 14:51:40.760 xcodebuild[10015:33970] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 14:51:40.762 xcodebuild[10015:33970] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-23 14:51:41.187 xcodebuild[10015:33970] [MT] IDETestOperationsObserverDebug: 98.740 elapsed -- Testing started completed.
+2026-12-23 14:51:41.188 xcodebuild[10015:33970] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 14:51:41.188 xcodebuild[10015:33970] [MT] IDETestOperationsObserverDebug: 98.740 sec, +98.740 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_14-50-01-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
