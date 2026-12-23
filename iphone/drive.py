@@ -41,6 +41,8 @@ def go(address):
 
 
 def click(selector):
+    js('document.querySelector(arguments[0]).scrollIntoView({ block: "center" })', selector)      # not under the app's own bar
+    time.sleep(0.4)
     element = call('POST', '/session/%s/element' % session, {'using': 'css selector', 'value': selector})
     call('POST', '/session/%s/element/%s/click' % (session, list(element.values())[0]), {})
 
@@ -85,7 +87,7 @@ return { all, bad: Object.keys(bad).slice(0, 60) };
 '''
 LOOK = '''
 const q = (s) => document.querySelector(s), t = (s) => { const n = q(s); return n ? n.textContent.trim().replace(/\\s+/g, ' ').slice(0, 160) : null; };
-return { feed: t('#feedText'), bot: t('#botState'), run: t('#runBtn'), banner: t('#banner'), dip: t('#dipCard') || t('#dip'), toast: t('#toast'), errors: window.__errors || null };
+return { feed: t('#feedText'), bot: t('#botState'), run: t('#runBtn'), banner: t('#banner'), dip: t('#scopeCore'), scan: t('#scopeCard'), toast: t('#toast'), errors: window.__errors || null };
 '''
 try:
     plain = {'browserName': 'Safari', 'platformName': 'iOS', 'safari:useSimulator': True}

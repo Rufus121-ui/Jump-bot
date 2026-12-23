@@ -1,0 +1,57 @@
+name: One virtual iPhone
+on:
+  workflow_call:
+    inputs:
+      mac: { type: string, required: true }
+      name: { type: string, required: true }
+      ios: { type: string, required: true }
+      tests: { type: string, default: '' }
+      film: { type: string, default: '' }
+      drive: { type: string, default: '' }
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ inputs.mac }}
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash iphone/run.sh
+        env:
+          IOS_WANTED: ${{ inputs.ios }}
+          TESTS: ${{ inputs.tests }}
+          FILM: ${{ inputs.film }}
+          DRIVE: ${{ inputs.drive }}
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ inputs.name }}
+          path: out
+          retention-days: 3
+  # The test itself may only read the project. This second part, which runs none of the test's tools, stores the pictures.
+  save:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.name }}
+          path: results
+      - env:
+          BRANCH: phone-test-results-${{ inputs.name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --quiet --orphan "$BRANCH"
+          git rm -rfq --cached .
+          find results -type f -size +95M -delete
+          git add -f results
+          git commit --quiet -m "iPhone test, run ${{ github.run_id }}"
+          git push --quiet --force origin "$BRANCH"

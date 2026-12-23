@@ -163,9 +163,12 @@ final class PhoneTests: XCTestCase {
 
     func test3Install() {
         open(site)                                   // away from the app first, so that its page is opened anew
-        pause(6)
-        open(site + "try/#get")
-        pause(8)
+        seen(safari, "Put it on your iPhone", part: true, wait: 90)
+        pause(2)
+        shot("get-0-site")
+        press(safari, "Put it on your iPhone", part: true)
+        seen(safari, "Tap Add.", part: true, wait: 30)
+        pause(2)
         shot("get-1-steps")
         press(safari, "Close", .button, wait: 3)
         pause(1)
@@ -183,8 +186,14 @@ final class PhoneTests: XCTestCase {
         pause(4)
         shot("get-3-share")
         tree(safari, "get-3-share")
-        for i in 1...5 where row(safari, "Add to Home Screen") == nil {
-            if let more = row(safari, "View More") ?? row(safari, "More") { say("pressed  \(more.label)"); more.tap(); pause(2) } else { drag(safari, by: 0.4) }
+        for i in 1...6 where row(safari, "Add to Home Screen") == nil {
+            if let more = row(safari, "View More") {
+                say("pressed  View More at \(more.frame)")
+                more.tap()
+                pause(2)
+            } else {
+                drag(safari, by: 0.4)
+            }
             shot("get-4-list-\(i)")
         }
         guard let line = row(safari, "Add to Home Screen") else { say("NO Add to Home Screen"); tree(safari, "get-4-none"); return }

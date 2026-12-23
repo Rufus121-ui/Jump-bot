@@ -11,21 +11,26 @@ note "$(sw_vers -productVersion) $(xcodebuild -version | tr '\n' ' ')"
 xcrun simctl list runtimes | grep iOS >> "$OUT/run.txt"
 read -r UDID IOS NAME < <(python3 pick.py)
 note "phone: $NAME, iOS $IOS"
-xcrun simctl boot "$UDID"
-xcrun simctl bootstatus "$UDID" -b > /dev/null
-note "started"
-xcrun simctl ui "$UDID" appearance dark
-xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 
+# The test is built before the phone starts: both at once take much longer.
 HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install --quiet xcodegen > "$LOGS/brew.log" 2>&1 || note "brew failed: $(tail -3 "$LOGS/brew.log")"
 echo "let OUT = \"$OUT\"" > Tests/Out.swift
 xcodegen generate --quiet > "$LOGS/xcodegen.log" 2>&1 || note "xcodegen failed: $(tail -3 "$LOGS/xcodegen.log")"
-if ! xcodebuild build-for-testing -project Phone.xcodeproj -scheme Phone -destination "id=$UDID" -derivedDataPath dd > "$LOGS/build.log" 2>&1; then
+if ! xcodebuild build-for-testing -project Phone.xcodeproj -scheme Phone -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=NO > "$LOGS/build.log" 2>&1; then
   note "the test did not build"
   grep -E "error:" "$LOGS/build.log" | sort -u | head -40 >> "$OUT/run.txt"
   exit 1
 fi
 note "built"
+
+xcrun simctl boot "$UDID"
+xcrun simctl bootstatus "$UDID" -b > /dev/null
+xcrun simctl ui "$UDID" appearance dark
+xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+note "started"
+xcrun simctl openurl "$UDID" "https://jump-bot.pages.dev/"      # Safari's very first page takes a minute or two on a new phone
+sleep "${WARM:-100}"
+note "warm"
 
 # While a test runs: which apps the phone has open (the app on the Home Screen has a name of its own).
 watch() { while true; do xcrun simctl spawn "$UDID" launchctl list 2> /dev/null | grep -i UIKitApplication | awk '{print $3}'; sleep 4; done; }
@@ -44,9 +49,11 @@ one() {
 }
 for test in ${TESTS:-$(grep -oE "func test[A-Za-z0-9]+" Tests/PhoneTests.swift | cut -c6-)}; do one "$test"; done
 
-safaridriver --version >> "$OUT/run.txt" 2>&1
-sudo safaridriver --enable >> "$OUT/run.txt" 2>&1
-python3 drive.py "$OUT" "$UDID" "$IOS" > "$OUT/drive.txt" 2>&1
-note "drive.py: exit $?"
+if [ -n "${DRIVE:-}" ]; then
+  safaridriver --version >> "$OUT/run.txt" 2>&1
+  sudo safaridriver --enable >> "$OUT/run.txt" 2>&1
+  python3 drive.py "$OUT" "$UDID" "$IOS" > "$OUT/drive.txt" 2>&1
+  note "drive.py: exit $?"
+fi
 ls -la "$OUT" >> "$OUT/run.txt"
 exit 0
