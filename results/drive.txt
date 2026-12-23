@@ -1,0 +1,39 @@
+driver refused: {"safari:deviceUDID": "0E35278A-84FB-4E53-9621-13E45896124F"} session: {"value":{"error":"session not created","message":"Could not create a session: The session timed out while connecting to a Safari instance. The following asynchronous operation timed out: Finding or launching a 
+driver: {"safari:deviceType": "iPhone", "safari:platformVersion": "18.6"}
+site: {"app": false, "buttons": ["getIphone", "tryNow"], "agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1", "steps": ["bar"]}
+site, wider than the screen: {"out": [], "sideways": 0}
+site, css: {"all": 356, "bad": ["font-display: swap", "src: url(assets/fonts/archivo-black-400.woff2) format('woff2')", "src: url(assets/fonts/fira-sans-400.woff2) format('woff2')", "src: url(assets/fonts/fira-sans-600.woff2) format('woff2')", "src: url(assets/fonts/fira-sans-800.woff2) format('woff2')"]}
+prices: live
+app: {"screen": [393, 852, 3], "has": {"wakeLock": true, "notes": false, "worker": true, "share": true, "vibrate": false}, "app": "web", "zoom": 1, "version": "1.29.0 1290", "page": [393, 659], "safe": "0px", "viewport": "width=device-width, initial-scale=1, viewport-fit=cover"}
+css: {"all": 3272, "bad": ["font-display: swap", "src: url(data:font/ttf", "user-select: none", "user-select: text"]}
+tap colour: {"rgba(0, 0, 0, 0)": 222}
+look: {"banner": "Read more", "errors": [], "bot": "Bot is off", "run": "Start bot", "feed": "Live Kraken prices", "dip": "OffTap to start", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE OffTap to start The closer to the middle, the cheaper. Past the wreath, the bot checks the dip and asks you. Watch 44 mo", "toast": ""}
+what the page saw: ["scroll #document"]
+the button: [31, 300.875, 331, 56, 659, 659, 0, ""]
+after Start: {"banner": "Read more", "errors": [], "bot": "Bot is off", "run": "Start bot", "feed": "Live Kraken prices", "dip": "OffTap to start", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE OffTap to start The closer to the middle, the cheaper. Past the wreath, the bot checks the dip and asks you. Watch 49 mo", "toast": ""}
+after a click from the page itself: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+home: {"out": ["b. 395..399"], "sideways": 0}
+scanner: {"out": ["b. -21..-17"], "sideways": 0}
+coins: {"out": [], "sideways": 0}
+history: {"out": [], "sideways": 0}
+rules: {"out": [], "sideways": 0}
+fields that zoom (smaller than 16 pixels): []
+15 s: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+30 s: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+45 s: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+60 s: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+75 s: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+90 s: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+105 s: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+120 s: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+135 s: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+150 s: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+165 s: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+180 s: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+195 s: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+210 s: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+225 s: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+240 s: {"banner": "Read more", "errors": [], "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 49 more coins", "toast": ""}
+kept: {"keys": 36, "on": true, "budget": 100}
+opened again: {"banner": "Read more", "errors": null, "bot": "Bot is on", "run": "Stop buying", "feed": "Live Kraken prices", "dip": "Watching5coins", "scan": "Buy low Asks you first BTCETHSOLXRPDOGE Watching5coins Watch 48 more coins", "toast": "The bot is on again, as you left it."}
+worker: {"there": true, "boxes": ["jump-bot-app"], "active": "activated"}

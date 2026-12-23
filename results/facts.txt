@@ -1,0 +1,12 @@
+   0.0 == -[PhoneTests test8Start]
+   4.5 ok       Start bot
+   7.2 ok       Kraken
+  27.1 pressed  Start bot  at 196,584  (331 x 58)
+  28.7 ok       Stop buying
+  29.8 picture start-1-tap
+  34.5 pressed  Stop buying  at 196,584  (331 x 58)
+  35.8 ok       Start bot
+  37.2 picture start-2-tap-again
+  41.7 pressed  Start bot  at 196,584  (331 x 58)
+  48.8 MISSING  Stop buying
+  49.2 picture start-3-slow

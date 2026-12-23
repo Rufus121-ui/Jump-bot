@@ -1,0 +1,25 @@
+10:14:10 15.8.3 Xcode 16.4 Build version 16F6 
+iOS 18.5 (18.5 - 22F77) - com.apple.CoreSimulator.SimRuntime.iOS-18-5
+iOS 18.6 (18.6 - 22G86) - com.apple.CoreSimulator.SimRuntime.iOS-18-6
+iOS 26.0 (26.0.1 - 23A8464) - com.apple.CoreSimulator.SimRuntime.iOS-26-0
+iOS 26.1 (26.1 - 23B86) - com.apple.CoreSimulator.SimRuntime.iOS-26-1
+iOS 26.2 (26.2 - 23C54) - com.apple.CoreSimulator.SimRuntime.iOS-26-2
+10:15:25 phone: iPhone 16, iOS 18.6
+10:20:42 built
+10:23:28 started
+10:25:12 warm
+10:29:19 test8Start: exit 0
+apps: com.apple.chrono.WidgetRenderer-Default com.apple.family com.apple.iMessageAppsViewService com.apple.mobilecal com.apple.mobilesafari com.apple.Spotlight com.jumpbot.phonetest.PhoneTests.xctrunner 
+Included with Safari 27.2 (20625.2.8.18.4)
+10:35:11 drive.py: exit 0
+total 4824
+drwxr-xr-x  10 runner  staff      320 Dec 23 10:35 .
+drwxr-xr-x   8 runner  staff      256 Dec 23 10:14 ..
+-rw-r--r--   1 runner  staff  1363854 Dec 23 10:35 drive-home.png
+-rw-r--r--   1 runner  staff     6930 Dec 23 10:35 drive.txt
+-rw-r--r--@  1 runner  staff      406 Dec 23 10:29 facts.txt
+-rw-r--r--   1 runner  staff      784 Dec 23 10:35 run.txt
+-rw-r--r--   1 runner  staff   363370 Dec 23 10:28 start-1-tap.jpg
+-rw-r--r--   1 runner  staff   354345 Dec 23 10:29 start-2-tap-again.jpg
+-rw-r--r--   1 runner  staff   357059 Dec 23 10:29 start-3-slow.jpg
+-rw-r--r--   1 runner  staff     6000 Dec 23 10:29 test8Start.end.log
