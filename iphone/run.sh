@@ -45,7 +45,8 @@ one() {
   case " ${LIGHT:-} " in *" $1 "*) xcrun simctl ui "$UDID" appearance light; sleep 5;; esac
   case " ${FILM:-} " in *" $1 "*) xcrun simctl io "$UDID" recordVideo --codec h264 --force "$OUT/$1.mov" > /dev/null 2>&1 & film=$!; sleep 2;; esac
   watch > "$LOGS/$1.apps" & seen=$!
-  xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination "id=$UDID" -derivedDataPath dd \
+  # (never longer than 8 minutes: a phone that hangs must not take the other results with it)
+  perl -e 'alarm shift; exec @ARGV' 480 xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination "id=$UDID" -derivedDataPath dd \
     -only-testing "PhoneTests/PhoneTests/$1" > "$LOGS/$1.log" 2>&1
   note "$1: exit $?"
   if [ -n "$film" ]; then kill -INT "$film"; wait "$film" 2> /dev/null; fi
@@ -56,7 +57,10 @@ one() {
   xcrun simctl ui "$UDID" appearance dark
 }
 # A second phone colour: LIGHT="testName" runs that one with the phone in light colours.
-for test in ${TESTS:-$(grep -oE "func test[A-Za-z0-9]+" Tests/PhoneTests.swift | cut -c6-)}; do one "$test"; done
+BEGAN=$SECONDS
+for test in ${TESTS:-$(grep -oE "func test[A-Za-z0-9]+" Tests/PhoneTests.swift | cut -c6-)}; do
+  if [ $((SECONDS - BEGAN)) -gt 2100 ]; then note "no time left for $test"; else one "$test"; fi
+done
 
 # How Safari looks on an iPad and on this Mac (one picture each): where is Share there?
 if [ -n "${OTHERS:-}" ]; then

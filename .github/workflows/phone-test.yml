@@ -1,11 +1,11 @@
 name: iPhone test
 on:
   push:
-    branches: [phone-test]
+    branches: ['phone-test*']
 permissions:
   contents: read
 concurrency:
-  group: phone-test
+  group: ${{ github.ref }}
   cancel-in-progress: true
 jobs:
   phone:
