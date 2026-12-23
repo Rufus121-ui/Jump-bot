@@ -1,0 +1,85 @@
+=   504.61s     Wait for com.apple.springboard to idle
+    t =   504.62s     Find the "Strip T" Icon
+    t =   504.72s     Check for interrupting elements affecting "Strip T" Icon
+    t =   504.81s     Synthesize event
+    t =   505.64s     Wait for com.apple.springboard to idle
+    t =   514.35s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH[c] "Settings"'
+    t =   524.57s Find the Any (Element at index 0)
+    t =   529.84s Tap Application 'com.apple.webapp'[0.00, 0.00] -> (349.5, 799.0)
+    t =   529.84s     Wait for com.apple.webapp to idle
+    t =   529.84s     Find the Application 'com.apple.webapp'
+    t =   534.98s     Check for interrupting elements affecting "Web" Application
+    t =   540.12s     Synthesize event
+    t =   540.15s         Find the Application 'com.apple.webapp'
+    t =   545.31s         Find the Application 'com.apple.webapp'
+    t =   550.43s         Find the Application 'com.apple.webapp'
+    t =   556.00s     Wait for com.apple.webapp to idle
+    t =   557.55s Waiting 8.0s for Button (First Match) to exist
+    t =   558.63s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   558.65s         Checking existence of `Button (First Match)`
+    t =   564.16s         Capturing element debug description
+    t =   564.57s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   564.57s         Checking existence of `Button (First Match)`
+    t =   565.85s         Capturing element debug description
+    t =   565.85s     Checking existence of `Button (First Match)`
+    t =   575.29s Collecting debug information to assist test failure triage
+    t =   575.29s     Requesting snapshot of accessibility hierarchy for app with pid 14826
+    t =   585.67s Waiting 8.0s for Button (First Match) to exist
+    t =   586.67s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   586.67s         Checking existence of `Button (First Match)`
+    t =   592.29s         Capturing element debug description
+    t =   592.70s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   592.70s         Checking existence of `Button (First Match)`
+    t =   593.95s         Capturing element debug description
+    t =   593.95s     Checking existence of `Button (First Match)`
+    t =   601.55s Collecting debug information to assist test failure triage
+    t =   601.55s     Requesting snapshot of accessibility hierarchy for app with pid 14826
+    t =   606.75s Waiting 8.0s for Button (First Match) to exist
+    t =   607.81s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   607.81s         Checking existence of `Button (First Match)`
+    t =   608.17s         Capturing element debug description
+    t =   608.80s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   608.80s         Checking existence of `Button (First Match)`
+    t =   609.18s         Capturing element debug description
+    t =   609.81s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   609.81s         Checking existence of `Button (First Match)`
+    t =   610.11s         Capturing element debug description
+    t =   610.83s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   610.83s         Checking existence of `Button (First Match)`
+    t =   611.15s         Capturing element debug description
+    t =   611.78s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   611.78s         Checking existence of `Button (First Match)`
+    t =   612.17s         Capturing element debug description
+    t =   612.81s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   612.81s         Checking existence of `Button (First Match)`
+    t =   613.19s         Capturing element debug description
+    t =   613.82s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   613.83s         Checking existence of `Button (First Match)`
+    t =   614.22s         Capturing element debug description
+    t =   614.76s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   614.76s         Checking existence of `Button (First Match)`
+    t =   615.01s         Capturing element debug description
+    t =   615.01s     Checking existence of `Button (First Match)`
+    t =   615.37s Collecting debug information to assist test failure triage
+    t =   615.37s     Requesting snapshot of accessibility hierarchy for app with pid 14826
+    t =   617.01s Pressing Home button
+    t =   620.60s Setting appearance mode to Dark
+    t =   621.00s     Wait for com.apple.springboard to idle
+    t =   621.48s Tear Down
+Test Case '-[PhoneTests.PhoneTests testHStrip]' passed (622.907 seconds).
+Test Suite 'PhoneTests' passed at 2026-12-23 17:30:21.893.
+	 Executed 1 test, with 0 failures (0 unexpected) in 622.907 (622.910) seconds
+Test Suite 'PhoneTests.xctest' passed at 2026-12-23 17:30:21.893.
+	 Executed 1 test, with 0 failures (0 unexpected) in 622.907 (622.911) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 17:30:21.894.
+	 Executed 1 test, with 0 failures (0 unexpected) in 622.907 (622.914) seconds
+2026-12-23 17:30:23.471 xcodebuild[11077:36829] [MT] IDETestOperationsObserverDebug: 673.567 elapsed -- Testing started completed.
+2026-12-23 17:30:23.471 xcodebuild[11077:36829] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 17:30:23.471 xcodebuild[11077:36829] [MT] IDETestOperationsObserverDebug: 673.567 sec, +673.567 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Jump-bot/Jump-bot/iphone/dd/Logs/Test/Test-Phone-2026.12.23_17-19-08-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

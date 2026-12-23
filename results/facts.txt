@@ -1,0 +1,40 @@
+   0.0 == -[PhoneTests testHStrip]
+  24.5 pressed  More  at 344,816  (48 x 48)
+  56.1 pressed  Add  at 354,110  (56 x 36)
+  85.9 ok       Settings
+  93.0 picture strip-R-1-opened-light
+ 100.5 picture strip-R-2-now-dark
+ 108.5 picture strip-R-3-light-again
+ 131.9 picture strip-R-4-back-light
+ 132.9 tab      Settings  at 350,799  (75 x 52)
+ 143.4 NOTHING TO PRESS  Dark
+ 147.8 picture strip-R-5-chosen-dark
+ 157.0 NOTHING TO PRESS  Light
+ 161.3 picture strip-R-6-chosen-light
+ 170.7 NOTHING TO PRESS  Auto
+ 196.1 pressed  More  at 344,816  (48 x 48)
+ 224.9 pressed  Add  at 354,110  (56 x 36)
+ 256.7 ok       Settings
+ 264.0 picture strip-S-1-opened-light
+ 271.3 picture strip-S-2-now-dark
+ 279.1 picture strip-S-3-light-again
+ 301.8 picture strip-S-4-back-light
+ 333.1 tab      Settings  at 350,799  (75 x 52)
+ 343.6 NOTHING TO PRESS  Dark
+ 347.8 picture strip-S-5-chosen-dark
+ 356.8 NOTHING TO PRESS  Light
+ 361.1 picture strip-S-6-chosen-light
+ 370.3 NOTHING TO PRESS  Auto
+ 396.7 pressed  More  at 344,816  (48 x 48)
+ 428.8 pressed  Add  at 354,110  (56 x 36)
+ 469.1 ok       Settings
+ 475.7 picture strip-T-1-opened-light
+ 482.6 picture strip-T-2-now-dark
+ 489.7 picture strip-T-3-light-again
+ 513.2 picture strip-T-4-back-light
+ 554.9 tab      Settings  at 350,799  (75 x 52)
+ 580.2 NOTHING TO PRESS  Dark
+ 584.6 picture strip-T-5-chosen-dark
+ 601.4 NOTHING TO PRESS  Light
+ 605.7 picture strip-T-6-chosen-light
+ 614.9 NOTHING TO PRESS  Auto
