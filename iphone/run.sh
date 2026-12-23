@@ -36,6 +36,12 @@ note "warm"
 watch() { while true; do xcrun simctl spawn "$UDID" launchctl list 2> /dev/null | grep -i UIKitApplication | awk '{print $3}'; sleep 4; done; }
 one() {
   local film="" seen
+  case " ${OFFLINE:-} " in *" $1 "*)
+    xcrun simctl terminate "$UDID" com.apple.webapp > /dev/null 2>&1 || pkill -f "Web.app/Web"
+    printf '0.0.0.0 jump-bot.pages.dev\n0.0.0.0 ws.kraken.com\n0.0.0.0 api.kraken.com\n' | sudo tee -a /etc/hosts > /dev/null
+    sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder; sleep 4
+    note "the site answers: $(curl -s -o /dev/null -m 8 -w '%{http_code}' https://jump-bot.pages.dev/version.json || true)";;
+  esac
   case " ${LIGHT:-} " in *" $1 "*) xcrun simctl ui "$UDID" appearance light; sleep 5;; esac
   case " ${FILM:-} " in *" $1 "*) xcrun simctl io "$UDID" recordVideo --codec h264 --force "$OUT/$1.mov" > /dev/null 2>&1 & film=$!; sleep 2;; esac
   watch > "$LOGS/$1.apps" & seen=$!

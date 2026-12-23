@@ -183,10 +183,9 @@ final class PhoneTests: XCTestCase {
         seen(safari, "Put it on your iPhone", part: true, wait: 90)
         pause(2)
         shot("get-0-site")
-        let close = safari.buttons["Close"].firstMatch
-        for turn in 1...3 where !close.exists {
+        for turn in 1...3 where !steps().exists {
             press(safari, "Put it on your iPhone", part: true)
-            say(close.waitForExistence(timeout: 20) ? "ok       the steps open" : "MISSING  the steps, turn \(turn)")
+            say(steps().waitForExistence(timeout: 20) ? "ok       the steps open" : "MISSING  the steps, turn \(turn)")
         }
         pause(2)
         shot("get-1-steps")
@@ -284,10 +283,60 @@ final class PhoneTests: XCTestCase {
         shot("light-app-settings")
     }
 
+    // Without internet (run.sh takes the site and Kraken away): the app must open from the Home Screen, say it, and the demo must work.
+    func testBOffline() {
+        XCUIDevice.shared.press(.home)
+        pause(2)
+        let icon = home.icons["Jump Bot"].firstMatch
+        for _ in 0..<4 where !(icon.exists && icon.isHittable) { home.swipeLeft(); pause(1.5) }
+        guard icon.exists && icon.isHittable else { say("NO ICON"); return }
+        icon.tap()
+        let app = XCUIApplication(bundleIdentifier: "com.apple.webapp")
+        seen(app, "Settings", part: true, wait: 240)
+        pause(12)
+        shot("off-1-opens")
+        press(app, "Change where prices come from", part: true)
+        pause(2)
+        press(app, "Demo", part: true, wait: 5)
+        pause(3)
+        if find(app, "Start bot").exists { press(app, "Start bot", scroll: true) }
+        say(find(app, "Skip").waitForExistence(timeout: 180) ? "ok       the demo works, the bot asks" : "MISSING  no question in 3 minutes")
+        shot("off-2-demo")
+    }
+
+    // The words at the end of the steps: when they are there, the steps are open. ("Close" is also the name of a button of Safari's.)
+    func steps() -> XCUIElement { find(safari, "Then open Jump Bot from your Home Screen", part: true) }
+
+    // The site's yellow button, five times on a page that was just opened: does the first tap work?
+    func testCSiteTap() {
+        for turn in 1...5 {
+            open(site + "?turn=\(turn)")
+            guard find(safari, "Put it on your iPhone", part: true).waitForExistence(timeout: 90) else { say("turn \(turn): no page"); continue }
+            pause(turn == 1 ? 8 : 3)
+            press(safari, "Put it on your iPhone", part: true)
+            say("turn \(turn): " + (steps().waitForExistence(timeout: 15) ? "ok, the first tap opens the steps" : "THE FIRST TAP DID NOTHING"))
+            shot("tap-\(turn)")
+        }
+    }
+
+    // A plain tap and a slow one (0.7 and 2 seconds) on the bot's button, with live prices.
+    func test8Start() {
+        open(site + "try/")
+        seen(safari, "Start bot", wait: 90)
+        pause(6)
+        press(safari, "Start bot", scroll: true)
+        seen(safari, "Stop buying", wait: 8)
+        press(safari, "Stop buying", wait: 2, long: 0.7, scroll: true)
+        seen(safari, "Start bot", wait: 8)
+        press(safari, "Start bot", wait: 2, long: 2, scroll: true)
+        seen(safari, "Stop buying", wait: 8)
+        shot("start-slow")
+    }
+
     // The address with the steps, opened by itself: do they come up?
     func testAGet() {
         open(site + "try/#get")
-        say(safari.buttons["Close"].firstMatch.waitForExistence(timeout: 60) ? "ok       the steps open by themselves" : "MISSING  the steps")
+        say(steps().waitForExistence(timeout: 90) ? "ok       the steps open by themselves" : "MISSING  the steps")
         pause(2)
         shot("get-by-itself")
     }
@@ -306,13 +355,16 @@ final class PhoneTests: XCTestCase {
         shot("demo-2-on")
         if find(safari, "Start bot").exists { press(safari, "Start bot", scroll: true); pause(2) }
         shot("demo-3-started")
-        let skip = find(safari, "Skip")
-        say(skip.waitForExistence(timeout: 240) ? "ok       the bot asks" : "MISSING  no question in 4 minutes")
-        pause(1)
-        shot("demo-4-asks")
-        tree(safari, "demo-4-asks")
-        let buy = safari.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Buy $'")).firstMatch
-        if buy.waitForExistence(timeout: 5) { let f = buy.frame; at(safari, f.midX, f.midY).tap(); say("pressed  \(buy.label)") } else { say("NO Buy button") }
+        for turn in 1...3 where !find(safari, "Bought", part: true).exists {
+            guard find(safari, "Skip").waitForExistence(timeout: 240) else { say("MISSING  no question in 4 minutes"); break }
+            say("ok       the bot asks (\(turn))")
+            pause(1)
+            shot("demo-4-asks")
+            let place = safari.frame
+            let skip = find(safari, "Skip")
+            if skip.exists { let f = skip.frame; at(safari, place.width * 0.65, f.midY).tap(); say("pressed  Buy") }      // Buy is the wide one beside Skip
+            if find(safari, "Bought", part: true).waitForExistence(timeout: 4) { say("ok       bought") }
+        }
         pause(2)
         shot("demo-5-bought")
         pause(20)
