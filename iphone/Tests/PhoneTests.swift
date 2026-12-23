@@ -388,7 +388,8 @@ final class PhoneTests: XCTestCase {
     }
 
     // The words at the end of the steps: when they are there, the steps are open. ("Close" is also the name of a button of Safari's.)
-    func steps() -> XCUIElement { find(safari, "Then open Jump Bot from your Home Screen", part: true) }
+    // (The site's own page has a longer sentence that begins the same way.)
+    func steps() -> XCUIElement { find(safari, "It starts there with a new practice account.", part: true) }
 
     // The site's yellow button, five times on a page that was just opened: does the first tap work?
     func testCSiteTap() {
@@ -438,21 +439,24 @@ final class PhoneTests: XCTestCase {
         shot("demo-2-on")
         if find(safari, "Start bot").exists { press(safari, "Start bot", scroll: true); pause(2) }
         shot("demo-3-started")
-        for turn in 1...3 where !find(safari, "Bought", part: true).exists {
-            guard find(safari, "Skip").waitForExistence(timeout: 240) else { say("MISSING  no question in 4 minutes"); break }
+        let bought = safari.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Bought '")).firstMatch
+        for turn in 1...3 where !bought.exists {
+            let skip = find(safari, "Skip", .button)
+            guard skip.waitForExistence(timeout: 240) else { say("MISSING  no question in 4 minutes"); break }
             say("ok       the bot asks (\(turn))")
-            pause(1)
+            pause(1.5)                                      // (the app takes no answer in the first 0.7 s)
             shot("demo-4-asks")
-            let place = safari.frame
-            let skip = find(safari, "Skip")
-            if skip.exists { let f = skip.frame; at(safari, place.width * 0.65, f.midY).tap(); say("pressed  Buy") }      // Buy is the wide one beside Skip
-            if find(safari, "Bought", part: true).waitForExistence(timeout: 4) { say("ok       bought") }
+            if skip.exists {
+                let f = skip.frame
+                at(safari, safari.frame.width * 0.65, f.midY).tap()      // Buy is the wide one beside Skip
+                say("pressed  Buy")
+            }
+            say(bought.waitForExistence(timeout: 5) ? "ok       " + bought.label : "MISSING  no word about a purchase")
         }
         pause(2)
         shot("demo-5-bought")
         pause(20)
         shot("demo-6-later")
-        seen(safari, "Bought", part: true, wait: 2)
         for _ in 0..<4 where !find(safari, "Sell", .button, part: true).exists { drag(safari) }
         shot("demo-7-trade")
     }
