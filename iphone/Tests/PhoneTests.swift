@@ -161,6 +161,23 @@ final class PhoneTests: XCTestCase {
         shot("try-11-portrait-again")
     }
 
+    // The share list as it opens: is "Add to Home Screen" there, does scrolling bring it, or must something be opened first?
+    func test0Share() {
+        open(site + "try/")
+        seen(safari, "Start bot", wait: 90)
+        pause(3)
+        let share = safari.buttons.matching(NSPredicate(format: "identifier == 'ShareButton' OR label == 'Share'")).firstMatch
+        for name in ["More", "Page Menu"] where !(share.exists && share.isHittable) { press(safari, name, .button, wait: 3); pause(3) }
+        guard share.exists else { say("NO SHARE"); return }
+        share.tap()
+        pause(9)
+        shot("share-1-opens")
+        tree(safari, "share-1-opens")
+        say(row(safari, "Add to Home Screen") == nil ? "not on the screen when it opens" : "on the screen when it opens")
+        for i in 1...2 { drag(safari, by: 0.4); pause(1); shot("share-2-scrolled-\(i)"); say("after scrolling \(i): " + (row(safari, "Add to Home Screen") == nil ? "not there" : "there")) }
+        if let more = row(safari, "View More") { more.tap(); pause(2); shot("share-3-view-more"); say("after View More: " + (row(safari, "Add to Home Screen") == nil ? "not there" : "there")) }
+    }
+
     func test3Install() {
         open(site)                                   // away from the app first, so that its page is opened anew
         seen(safari, "Put it on your iPhone", part: true, wait: 90)
@@ -230,23 +247,43 @@ final class PhoneTests: XCTestCase {
             say("\(id): state \(one.state.rawValue)")
             if app === home && one.state == .runningForeground { app = one }
         }
-        tree(app, "app-3-open")
-        press(app, "Start bot", wait: 10, scroll: true)
+        seen(app, "Start bot", wait: 240)
         pause(3)
+        shot("app-3-up")
+        press(app, "Start bot", wait: 10, scroll: true)
+        seen(app, "Stop buying", wait: 20)
         shot("app-4-on")
         for (i, name) in tabs.enumerated() where i > 0 {
             tab(app, name)
             shot("app-5-\(i)-\(name)")
         }
         tab(app, "Home")
-        press(app, "Start bot", wait: 2, scroll: true)       // (only if it is off)
         XCUIDevice.shared.press(.home)
         pause(20)
         for _ in 0..<4 where !(icon.exists && icon.isHittable) { home.swipeLeft(); pause(1.5) }
         icon.tap()
         pause(4)
         shot("app-6-back")
-        tree(app, "app-6-back")
+        pause(6)
+        shot("app-6-back-later")
+        XCUIDevice.shared.appearance = .light
+        pause(5)
+        shot("app-7-light")
+        tab(app, "Settings")
+        shot("app-7-light-settings")
+        app.terminate()
+        pause(2)
+        XCUIDevice.shared.press(.home)
+        pause(2)
+        for _ in 0..<4 where !(icon.exists && icon.isHittable) { home.swipeLeft(); pause(1.5) }
+        icon.tap()
+        pause(1.2)
+        shot("app-8-light-opening")
+        seen(app, "Stop buying", wait: 120)
+        pause(3)
+        shot("app-8-light-again")
+        XCUIDevice.shared.appearance = .dark
+        pause(3)
     }
 
     // The demo, because its prices jump: the bot must ask, and Buy must buy.

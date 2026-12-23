@@ -49,6 +49,21 @@ one() {
 }
 for test in ${TESTS:-$(grep -oE "func test[A-Za-z0-9]+" Tests/PhoneTests.swift | cut -c6-)}; do one "$test"; done
 
+# How Safari looks on an iPad and on this Mac (one picture each): where is Share there?
+if [ -n "${OTHERS:-}" ]; then
+  PAD=$(xcrun simctl list devices available | grep -A60 -E "iOS ${IOS_WANTED}\." | grep -E "iPad (\(A16\)|Air 11|Pro 11)" | tail -1 | grep -oE "[0-9A-F-]{36}")
+  xcrun simctl shutdown "$UDID"
+  note "iPad $PAD"
+  xcrun simctl boot "$PAD" && xcrun simctl bootstatus "$PAD" -b > /dev/null
+  xcrun simctl openurl "$PAD" "https://jump-bot.pages.dev/try/#get"
+  sleep 150
+  xcrun simctl io "$PAD" screenshot --type jpeg "$OUT/ipad.jpg" > /dev/null 2>&1
+  open -a Safari "https://jump-bot.pages.dev/try/#get"
+  sleep 40
+  screencapture -x -t jpg "$OUT/mac.jpg"
+  note "others done"
+fi
+
 if [ -n "${DRIVE:-}" ]; then
   safaridriver --version >> "$OUT/run.txt" 2>&1
   sudo safaridriver --enable >> "$OUT/run.txt" 2>&1
