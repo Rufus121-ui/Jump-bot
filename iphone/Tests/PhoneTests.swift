@@ -266,24 +266,30 @@ final class PhoneTests: XCTestCase {
         shot("app-6-back")
         pause(6)
         shot("app-6-back-later")
-        XCUIDevice.shared.appearance = .light
-        pause(5)
-        shot("app-7-light")
-        tab(app, "Settings")
-        shot("app-7-light-settings")
-        app.terminate()
-        pause(2)
+    }
+
+    // Light colours from the start: how does the top of the screen look then?
+    func test9Light() {
         XCUIDevice.shared.press(.home)
         pause(2)
+        let icon = home.icons["Jump Bot"].firstMatch
         for _ in 0..<4 where !(icon.exists && icon.isHittable) { home.swipeLeft(); pause(1.5) }
+        guard icon.exists && icon.isHittable else { say("NO ICON"); return }
         icon.tap()
-        pause(1.2)
-        shot("app-8-light-opening")
-        seen(app, "Stop buying", wait: 120)
-        pause(3)
-        shot("app-8-light-again")
-        XCUIDevice.shared.appearance = .dark
-        pause(3)
+        let app = XCUIApplication(bundleIdentifier: "com.apple.webapp")
+        seen(app, "Settings", part: true, wait: 240)
+        pause(5)
+        shot("light-app-home")
+        tab(app, "Settings")
+        shot("light-app-settings")
+    }
+
+    // The address with the steps, opened by itself: do they come up?
+    func testAGet() {
+        open(site + "try/#get")
+        say(safari.buttons["Close"].firstMatch.waitForExistence(timeout: 60) ? "ok       the steps open by themselves" : "MISSING  the steps")
+        pause(2)
+        shot("get-by-itself")
     }
 
     // The demo, because its prices jump: the bot must ask, and Buy must buy.
@@ -305,11 +311,15 @@ final class PhoneTests: XCTestCase {
         pause(1)
         shot("demo-4-asks")
         tree(safari, "demo-4-asks")
-        press(safari, "Buy", part: true, wait: 3)
+        let buy = safari.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Buy $'")).firstMatch
+        if buy.waitForExistence(timeout: 5) { let f = buy.frame; at(safari, f.midX, f.midY).tap(); say("pressed  \(buy.label)") } else { say("NO Buy button") }
         pause(2)
         shot("demo-5-bought")
         pause(20)
         shot("demo-6-later")
+        seen(safari, "Bought", part: true, wait: 2)
+        for _ in 0..<4 where !find(safari, "Sell", .button, part: true).exists { drag(safari) }
+        shot("demo-7-trade")
     }
 
     // Typing: does the page jump or zoom when the keyboard comes?

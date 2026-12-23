@@ -36,6 +36,7 @@ note "warm"
 watch() { while true; do xcrun simctl spawn "$UDID" launchctl list 2> /dev/null | grep -i UIKitApplication | awk '{print $3}'; sleep 4; done; }
 one() {
   local film="" seen
+  case " ${LIGHT:-} " in *" $1 "*) xcrun simctl ui "$UDID" appearance light; sleep 5;; esac
   case " ${FILM:-} " in *" $1 "*) xcrun simctl io "$UDID" recordVideo --codec h264 --force "$OUT/$1.mov" > /dev/null 2>&1 & film=$!; sleep 2;; esac
   watch > "$LOGS/$1.apps" & seen=$!
   xcodebuild test-without-building -project Phone.xcodeproj -scheme Phone -destination "id=$UDID" -derivedDataPath dd \
@@ -46,7 +47,9 @@ one() {
   echo "apps: $(sort -u "$LOGS/$1.apps" | sed 's/UIKitApplication://' | cut -d'[' -f1 | sort -u | tr '\n' ' ')" >> "$OUT/run.txt"
   grep -E "error:|Assertion|crashed" "$LOGS/$1.log" | sort -u | cut -c1-300 | head -10 >> "$OUT/run.txt"
   tail -c 6000 "$LOGS/$1.log" > "$OUT/$1.end.log"
+  xcrun simctl ui "$UDID" appearance dark
 }
+# A second phone colour: LIGHT="testName" runs that one with the phone in light colours.
 for test in ${TESTS:-$(grep -oE "func test[A-Za-z0-9]+" Tests/PhoneTests.swift | cut -c6-)}; do one "$test"; done
 
 # How Safari looks on an iPad and on this Mac (one picture each): where is Share there?
