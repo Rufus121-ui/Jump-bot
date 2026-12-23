@@ -256,6 +256,7 @@ final class PhoneTests: XCTestCase {
             tab(app, name)
             shot("app-5-\(i)-\(name)")
         }
+        seen(app, "You have the newest version", part: true, wait: 10)      // only when the part that keeps the page has answered
         tab(app, "Home")
         XCUIDevice.shared.press(.home)
         pause(20)
@@ -292,9 +293,22 @@ final class PhoneTests: XCTestCase {
         guard icon.exists && icon.isHittable else { say("NO ICON"); return }
         icon.tap()
         let app = XCUIApplication(bundleIdentifier: "com.apple.webapp")
-        seen(app, "Settings", part: true, wait: 240)
-        pause(12)
+        seen(app, "Settings", part: true, wait: 100)
+        pause(6)
         shot("off-1-opens")
+        if !find(app, "Settings", part: true).exists {
+            XCUIDevice.shared.press(.home)
+            pause(3)
+            icon.tap()
+            seen(app, "Settings", part: true, wait: 30)
+            shot("off-1-second")
+            app.terminate()
+            pause(3)
+            icon.tap()
+            seen(app, "Settings", part: true, wait: 60)
+            shot("off-1-third")
+            if !find(app, "Settings", part: true).exists { return }
+        }
         press(app, "Change where prices come from", part: true)
         pause(2)
         press(app, "Demo", part: true, wait: 5)

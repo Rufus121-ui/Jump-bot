@@ -54,6 +54,11 @@ one() {
   echo "apps: $(sort -u "$LOGS/$1.apps" | sed 's/UIKitApplication://' | cut -d'[' -f1 | sort -u | tr '\n' ' ')" >> "$OUT/run.txt"
   grep -E "error:|Assertion|crashed" "$LOGS/$1.log" | sort -u | cut -c1-300 | head -10 >> "$OUT/run.txt"
   tail -c 6000 "$LOGS/$1.log" > "$OUT/$1.end.log"
+  # What the phone's own browser engine says about the part that keeps the page (the virtual phone's log, only these lines).
+  case "$1" in test4App|testBOffline)
+    xcrun simctl spawn "$UDID" log show --last 9m --info --style compact --predicate 'subsystem == "com.apple.WebKit"' 2> /dev/null \
+      | grep -iE "service ?worker|SWServer|SWContext|Registration|fetch ?task" | cut -c1-420 | tail -500 > "$OUT/$1.webkit.txt";;
+  esac
   xcrun simctl ui "$UDID" appearance dark
   case " ${OFFLINE:-} " in *" $1 "*) sudo sed -i '' '/^0\.0\.0\.0 /d' /etc/hosts; sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder; sleep 4;; esac
 }
