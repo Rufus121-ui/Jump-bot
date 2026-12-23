@@ -1,0 +1,60 @@
+   0.0 == -[PhoneTests test8Start]
+   7.0 ok       Start bot
+  27.2 pressed  Start bot  at 201,636  (340 x 58)
+  28.6 ok       Stop buying
+  32.4 pressed  Stop buying  at 201,636  (340 x 58)
+  33.7 ok       Start bot
+  37.6 pressed  Start bot  at 201,636  (340 x 58)
+  39.1 ok       Stop buying
+  39.7 picture start-slow
+   0.0 == -[PhoneTests test3Install]
+   4.6 ok       Put it on your iPhone
+   7.0 picture get-0-site
+   9.9 picture get-1-steps
+  13.8 NOTHING TO PRESS  Close
+  18.5 pressed  More  at 344,816  (48 x 48)
+  21.8 picture get-2-more
+  25.8 Share at (123.33333333333331, 521.0, 250.0, 42.0)
+  33.3 picture get-3-share
+  44.9 picture get-4-list-1
+  51.0 Add to Home Screen at (16.0, 565.0, 370.0, 50.33333333333337)
+  59.9 picture get-5-add
+  72.9 pressed  Add  at 354,110  (56 x 36)
+  78.3 picture get-6-after
+   0.0 == -[PhoneTests test4App]
+   8.3 picture app-1-opening
+   9.9 picture app-2-opening
+  16.8 picture app-3-open
+  16.8 com.apple.webapp: state 4
+  16.9 com.apple.WebApp: state 1
+  17.0 com.apple.WebKit.WebApp: state 1
+  17.0 com.apple.mobilesafari: state 2
+  19.3 ok       Start bot
+  22.8 picture app-3-up
+  29.4 pressed  Start bot  at 201,552  (340 x 57)
+  30.9 ok       Stop buying
+  31.5 picture app-4-on
+  33.2 tab      Market  at 126,799  (75 x 52)
+  35.0 picture app-5-1-Market
+  36.2 tab      Coins  at 201,799  (76 x 52)
+  38.1 picture app-5-2-Coins
+  41.4 tab      History  at 276,799  (75 x 52)
+  43.2 picture app-5-3-History
+  44.0 tab      Settings  at 350,799  (75 x 52)
+  45.7 picture app-5-4-Settings
+  47.2 tab      Home  at 52,799  (75 x 52)
+  75.9 picture app-6-back
+  82.2 picture app-6-back-later
+   0.0 == -[PhoneTests test9Light]
+   7.6 ok       Settings
+  13.2 picture light-app-home
+  14.4 tab      Settings  at 350,799  (75 x 52)
+  16.1 picture light-app-settings
+   0.0 == -[PhoneTests testBOffline]
+  12.4 ok       Settings
+  25.4 picture off-1-opens
+  28.3 pressed  Change where prices come from  at 335,92  (106 x 40)
+  32.3 pressed  Demo  at 201,709  (366 x 68)
+  41.2 pressed  Start bot  at 201,420  (340 x 58)
+  59.3 ok       the demo works, the bot asks
+  60.0 picture off-2-demo
