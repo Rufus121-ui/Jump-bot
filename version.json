@@ -1,0 +1,49 @@
+{
+  "version": "1.31.0",
+  "versionCode": 1310,
+  "released": "2026-12-29",
+  "new": "Challenge a friend in “Real dip or fake?”: send a link with your score, and your friend plays the same five charts in the browser, with nothing to install. The game speaks Romanian now too. And on Android, the web version goes on your Home screen with one tap.",
+  "notes": [
+    "Challenge a friend in the game \"Real dip or fake?\": play five charts and send the link with your score. Your friend plays the same five charts in the browser, with nothing to install.",
+    "When your friend is done, both scores and the cat's are side by side, and the answer can go back to you the same way.",
+    "Your score and the name you type are only in the link itself. The site never gets them.",
+    "The game speaks Romanian too: the button at its top right. A phone that is set to Romanian gets it by itself.",
+    "On Android, the web version (jump-bot.pages.dev/try) goes on the Home screen with one tap."
+  ],
+  "files": [
+    {
+      "name": "JumpBot-1.31.0.apk",
+      "platform": "Android",
+      "size": 1428667,
+      "sha256": "9105936ca5e52dde702497d6936004156ff78a50df12a2e29f63df321a2256f5",
+      "url": "https://jump-bot.pages.dev/download/JumpBot-1.31.0.apk"
+    },
+    {
+      "name": "JumpBot-Windows-1.30.0.zip",
+      "platform": "Windows",
+      "size": 6923733,
+      "sha256": "a15fccdfba3e8ac62c93fa2b7ca8fd4efc7685dd48a23e620f3a2359093acac2",
+      "url": "https://jump-bot.pages.dev/download/JumpBot-Windows-1.30.0.zip"
+    }
+  ],
+  "page": {
+    "platform": "Android",
+    "url": "https://jump-bot.pages.dev/update/JumpBot-page-1.31.0.json",
+    "size": 4341077,
+    "shell": 1260
+  },
+  "pages": [
+    {
+      "platform": "Android",
+      "url": "https://jump-bot.pages.dev/update/JumpBot-page-1.31.0.json",
+      "size": 4341077,
+      "shell": 1260
+    },
+    {
+      "platform": "Windows",
+      "url": "https://jump-bot.pages.dev/update/JumpBot-page-1.31.0-windows.json",
+      "size": 4340410,
+      "shell": 1280
+    }
+  ]
+}
